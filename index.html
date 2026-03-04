@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathsVis — Mathematics Visualisation Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── TOOLBAR ── -->
+<header id="toolbar">
+  <div id="logo">
+    <span class="logo-math">MathsVis</span>
+    <span class="logo-sub">Mathematics Visualisation Suite</span>
+  </div>
+  <div id="toolbar-right">
+    <div id="theme-picker">
+      <button id="theme-btn" class="theme-btn">🎨 Theme ▾</button>
+      <div id="theme-menu" class="theme-menu hidden">
+        <div class="theme-section-label">Light / Dark</div>
+        <button class="theme-item active" data-theme="classic-light">Classic Light</button>
+        <button class="theme-item" data-theme="classic-dark">Classic Dark</button>
+        <div class="theme-section-label">Pastels</div>
+        <button class="theme-item pastel-pink" data-theme="pastel-pink">Pastel Pink</button>
+        <button class="theme-item pastel-lavender" data-theme="pastel-lavender">Lavender</button>
+        <button class="theme-item pastel-mint" data-theme="pastel-mint">Mint</button>
+        <button class="theme-item pastel-peach" data-theme="pastel-peach">Peach</button>
+        <button class="theme-item pastel-sky" data-theme="pastel-sky">Sky Blue</button>
+        <button class="theme-item pastel-lemon" data-theme="pastel-lemon">Lemon</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── CATEGORY BAR ── -->
+<nav id="cat-bar">
+  <button class="cat-btn active" data-cat="algebra">🔣 Algebra</button>
+  <button class="cat-btn" data-cat="geometry">📐 Geometry</button>
+  <button class="cat-btn" data-cat="number">🔢 Number</button>
+  <button class="cat-btn" data-cat="data">📊 Data</button>
+  <button class="cat-btn" data-cat="practice">🧠 Practice</button>
+</nav>
+
+<!-- ── SUB-TAB BAR ── -->
+<nav id="sub-bar"></nav>
+
+<!-- ── CONTENT AREA ── -->
+<main id="content">
+  <!-- Algebra -->
+  <div id="tab-tiles"   class="tab-panel" data-cat="algebra">
+    <div class="tab-layout">
+      <aside class="tab-sidebar" id="tiles-sidebar"></aside>
+      <div class="tab-main">
+        <div class="canvas-wrap"><canvas id="tiles-canvas"></canvas></div>
+        <div class="bottom-bar" id="tiles-bottom"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-graph" class="tab-panel" data-cat="algebra">
+    <div class="tab-layout col">
+      <div class="control-bar" id="graph-controls"></div>
+      <div class="canvas-wrap"><canvas id="graph-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <div id="tab-seqs" class="tab-panel" data-cat="algebra">
+    <div class="tab-layout col">
+      <div class="control-bar" id="seqs-controls"></div>
+      <div class="canvas-wrap"><canvas id="seqs-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Geometry -->
+  <div id="tab-angle" class="tab-panel" data-cat="geometry">
+    <div class="tab-layout col">
+      <div class="control-bar" id="angle-controls"></div>
+      <div class="canvas-wrap"><canvas id="angle-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <div id="tab-pyth" class="tab-panel" data-cat="geometry">
+    <div class="tab-layout col">
+      <div class="control-bar" id="pyth-controls"></div>
+      <div class="result-bar" id="pyth-result"></div>
+      <div class="canvas-wrap"><canvas id="pyth-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <div id="tab-circle" class="tab-panel" data-cat="geometry">
+    <div class="tab-layout">
+      <aside class="tab-sidebar" id="circle-sidebar"></aside>
+      <div class="tab-main col">
+        <div class="result-bar" id="circle-desc"></div>
+        <div class="canvas-wrap"><canvas id="circle-canvas"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-xform" class="tab-panel" data-cat="geometry">
+    <div class="tab-layout col">
+      <div class="control-bar" id="xform-controls"></div>
+      <div class="canvas-wrap"><canvas id="xform-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <div id="tab-vectors" class="tab-panel" data-cat="geometry">
+    <div class="tab-layout col">
+      <div class="control-bar" id="vectors-controls"></div>
+      <div class="canvas-wrap"><canvas id="vectors-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <div id="tab-shapes" class="tab-panel" data-cat="geometry">
+    <div class="tab-layout col">
+      <div class="control-bar" id="shapes-cat-bar"></div>
+      <div class="tab-layout">
+        <aside class="tab-sidebar" id="shapes-sidebar"></aside>
+        <div class="tab-main col">
+          <div class="control-bar" id="shapes-controls"></div>
+          <div class="result-bar" id="shapes-result"></div>
+          <div class="canvas-wrap"><canvas id="shapes-canvas"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number -->
+  <div id="tab-bars" class="tab-panel" data-cat="number">
+    <div class="tab-layout col">
+      <div class="control-bar" id="bars-controls"></div>
+      <div class="canvas-wrap"><canvas id="bars-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <div id="tab-frac" class="tab-panel" data-cat="number">
+    <div class="tab-layout col">
+      <div class="control-bar" id="frac-controls"></div>
+      <div class="canvas-wrap"><canvas id="frac-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <div id="tab-primes" class="tab-panel" data-cat="number">
+    <div class="tab-layout col">
+      <div class="control-bar" id="primes-controls"></div>
+      <div class="canvas-wrap"><canvas id="primes-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Data -->
+  <div id="tab-stats" class="tab-panel" data-cat="data">
+    <div class="tab-layout col">
+      <div class="control-bar" id="stats-controls"></div>
+      <div class="canvas-wrap"><canvas id="stats-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <div id="tab-prob" class="tab-panel" data-cat="data">
+    <div class="tab-layout col">
+      <div class="control-bar" id="prob-controls"></div>
+      <div class="canvas-wrap"><canvas id="prob-canvas"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Practice -->
+  <div id="tab-mental" class="tab-panel" data-cat="practice">
+    <div class="tab-layout">
+      <aside class="tab-sidebar" id="mental-sidebar"></aside>
+      <div class="tab-main col" id="mental-main"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Scripts — tabs first, then app orchestrator -->
+<script src="js/tabs/algebra-tiles.js"></script>
+<script src="js/tabs/graph-plotter.js"></script>
+<script src="js/tabs/sequences.js"></script>
+<script src="js/tabs/angle-explorer.js"></script>
+<script src="js/tabs/pythagoras.js"></script>
+<script src="js/tabs/circle-theorems.js"></script>
+<script src="js/tabs/transformations.js"></script>
+<script src="js/tabs/vectors.js"></script>
+<script src="js/tabs/shapes.js"></script>
+<script src="js/tabs/bar-models.js"></script>
+<script src="js/tabs/fraction-wall.js"></script>
+<script src="js/tabs/prime-factors.js"></script>
+<script src="js/tabs/statistics.js"></script>
+<script src="js/tabs/probability-tree.js"></script>
+<script src="js/tabs/mental-maths.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
