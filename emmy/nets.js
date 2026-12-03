@@ -49,7 +49,7 @@ function curvedMarkup(q){
  const pointList=pts=>pts.map(p=>p[0]+','+p[1]).join(' ');
  const poly=(pts,fill,marks='')=>'<polygon '+marks+' points="'+pointList(pts)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.5" stroke-linejoin="round"/>';
  const circ=(x,y,r,fill,marks='')=>'<circle '+marks+' cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.5"/>';
- const line=(a,b,dashed=false)=>'<path d="M'+a.join(',')+' L'+b.join(',')+'" fill="none" stroke="'+stroke+'" stroke-width="2"'+(dashed?' stroke-dasharray="6 5"':'')+'/>';
+ const line=(a,b,dashed=false,hidden=false)=>'<path d="M'+a.join(',')+' L'+b.join(',')+'" fill="none" stroke="'+stroke+'" stroke-width="2"'+(hidden?' data-net-hidden-edge="" stroke-dasharray="1 4" stroke-linecap="round"':dashed?' stroke-dasharray="6 5"':'')+'/>';
  const ring=(f,n=96)=>Array.from({length:n},(_,i)=>f(tau*i/n));
  const fit=pts=>{
   const xx=pts.map(p=>p[0]),yy=pts.map(p=>p[1]),x=(Math.min(...xx)+Math.max(...xx))/2,y=(Math.min(...yy)+Math.max(...yy))/2;
@@ -83,7 +83,7 @@ function curvedMarkup(q){
    const R=155, p=([x,y,z])=>{const P=project([x,y,z]);return [400+R*P[0],251+R*P[1],P[2]]};
    out+=circ(400,251,R,body,mark('sphere'));
    const pts=ring(t=>p([Math.cos(t),Math.sin(t),0]));
-   for(let i=0;i<pts.length;i++){const A=pts[i],B=pts[(i+1)%pts.length];if(A[2]+B[2]>=0||q.hiddenEdges)out+=line(A.slice(0,2),B.slice(0,2),A[2]+B[2]<0);}
+   for(let i=0;i<pts.length;i++){const A=pts[i],B=pts[(i+1)%pts.length];if(A[2]+B[2]>=0||q.hiddenEdges)out+=line(A.slice(0,2),B.slice(0,2),false,A[2]+B[2]<0);}
    if(labels){out+=line([400,251],[555,251])+measure(478,231,rText);}
   }else{
    const top=ring(t=>project(cylinder?[r*Math.cos(t),r*Math.sin(t),h/2]:[0,0,h/2])),base=ring(t=>project([r*Math.cos(t),r*Math.sin(t),-h/2]));
@@ -93,9 +93,9 @@ function curvedMarkup(q){
    out+=poly(hull([...top,...base].map(p)),body,mark('lateral'));
    if(Math.abs(cs)>1e-6&&cylinder)out+=poly((capFront?top:base).map(p),cap,mark(capFront?'top':'base','ends'));
    if(!cylinder&&!capFront)out+=poly(base.map(p),cap,mark('base'));
-   if(q.hiddenEdges||!capFront&&!cylinder) {
+   if(q.hiddenEdges) {
     const capPoints=capFront?base:top, facing=depth(capPoints);
-    for(let i=0;i<capPoints.length;i++){const A=capPoints[i],B=capPoints[(i+1)%capPoints.length];if(A[2]+B[2]<2*facing)out+=line(p(A),p(B),true);}
+    for(let i=0;i<capPoints.length;i++){const A=capPoints[i],B=capPoints[(i+1)%capPoints.length];if(A[2]+B[2]<2*facing&&Math.hypot(A[0]-B[0],A[1]-B[1])>1e-8)out+=line(p(A),p(B),false,true);}
    }
    if(labels){const C=cylinder&&capFront?centerTop:centerBase;
     const rr=(cylinder&&capFront?top:base).map(p).reduce((a,b)=>a[0]>b[0]?a:b);
@@ -149,7 +149,23 @@ const uniqueLengths=ns=>ns.filter((n,i)=>ns.findIndex(m=>Math.abs(n-m)<1e-7)===i
 // At a rotation, group box edges by direction, not numeric length: a cube
 // has three directions even though all three numbers match. Draw no rear edges.
 function edgeMeasurements(q,{faces,X,Y}){
- const box=q.solid==='Cube'||q.solid==='Cuboid', candidates=new Map();
+ const box=q.solid==='Cube'||q.solid==='Cuboid', triangle=q.solid==='Triangular prism', candidates=new Map();
+ const section=triangle?prismSection(q):null;
+ const right=triangle&&q.cross==='Right-angled';
+ const triangleGroups=triangle?[
+  {key:'base',name:'Triangle base',dim:'w',len:section.lengths[0]},
+  {key:'slope',name:right?'Hypotenuse':'Triangle side 2',dim:null,len:section.lengths[1]},
+  {key:right?'height':'side',name:right?'Triangle height':'Triangle side 3',dim:right?'h':null,len:section.lengths[2]},
+  {key:'length',name:'Prism length',dim:'d',len:q.d}
+ ]:[];
+ const groupLabel=g=>withUnit(q,g.dim?labelValue(q,g.dim,g.len):approx(g.len));
+ const wanted=triangleGroups.filter(g=>g.dim||!(q.letters.w||q.letters.h));
+ const axisKey=(a,b)=>{
+  const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];
+  if(Math.abs(dy)>Math.hypot(dx,dy,dz)*.5)return 'length';
+  const best=section.edges.map(([x,z],i)=>({i,error:Math.min(Math.hypot(dx-x,dz-z),Math.hypot(dx+x,dz+z))})).sort((a,b)=>a.error-b.error)[0];
+  return triangleGroups[best.i].key;
+ };
  const key3=p=>p.map(v=>Math.round(v*1e6)).join(',');
  for(const f of faces)for(let i=0;i<f.xy.length;i++){
   const j=(i+1)%f.xy.length,a=f.xy[i],b=f.xy[j],va=f.xyz[i],vb=f.xyz[j];
@@ -161,31 +177,34 @@ function edgeMeasurements(q,{faces,X,Y}){
   if(span<10)continue; // skip directions pointing straight into the screen
   const samples=[.5,.35,.65].map(t=>a.map((v,k)=>v+(b[k]-v)*t));
   const at=samples.find(p=>!occluded(p,faces));if(!at)continue;
-  const x=X(at[0]),y=Y(at[1]);const key=q.solid==='Triangular prism'&&q.cross==='Right-angled'?(Math.abs(va[1]-vb[1])>1e-8?'d':Math.abs(va[0]-vb[0])<1e-8?'h':Math.abs(va[2]-vb[2])<1e-8?'w':''):'';
+  const x=X(at[0]),y=Y(at[1]);const key=triangle?axisKey(va,vb):'';
   candidates.set(edgeKey,{len,axis,key,x,y,nx:-(y2-y1)/span,ny:(x2-x1)/span,score:span+Math.hypot(x-400,y-255)*.5});
  }
- const list=[...candidates.values()].filter(c=>{
- if(box)return true;
- if(q.solid==='Triangular prism'){
-  if(q.cross!=='Right-angled')return !(q.letters.w||q.letters.h||q.letters.d);
-  return c.key||!(q.letters.w||q.letters.h);
- }
- return true;
- });
- const groups=box?[0,1,2].map(axis=>list.filter(c=>c.axis===axis)):q.solid==='Triangular prism'&&q.cross==='Right-angled'?['w','h','d'].map(key=>list.filter(c=>c.key===key)):uniqueLengths(list.map(c=>c.len)).sort((a,b)=>a-b).map(len=>list.filter(c=>Math.abs(c.len-len)<1e-7));
+ const list=[...candidates.values()];
+ const groups=box?[0,1,2].map(axis=>list.filter(c=>c.axis===axis)):triangle?wanted.map(g=>list.filter(c=>c.key===g.key)):uniqueLengths(list.map(c=>c.len)).sort((a,b)=>a-b).map(len=>list.filter(c=>Math.abs(c.len-len)<1e-7));
+ const shown=new Set();
  const used=[];let out='';
  for(const group of groups){
   if(!group.length)continue;
-  const {axis,len,key}=group[0],label=withUnit(q,box?labelValue(q,q.solid==='Cube'?'w':['w','d','h'][axis],len):key?labelValue(q,key,len):approx(len)),size=24,w=label.length*size*.57+12,h=32;let best=null;
+  const {axis,len,key}=group[0],label=triangle?groupLabel(wanted.find(g=>g.key===key)):withUnit(q,box?labelValue(q,q.solid==='Cube'?'w':['w','d','h'][axis],len):approx(len)),size=24,w=label.length*size*.57+12,h=32;let best=null;
   for(const c of group)for(const sign of [1,-1])for(const gap of [27,42,57,72]){
    const x=c.x+sign*c.nx*gap,y=c.y+sign*c.ny*gap;
-   if(x-w/2<8||x+w/2>792||y-h/2<(q.status?46:8)||y+h/2>(q.summary?439:492))continue;
+   if(x-w/2<8||x+w/2>792||y-h/2<(q.status?46:8)||y+h/2>(triangle?429:q.summary?439:492))continue;
    if(used.some(r=>Math.abs(x-r.x)<(w+r.w)/2+6&&Math.abs(y-r.y)<(h+r.h)/2+5))continue;
    const score=c.score+Math.hypot(x-400,y-255)*.85-gap*.8;
    if(!best||score>best.score)best={...c,lx:x,ly:y,score};
   }
-  if(!best)continue;const {x,y,lx,ly}=best;used.push({x:lx,y:ly,w,h});
-  out+=`<g data-net-measure="edge" data-length="${len}"${box?` data-axis="${axis}"`:''}><path d="M${x},${y} L${lx},${ly}" fill="none" stroke="#51456b" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="2.7" fill="#51456b"/><rect x="${lx-w/2}" y="${ly-h/2}" width="${w}" height="${h}" rx="4" fill="white" fill-opacity=".96" stroke="#d9d0e5"/>${txt(lx,ly,label,size)}</g>`;
+  if(!best)continue;shown.add(key);const {x,y,lx,ly}=best;used.push({x:lx,y:ly,w,h});
+  out+=`<g data-net-measure="edge" data-length="${len}"${box?` data-axis="${axis}"`:triangle?` data-dimension="${key}"`:''}><path d="M${x},${y} L${lx},${ly}" fill="none" stroke="#51456b" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="2.7" fill="#51456b"/><rect x="${lx-w/2}" y="${ly-h/2}" width="${w}" height="${h}" rx="4" fill="white" fill-opacity=".96" stroke="#d9d0e5"/>${txt(lx,ly,label,size)}</g>`;
+ }
+ if(triangle){
+  // Keep all four measurements available when an edge is hidden or foreshortened,
+  // without drawing leader lines through the solid to rear edges.
+  const missing=wanted.filter(g=>!shown.has(g.key)), width=760/Math.max(1,missing.length);
+  for(let i=0;i<missing.length;i++){
+   const g=missing[i],x=20+width*(i+.5),text=g.name+': '+groupLabel(g);
+   out+='<g data-net-measure="readout" data-dimension="'+g.key+'">'+txt(x,445,text,Math.min(20,width/(text.length*.55)))+'</g>';
+  }
  }
  return out;
 }
@@ -215,10 +234,13 @@ function markup(input){
  if(q.fold===100&&q.hiddenEdges){
   const points=f=>f.xy.map((p,i)=>[p,f.xy[(i+1)%f.xy.length]]);
   const key=p=>p.map(v=>Math.round(v*1e6)).join(',');
-  const seen=new Set(faces.flatMap(points).map(ab=>ab.map(key).sort().join('|')));
+  const visible=faces.flatMap(points),seen=new Set(visible.map(ab=>ab.map(key).sort().join('|')));
+  const screen=ab=>ab.map(p=>[Math.round(X(p[0])*100),Math.round(Y(p[1])*100)].join(',')).sort().join('|');
+  const painted=new Set(visible.map(screen));
   for(const [a,b] of projected.faces.flatMap(points)){
    const k=[a,b].map(key).sort().join('|');if(seen.has(k))continue;seen.add(k);
-   out+='<path d="M'+X(a[0])+','+Y(a[1])+' L'+X(b[0])+','+Y(b[1])+'" fill="none" stroke="#51456b" stroke-width="1.8" stroke-dasharray="5 5" stroke-opacity=".7"/>';
+   const screenKey=screen([a,b]);if(painted.has(screenKey)||Math.hypot(X(a[0])-X(b[0]),Y(a[1])-Y(b[1]))<1)continue;painted.add(screenKey);
+   out+='<path d="M'+X(a[0])+','+Y(a[1])+' L'+X(b[0])+','+Y(b[1])+'" fill="none" stroke="#51456b" stroke-width="2" data-net-hidden-edge="" stroke-dasharray="1 6" stroke-linecap="round" stroke-opacity=".88"/>';
   }
  }
  // Keep transition frames uncluttered: edges have a stable physical direction once the fold is complete.

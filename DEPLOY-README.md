@@ -1,7 +1,15 @@
-# Emmy 3.1.0 · blog and teaching tools preview
+# Emmy 3.1.2 · blog and teaching tools preview
 
 ## Try it first
 Unzip into a new folder and open the top-level `index.html` in Chrome. The personal homepage, Emmy homepage and tools are all static. Use an HTTP preview or GitHub Pages to test the cross-tab **Add to slide** bridge as a same-origin workflow; if a browser restricts cross-tab communication for `file:` pages, use **Download diagram** for the offline preview.
+
+## 3.1.2: booklet pages and hidden edges
+- In **Slides**, select a slide and click **Booklet page**. Enter a page or range, such as 12 or 12–14; leave it blank or use **Remove label** to hide it. The reference stays on this slide in Teach, including panel focus, and in rendered slide exports.
+- In **Visualisers → 3D shapes & nets**, choose **Hidden edges (dotted)**. In Present or Teach, find the checkbox under **Diagram text**. Dots appear on hidden edges of the folded solid, never on the flat net. Set it in a slide diagram’s Properties (or Edit 3D diagram) if you want it on by default; changes in Teach are temporary.
+
+## 3.1.1: triangular prisms and We Do
+- The folded triangular prism shows the three cross-section side lengths and the prism length separately, even when two are equal. While rotating, an off-angle measurement without a visible edge appears just below the diagram. The measurement switch still hides them when you want.
+- Focus We Do and Focus You Do use the actual block placement and fit the starting view to the visible content. Reopen an existing lesson JSON in this preview; there is no need to recreate its older interactive nets.
 
 ## Try a 3D solid and its net
 - In **Planner → Slides → Diagram**, pick a normal 3D solid. Open **Teach** and use **Rotate 3D**, **Unfold net** and **Fold net** on that same diagram. The temporary view in Teach does not change the saved starting pose. Existing Emmy diagram blocks work too; static images do not.
