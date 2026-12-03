@@ -1,12 +1,13 @@
-# Emmy 3.0.9 · blog and teaching tools preview
+# Emmy 3.1.0 · blog and teaching tools preview
 
 ## Try it first
 Unzip into a new folder and open the top-level `index.html` in Chrome. The personal homepage, Emmy homepage and tools are all static. Use an HTTP preview or GitHub Pages to test the cross-tab **Add to slide** bridge as a same-origin workflow; if a browser restricts cross-tab communication for `file:` pages, use **Download diagram** for the offline preview.
 
-## Try the folding nets
-- Open **Emmy → Visualisers → 3D shapes & nets**. The cuboid starts flat so you can see all three matching colour pairs. Choose **Folded solid**, then drag to rotate or use **Turn / Tilt**. **Diagram text** controls measurements, the folding caption and the summary.
-- In **Planner → Slides → Diagram → Interactive 3D nets**, choose a shape and **Add live net to slide**. In **Teach**, use **Fold net**, **Rotate 3D** and **Diagram text**. A normal 3D diagram or a static screenshot does not gain folding controls; insert a live net instead.
-- To try this revision locally, unzip it into a new folder and open its own top-level `index.html`. Existing saved live nets render with the new code in the new preview.
+## Try a 3D solid and its net
+- In **Planner → Slides → Diagram**, pick a normal 3D solid. Open **Teach** and use **Rotate 3D**, **Unfold net** and **Fold net** on that same diagram. The temporary view in Teach does not change the saved starting pose. Existing Emmy diagram blocks work too; static images do not.
+- Or open **Emmy → Visualisers → 3D shapes & nets**. Use **Flat net** or **Folded solid**, then drag the solid or use **Turn / Tilt**. Tilt past 90° to show the underside.
+- **Diagram text** controls folding status, measurement summaries and colour grouping. The default keeps opposite faces paired on boxes; choose **All congruent faces** to give equal-size, equal-shape faces the same colour. For example, all six cube faces then match.
+- Prisms and the square-based pyramid animate. Cylinders and cones switch to an exact flat diagram (rectangle with two circles, or sector with a circle). A sphere rotates but has no exact flat net; the app can explain why.
 
 ## Proposed GitHub Pages layout
 - `/` Unnamed personal homepage in a cream and lavender notebook theme. Emmy is its only link; add future content below the opening panel in the top-level `index.html`.

@@ -1,5 +1,9 @@
 # Emmy 3.0.7 preview
 
+## 3.1.0: solid and net are one diagram
+In Slides, select an ordinary 3D shape from **Diagram**. In Teach, rotate and unfold that same shape. Saved Emmy 3D blocks use the unified controls; static screenshots do not. Drawing settings in Teach are temporary. Visualise has the same renderer and can insert a 3D diagram or a static image. Cubes, cuboids, prisms and the square-based pyramid animate; cylinders and cones switch to their exact flat nets. Spheres rotate but cannot flatten exactly.
+
+
 - Cube and cuboid nets use red, yellow and blue in opposite-face pairs. The same colours follow their faces as the net folds or rotates; the two triangular ends of a triangular prism also share a colour.
 - Net measurements, folding status and the measurement summary are separate. Extra text starts off. The flat triangular prism no longer repeats the same measurement text on both ends.
 - A folded cube or cuboid shows at most one dimension on a visible edge per direction. A cube still shows all three equal measurements in a three-quarter view. An edge pointing into the screen can lose its label at a square-on angle. Folded measurements can also be turned off.

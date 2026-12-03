@@ -98,7 +98,7 @@ const view3=a2View;a2View=function(){view3();document.body.classList.toggle('pla
 // Start teaching from the first slide in Planner; warn only about unfinished slots, never timing.
 const teach3=$('teach').onclick;$('teach').onclick=()=>{if(authorMode2){if(lesson.stages.some(s=>a2IsEditable(s)&&s.activity2.examples.some(e=>isLiteracy302(s)?!(s.activity2.type==='notation'?e.notation:e.prompt)?.trim():empty(e)))&&!confirm('Some question slots are empty. Teach this lesson anyway?'))return;current=0;selected=null;panel=0}teach3()};
 // Rename the visible release, without changing the legacy file version.
-for(const el of document.querySelectorAll('.build-label'))el.textContent='v3.0.9 preview';document.querySelector('footer span').textContent='Emmy · v3.0.9 preview';document.body.classList.toggle('planner3',authorMode2);
+for(const el of document.querySelectorAll('.build-label'))el.textContent='v3.1.0 preview';document.querySelector('footer span').textContent='Emmy · v3.1.0 preview';document.body.classList.toggle('planner3',authorMode2);
 if(lesson.stages.length===1&&lesson.stages[0].starter211&&lesson.stages[0].activity2.examples.every(empty)){const st=lesson.stages[0];st.name=st.activity2.name='Starter';lesson.slides.forEach(s=>s.activityLabel2='Starter');a2Seal(st)}
 historyReset();renderAll();window.MathJax?.startup?.promise?.then(()=>{if(!mode)renderAll()});
 })();
