@@ -1,0 +1,13 @@
+.mis-guide{display:grid;gap:.7rem;max-width:66ch}
+.mis-guide p,.mis-guide ul{margin:0}
+.mis-topic{display:grid;gap:.35rem;font-weight:700}
+.mis-topic select{max-width:100%;min-height:2.4rem}
+.mis-context{background:var(--accent-light,#eee7f8);padding:.65rem .8rem;border-radius:8px;overflow-wrap:anywhere}
+.mis-context>strong,.mis-context summary{display:block;margin-bottom:.3rem;font-weight:700}
+.mis-context small{display:block;margin-top:.25rem}
+.mis-ideas{display:grid;gap:.5rem;list-style:none;padding:0;margin:.55rem 0}
+.mis-ideas li{padding:.6rem .75rem;border:1px solid var(--border,#e3dfea);border-left:3px solid var(--accent,#7856ad);border-radius:7px;overflow-wrap:anywhere}
+.mis-ideas div{margin-top:.25rem}
+.mis-ideas span{color:var(--muted,#746d80);font-weight:600}
+/* Teach covers the editor visually; remove this teacher control from tab and AX order too. */
+body:has(#teachMode:not([hidden])) :is(#misconceptionGuideBtn,[data-p3-mis-guide],[data-p3-mis-diagnostic]){display:none!important}

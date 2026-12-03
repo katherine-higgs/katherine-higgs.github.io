@@ -1,0 +1,8 @@
+.net-text-options{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;border:1px solid var(--border,#ded6ea);border-radius:8px;margin:.5rem 0;padding:.5rem .7rem}
+.net-text-options label,.net-text-dialog label{font-weight:600;display:flex;align-items:center;gap:.5rem;min-height:2rem;cursor:pointer}
+.net-text-options input,.net-text-dialog input{width:auto;accent-color:var(--accent,#7856ad)}
+.net-text-dialog{font-family:inherit;color:var(--text,#30283d);padding:1.1rem 1.25rem;border:1px solid #ded6ea;border-radius:12px;width:min(30rem,calc(100vw - 2rem));background:white;box-shadow:0 12px 42px #24193635}
+.net-text-dialog::backdrop{background:#1b122c69}
+.net-text-dialog h2{margin:.1rem 0 .55rem;font-size:1.25rem}
+.net-text-dialog p{margin:.3rem 0 .7rem;color:#5d516b}
+.net-text-dialog .dialog-actions{display:flex;justify-content:flex-end;margin:.55rem 0 0}
