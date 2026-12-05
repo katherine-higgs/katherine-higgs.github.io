@@ -1,15 +1,4 @@
-# Open Emmy at a fresh address
-
-This bundle uses the already committed app, with its URL changed from /emmy/ to /emmy-tools/. It does not require changing, re-enabling, or deleting the old Emmy repository.
-
-## Apply the update
-1. Unzip the download. Open the extracted folder so you can see index.html and the emmy-tools folder.
-2. In the mikeyhiggs.github.io GitHub repository, stay on the main Code page, not inside a folder. Pick Add file → Upload files.
-3. Drag the contents of the extracted folder into the upload box. Do not upload the ZIP or the extracted outer folder itself. If using a local checkout, copy the contents in without deleting anything.
-4. Commit changes. Keep the existing Pages settings. When the Pages build completes, open the normal homepage and click Emmy.
-
-Do not delete the existing emmy folder or alter the separate archived repo. This update doesn't move your private lesson JSON files.
-
+# Emmy 3.1.2 · blog and teaching tools preview
 
 ## Try it first
 Unzip into a new folder and open the top-level `index.html` in Chrome. The personal homepage, Emmy homepage and tools are all static. Use an HTTP preview or GitHub Pages to test the cross-tab **Add to slide** bridge as a same-origin workflow; if a browser restricts cross-tab communication for `file:` pages, use **Download diagram** for the offline preview.
@@ -30,9 +19,9 @@ Unzip into a new folder and open the top-level `index.html` in Chrome. The perso
 
 ## Proposed GitHub Pages layout
 - `/` Unnamed personal homepage in a cream and lavender notebook theme. Emmy is its only link; add future content below the opening panel in the top-level `index.html`.
-- `/emmy-tools/` Emmy homepage and quick links to manipulatives.
-- `/emmy-tools/planner.html` Lesson planner, Slides and Teach.
-- `/emmy-tools/explore.html` Searchable visualisation suite and presentation board.
+- `/emmy/` Emmy homepage and quick links to manipulatives.
+- `/emmy/planner.html` Lesson planner, Slides and Teach.
+- `/emmy/explore.html` Searchable visualisation suite and presentation board.
 - `/visualisers.html` and `/slides/index.html` Forward older bookmarks.
 - `/archive/visualisers.html` The original visualisers from the public repository.
 - Keep `.nojekyll` at the publishing root.

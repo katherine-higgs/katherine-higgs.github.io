@@ -444,3 +444,15 @@ The shared text renderer now typesets whole mathematical runs (e.g. polynomials,
 - **Slides:** The content and question tools are visible by default, above the 16:9 canvas. The canvas fits the width and height available rather than expanding to the full width. Notes and the slide list still scroll independently when needed.
 - **Compound interest:** The generators round the exact final balance to the nearest penny, without rounding between years. For example, £50 at 3% for two years gives £53.05. As before, saved slide text does not regenerate automatically just by opening a lesson.
 - **Visualise:** Tabs keep their own destinations. Adding to a generated activity puts the visual on a separate slide after the activity or teaching chunk, so the original questions stay editable in Planner. A freeform slide still receives the visual in its selected panel.
+
+
+## v3.2.0 — Integrated Plan / Slides workspace
+
+- Reorganised the primary workspace into **Plan**, **Slides**, **File**, and **Present**.
+- Plan is the sequence-first lesson workspace; Slides opens the full slide editor.
+- Added a persistent live slide preview beside the lesson sequence, with a direct **Open in Slides** handoff.
+- Moved lesson file actions (open/new, templates, save JSON, print, export and appearance) into the File menu.
+- Preserved the existing lesson JSON schema, slide engine, booklet page support, hidden-edge controls, diagnostics, visualisers and export tooling.
+- Existing hand-edited slide content remains protected by the activity signature check: once a slide is manually changed, the planner no longer silently treats it as an untouched generated activity.
+
+This is a browser-only static application. Open `index.html` or deploy the folder contents to GitHub Pages as described above.
