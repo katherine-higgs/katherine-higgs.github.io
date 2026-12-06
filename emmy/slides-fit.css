@@ -24,8 +24,8 @@
  min-height:0;container-type:size;
 }
 .slides212 .editor-canvas305>.stage{
- width:min(100%,1100px,177.7778cqh);
- height:auto;max-height:none;
+ width:min(100%,177.7778cqh);
+ max-width:none;height:auto;max-height:none;
  aspect-ratio:16/9;
 }
 .slides212 .notes{grid-row:4;padding:5px 8px}
