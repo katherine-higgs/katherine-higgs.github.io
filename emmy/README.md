@@ -456,3 +456,10 @@ The shared text renderer now typesets whole mathematical runs (e.g. polynomials,
 - Existing hand-edited slide content remains protected by the activity signature check: once a slide is manually changed, the planner no longer silently treats it as an untouched generated activity.
 
 This is a browser-only static application. Open `index.html` or deploy the folder contents to GitHub Pages as described above.
+
+
+### PDF section import (v1.0)
+- In Slides, choose **Import PDF sections**. The first version looks for long horizontal table borders, lets you choose a PDF page range, processes that range in batches of five pages locally in the browser, and previews candidate crops before creating one slide per selected section.
+- Crops are embedded into the lesson as images to preserve the source typography and diagrams. Adjust each crop's top and bottom before creating slides.
+- The PDF bytes are processed in the browser and are not uploaded. PDF.js 4.10.38 is loaded from jsDelivr when the feature is first used; the browser must be able to reach `cdn.jsdelivr.net`. If school policy blocks third-party code, do not use this feature until the library can be self-hosted in the project.
+- Version one is designed for clearly bordered horizontal sections. Unbordered or complex multi-column layouts may be detected as one region or incorrectly split; always review the crop preview before importing.
