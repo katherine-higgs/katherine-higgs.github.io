@@ -6,3 +6,103 @@
 .post{padding:58px 0 68px;max-width:740px}.post h1{font-size:clamp(2.45rem,7vw,4.6rem);margin:.15em 0 .32em}.post h2{font-size:2rem;margin:1.15em 0 .38em}.post p,.post ul,.post ol{font-size:1.1rem;margin-top:1em}.post .back{font-size:.95rem;font-weight:700;display:inline-block;margin-bottom:1.5rem}.post aside{margin:1.5em 0;padding:1rem 1.2rem;border-radius:12px;background:var(--lav)}.post aside p:first-child{margin-top:0}.post code{background:var(--lav);padding:0 .2rem}
 @media(max-width:805px){.wrap{width:calc(100% - 36px)}.hero{grid-template-columns:1fr;gap:24px}.hero h1{max-width:14ch}.notebook{min-height:0}.notebook svg{max-height:285px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:535px){.top .wrap{padding-block:12px;align-items:flex-start;flex-wrap:wrap;gap:10px}.site-nav{gap:13px}.brand{font-size:1.06rem}.notes,.feature,.tool-grid,.quick-grid{grid-template-columns:1fr}.section{padding:28px 0 37px}.hero{padding-block:42px 33px}.emmy .hero{padding-block:42px 30px}.footer .wrap{align-items:flex-start;flex-direction:column;gap:5px;padding-block:12px}}
+
+/* Small finish: preserve Emmy's original lavender-and-white look, with gentler interactions. */
+.button,.tool-card,.note,.quick-grid a,.notebook{transition:box-shadow .18s ease,border-color .18s ease,background-color .18s ease,transform .18s ease}
+.button:focus-visible,.tool-card a:focus-visible{outline:3px solid #a78acb;outline-offset:3px}
+.tool-card{box-shadow:0 2px 8px #34243d08}
+.tool-card:hover{border-color:#cfc2de;box-shadow:0 6px 18px #34243d0d;transform:translateY(-2px)}
+.notebook{box-shadow:0 3px 12px #34243d08}
+@media(prefers-reduced-motion:reduce){.button,.tool-card,.note,.quick-grid a,.notebook{transition:none}.tool-card:hover{transform:none}}
+
+/* Gentle feminine details: a little rose alongside Emmy's established lavender. */
+.emmy .stamp{background:linear-gradient(145deg,#7655a6 0%,#9b6e9b 100%);box-shadow:0 3px 9px rgba(104,72,137,.16)}
+.emmy .site-nav a[aria-current],.emmy .site-nav a:hover{text-decoration-color:#c99bb4}
+.emmy .tool-icon{background:#f2eaf7}
+.emmy .tool-card:nth-child(2) .tool-icon{background:#f8edf2;color:#98647e}
+.emmy .section .kicker{color:#936b87}
+.emmy .button.secondary{border-color:#ddcddd}
+.emmy .button.secondary:hover{background:#f8f0f6;border-color:#d8bfd0}
+
+/* A tiny floral flourish beside Emmy's wordmark. */
+.brand-flower{
+  display:inline-block;
+  width:17px;
+  height:17px;
+  margin-left:5px;
+  vertical-align:-2px;
+  flex:0 0 auto;
+  opacity:.92;
+}
+.brand:hover .brand-flower,.brand-home-link:hover .brand-flower{
+  transform:rotate(12deg);
+  transition:transform .2s ease;
+}
+
+
+/* Homepage palette follows the accent colour selected in Planner > Settings. */
+.homepage{
+  --home-accent:#7856ad;
+  --home-accent-dark:#62458c;
+  --home-accent-soft:#c8b4df;
+  --home-grid:#d6c9e4;
+  --home-border:#e6dcef;
+  --home-paper-tint:#f8f4fc;
+}
+.homepage .notebook{
+  background:color-mix(in srgb,var(--home-accent) 12%,white);
+  border-color:color-mix(in srgb,var(--home-accent) 24%,white);
+}
+.homepage .stamp{background:var(--home-accent)}
+.homepage .kicker{color:var(--home-accent)}
+.homepage .button.primary{background:var(--home-accent);border-color:var(--home-accent)}
+.homepage .button.primary:hover{background:var(--accent-hover)}
+.homepage .button.secondary{color:var(--home-accent);border-color:color-mix(in srgb,var(--home-accent) 30%,white)}
+.homepage .button.secondary:hover{background:color-mix(in srgb,var(--home-accent) 10%,white)}
+.homepage .tool-icon{color:var(--home-accent)}
+.homepage .brand-flower g{fill:var(--home-accent)}
+.homepage .brand-flower circle{fill:color-mix(in srgb,var(--home-accent) 48%,#e2c36f)}
+@media(prefers-reduced-motion:no-preference){
+  .homepage .notebook{transition:background .2s ease,border-color .2s ease}
+}
+
+
+/* Fallback-safe theme application for the homepage. */
+.homepage .notebook{background:var(--home-accent-soft);background:color-mix(in srgb,var(--home-accent) 12%,white)}
+.homepage .button.secondary{border-color:var(--home-accent-soft);border-color:color-mix(in srgb,var(--home-accent) 30%,white)}
+.homepage .button.secondary:hover{background:var(--home-accent-soft);background:color-mix(in srgb,var(--home-accent) 10%,white)}
+
+
+/* Full homepage theme binding: no fixed purple/rose palette on homepage components. */
+.homepage{
+  background:var(--paper);
+  color:var(--ink);
+}
+.homepage .top{background:var(--paper);border-color:var(--line)}
+.homepage .brand,.homepage .site-nav a{color:var(--ink)}
+.homepage .site-nav a:hover,.homepage .site-nav [aria-current]{text-decoration-color:var(--accent)}
+.homepage .stamp{background:var(--accent);box-shadow:0 3px 9px color-mix(in srgb,var(--accent) 18%,transparent)}
+.homepage .hero h1{color:var(--ink)}
+.homepage .kicker,.homepage .section .kicker{color:var(--accent)}
+.homepage .lede,.homepage .section p,.homepage .tool-card p,.homepage .quick-grid small{color:var(--muted)}
+.homepage .notebook{background:var(--lav);border-color:var(--line)}
+.homepage .button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.homepage .button.primary:hover{background:var(--accent-hover)}
+.homepage .button.secondary{background:var(--white);color:var(--accent);border-color:var(--line)}
+.homepage .button.secondary:hover{background:var(--lav);border-color:var(--accent)}
+.homepage .section{border-color:var(--line)}
+.homepage .tool-card,.homepage .note,.homepage .quick-grid a{background:var(--white);border-color:var(--line);color:var(--ink)}
+.homepage .tool-card:hover{border-color:var(--accent)}
+.homepage .tool-icon{background:var(--lav);color:var(--accent)}
+.homepage .tool-card:nth-child(2) .tool-icon{background:var(--mint);color:var(--accent)}
+.homepage .quick-grid a:hover{background:var(--lav)}
+.homepage .feature{background:var(--mint);border-color:var(--line)}
+.homepage .footer{border-color:var(--line);color:var(--muted)}
+.homepage .brand-flower g{fill:var(--accent)}
+.homepage .brand-flower circle{fill:var(--home-gold)}
+.homepage .brand-flower path{stroke:var(--home-sage)}
+
+/* Shared Emmy identity: wordmark and flower petals follow the selected accent. */
+.brand .wordmark{color:var(--accent)}
+.brand-flower{display:inline-block;width:20px;height:20px;flex:0 0 auto}
+.brand-flower g{fill:var(--accent)}

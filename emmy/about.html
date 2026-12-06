@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="About Emmy and the person behind the maths teaching toolkit.">
+<title>About | Emmy</title><link rel="icon" href="./emmy.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?v=353"><link rel="stylesheet" href="./content.css?v=1">
+</head><body class="emmy">
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="stamp">E</span> <span class="wordmark">Emmy</span> <svg class="brand-flower" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="var(--accent)"><ellipse cx="12" cy="5.2" rx="2.6" ry="4"/><ellipse cx="18.1" cy="10" rx="2.6" ry="4" transform="rotate(72 18.1 10)"/><ellipse cx="15.8" cy="17.1" rx="2.6" ry="4" transform="rotate(144 15.8 17.1)"/><ellipse cx="8.2" cy="17.1" rx="2.6" ry="4" transform="rotate(216 8.2 17.1)"/><ellipse cx="5.9" cy="10" rx="2.6" ry="4" transform="rotate(288 5.9 10)"/></g><circle cx="12" cy="12" r="2.1" fill="#C9A45F"/><path d="M12 19.5c-.2 1.5-.9 2.5-2.1 3.4" fill="none" stroke="#8EAA91" stroke-width="1.2" stroke-linecap="round"/></svg></a><nav class="site-nav" aria-label="Emmy"><a href="./index.html">Home</a><a href="./planner.html">Planner</a><a href="./explore.html">Visualisers</a><a href="./about.html" aria-current="page">About</a></nav></div></header>
+<main class="content-main"><h1 class="content-title">About me</h1><article id="markdownContent" class="markdown-body" aria-live="polite">Loading…</article></main>
+<footer class="content-footer"><div class="wrap"><span>Emmy · Maths teaching tools</span><a href="./index.html">Back to Emmy home</a></div></footer>
+<script src="./markdown.js"></script><script>
+fetch('./about.md').then(r=>{if(!r.ok)throw Error('Could not load about.md');return r.text()})
+.then(md=>document.getElementById('markdownContent').innerHTML=EmmyMarkdown.render(md))
+.catch(()=>document.getElementById('markdownContent').textContent='Could not load about.md. Check that the file is in the Emmy folder.');
+</script></body></html>

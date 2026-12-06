@@ -38,3 +38,11 @@
  .slides212 .toolbar-group button{min-height:34px}
  .slides212 .workspace>.hint{display:none}
 }
+
+/* Keep the legacy compatibility trigger available to scripts, but show only the single Question control. */
+.slides212 .toolbar #quickSequence[hidden],.slides212 .build-actions[hidden],.slides212 #quickSequenceTopLegacy{display:none!important}
+
+.p3-observe-control [hidden]{display:none!important}
+
+/* One visible Question control: keep legacy trigger elements hidden for script compatibility. */
+.slides212 #quickSequence{display:none!important}

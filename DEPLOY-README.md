@@ -1,7 +1,7 @@
-# Emmy 3.1.2 · blog and teaching tools preview
+# Emmy v1.0 · blog and teaching tools preview
 
 ## Try it first
-Unzip into a new folder and open the top-level `index.html` in Chrome. The personal homepage, Emmy homepage and tools are all static. Use an HTTP preview or GitHub Pages to test the cross-tab **Add to slide** bridge as a same-origin workflow; if a browser restricts cross-tab communication for `file:` pages, use **Download diagram** for the offline preview.
+Unzip into a new folder and open the top-level `index.html` in Chrome. The root address opens the planner directly. The Emmy wordmark in the planner links back to /emmy/, the homepage. Use an HTTP preview or GitHub Pages to test the cross-tab **Add to slide** bridge as a same-origin workflow; if a browser restricts cross-tab communication for `file:` pages, use **Download diagram** for the offline preview.
 
 ## 3.1.2: booklet pages and hidden edges
 - In **Slides**, select a slide and click **Booklet page**. Enter a page or range, such as 12 or 12–14; leave it blank or use **Remove label** to hide it. The reference stays on this slide in Teach, including panel focus, and in rendered slide exports.
@@ -18,7 +18,7 @@ Unzip into a new folder and open the top-level `index.html` in Chrome. The perso
 - Prisms and the square-based pyramid animate. Cylinders and cones switch to an exact flat diagram (rectangle with two circles, or sector with a circle). A sphere rotates but has no exact flat net; the app can explain why.
 
 ## Proposed GitHub Pages layout
-- `/` Unnamed personal homepage in a cream and lavender notebook theme. Emmy is its only link; add future content below the opening panel in the top-level `index.html`.
+- `/` Redirects directly to `/emmy/`.
 - `/emmy/` Emmy homepage and quick links to manipulatives.
 - `/emmy/planner.html` Lesson planner, Slides and Teach.
 - `/emmy/explore.html` Searchable visualisation suite and presentation board.
@@ -31,3 +31,34 @@ Save existing lessons as JSON and keep private school materials out of Git. Use 
 
 ## Manipulatives
 Signed counters, fraction area models, ratio sharing bars, reverse percentage bars, signed algebra tiles, equation balance, a circle angle lab, mean as equal sharing, and a two-dice sums experiment. In **Present**, use **Show controls** to access settings without leaving the board. Use **Reveal answer** when you choose. Opening a visualiser on its own never changes a lesson.
+
+
+## About page and blog updates
+- Edit `emmy/about.md` to update the About page. The page reads this Markdown file directly.
+- Put blog posts in `emmy/blog/` as Markdown (`.md`) files.
+- Add each post to `emmy/blog/posts.json` with `file`, `title`, `date` (`YYYY-MM-DD`) and `excerpt`. GitHub Pages is static hosting and does not expose automatic directory listings, so the manifest is the small index that tells the Blog page which Markdown files to show.
+- Markdown supports headings, paragraphs, bold, italics, lists, blockquotes, inline code and links.
+
+
+## Lesson information fields
+The lesson information and objectives section uses a responsive two-column layout on larger screens and a single-column layout on smaller screens. Labels sit above consistently sized free-text fields to avoid cramped inline label/input alignment. The styling lives in `emmy/planner3.css`.
+
+
+## Blog status
+The Markdown blog folder and posts manifest are retained for a future release, but Blog links are intentionally hidden from the public navigation and homepage until there is content to publish.
+
+
+## Question options layout
+The expanded question-options area uses a responsive two-column form layout with labels above consistent-width controls. Longer fields (scaffold and private notes) span the full width; the maths symbol toolbar sits on its own row. On narrow screens the form stacks into one column. The flower petals in the Emmy wordmark are now purple.
+
+
+## Homepage illustration
+The homepage hero illustration is a self-contained SVG in `emmy/index.html`. It uses simple geometric shapes with clearly separated areas: an isometric prism, a quartered circle and an equation strip. Edit the SVG directly if you want to change the illustration later.
+
+
+## Homepage theme synchronisation
+The homepage reads the same `maths-studio-preferences` localStorage record as Planner Settings. The selected Accent colour updates the homepage buttons, stamp, headings, notebook panel, graph-paper grid and purple illustration strokes. The existing Seasonal theme preference is also applied on the homepage via `seasonal.js`. Because preferences are stored locally per browser and domain, open the homepage and planner on the same published domain/browser profile to share the selection.
+
+
+## Theme cache refresh
+The homepage stylesheet reference is versioned as `site.css?v=351` so browsers and GitHub Pages fetch the updated accent-aware homepage styles instead of a cached earlier stylesheet.

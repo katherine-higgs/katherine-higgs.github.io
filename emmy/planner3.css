@@ -23,3 +23,319 @@
 /* Keep the Slides tab visible beside Plan in both views (older rules hid it). */
 header .mode-nav #buildTab{display:inline-block!important}
 #developSlide{display:none!important}
+
+
+/* Polished teaching-plan disclosure and form layout. */
+.p3-notes{padding:0;overflow:hidden;border:1px solid #e2dbea;border-radius:14px;background:#fff;box-shadow:0 2px 8px #30283d08}
+.p3-notes>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:13px 17px;list-style:none;background:linear-gradient(105deg,#fbf9fe 0%,#f7f3fb 100%);cursor:pointer;user-select:none}
+.p3-notes>summary::-webkit-details-marker{display:none}
+.p3-notes>summary::before{content:'＋';display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:#eee7f8;color:#7856ad;font-size:16px;font-weight:700;transition:transform .18s ease,background .18s ease}
+.p3-notes[open]>summary::before{content:'−';background:#7856ad;color:#fff}
+.p3-notes-summary-title{font-size:14px;font-weight:700;color:#604582}
+.p3-notes-summary-meta{margin-left:auto;color:#8a8095;font-size:11px;font-weight:500}
+.p3-notes[open]>summary{border-bottom:1px solid #eee8f3}
+.p3-notes[open]>summary{margin-bottom:0}
+.p3-note-grid,.p3-stage-notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:18px}
+.p3-workspace .p3-note-field,.p3-workspace .p3-minutes-field,.p3-workspace .p3-observe-focus-field{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;margin:0;color:#62576f;font-size:12px;font-weight:650;line-height:1.35}
+.p3-workspace .p3-note-field textarea,.p3-workspace .p3-observe-focus-field textarea{display:block;width:100%;min-height:76px;padding:10px 11px;border:1px solid #e3dce9;border-radius:9px;background:#fff;color:#30283d;font-family:inherit;font-size:13px;font-weight:400;line-height:1.5;resize:vertical;transition:border-color .15s ease,box-shadow .15s ease}
+.p3-workspace .p3-note-field textarea:focus,.p3-workspace .p3-observe-focus-field textarea:focus,.p3-workspace .p3-minutes-field input:focus{outline:none;border-color:#9b7bc1;box-shadow:0 0 0 3px #7856ad18}
+.p3-observe-control{display:flex;flex-direction:column;gap:10px;min-width:0;padding:13px;border:1px solid #e4d9f0;border-radius:11px;background:#faf7fd}
+.p3-workspace .p3-observe-control>.p3-check{display:flex!important;flex-direction:row!important;align-items:center;gap:9px;margin:0;color:#604582;font-size:13px;font-weight:700}
+.p3-observe-control .p3-check input{width:16px;height:16px;margin:0;accent-color:#7856ad}
+.p3-workspace .p3-observe-focus-field[hidden]{display:none!important}
+.p3-workspace .p3-minutes-field{max-width:190px;justify-content:flex-start}
+.p3-field-hint{color:#9a91a3;font-size:10px;font-weight:500}
+.p3-workspace .p3-minutes-field input{width:100%;max-width:150px;min-height:38px;padding:8px 10px;border:1px solid #e3dce9;border-radius:9px;background:#fff;font-size:13px}
+.p3-stage-notes-grid .p3-note-field{grid-column:1/-1}
+.p3-stage-notes-grid .p3-note-field textarea{min-height:82px}
+.brand-home-link{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:11px;flex-shrink:0}
+.brand-home-link:hover .logo{filter:brightness(.94);transform:translateY(-1px)}
+.brand-home-link .logo{transition:filter .15s ease,transform .15s ease}
+.brand-home-link:focus-visible{outline:3px solid #b69bd8;outline-offset:4px}
+@media(max-width:760px){.p3-note-grid,.p3-stage-notes-grid{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px}.p3-stage-notes-grid .p3-note-field{grid-column:auto}.p3-workspace .p3-minutes-field{max-width:100%}.p3-workspace .p3-minutes-field input{max-width:180px}.p3-notes>summary{padding:12px}.p3-notes-summary-meta{font-size:10px}}
+
+/* v1.0 refinement: soft, feminine polish while keeping the familiar Emmy interface. */
+.planner3 main{background:#f7f5fa}
+.planner3 .p3-workspace{color:#30283b;gap:16px}
+.planner3 .p3-head h1{letter-spacing:-.035em;color:#40334f}
+.planner3 .p3-section,.planner3 .p3-live-preview,.planner3 .p3-notes{border-color:#e5ddeb;box-shadow:0 3px 12px rgba(73,48,91,.045)}
+.planner3 .p3-grouphead{background:linear-gradient(100deg,#fcfaff 0%,#f8f5fb 100%);border-bottom-color:#eee7f2}
+.planner3 .p3-grouphead .p3-headtext>strong{color:#654987;letter-spacing:-.01em}
+.planner3 .p3-headtext input{color:#49385c}
+.planner3 .p3-headtext input::placeholder{color:#a79aad}
+.planner3 .p3-question-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:#fff;border:1px solid #e6deeb;border-radius:12px;box-shadow:0 2px 8px rgba(73,48,91,.035)}
+.planner3 .p3-question-toolbar>span{margin:0 5px 0 1px;color:#8a7c94;font-size:10px;font-weight:750;letter-spacing:.1em}
+.planner3 .p3-question-toolbar button{min-height:35px;border-radius:9px;font-weight:650}
+.planner3 .p3-question-toolbar button:not(.primary){background:#f8f4fb;border-color:#e6ddec;color:#6b4b8d}
+.planner3 .p3-question-toolbar button:not(.primary):hover{background:#f1eaf7;border-color:#d8c8e4}
+.planner3 .p3-question-toolbar button.primary{background:#7957aa;border-color:#7957aa;box-shadow:0 2px 5px rgba(94,62,133,.13)}
+.planner3 .p3-notes{border-radius:13px;background:#fff}
+.planner3 .p3-notes>summary{gap:11px;min-height:58px;padding:12px 16px;background:linear-gradient(105deg,#fcfaff 0%,#f8f4fb 100%)}
+.planner3 .p3-notes-summary-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:#eee7f6;color:#7957aa;font-size:16px}
+.planner3 .p3-notes-summary-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.planner3 .p3-notes-summary-title{font-size:13px;color:#60447f}
+.planner3 .p3-notes-summary-meta{margin:0;font-size:10px;color:#92869b;font-weight:450}
+.planner3 .p3-notes-summary-state{margin-left:auto;padding:4px 8px;border-radius:999px;background:#f3edf7;color:#887496;font-size:10px;font-weight:650}
+.planner3 .p3-notes[open]>summary{border-bottom:1px solid #eee7f2}
+.planner3 .p3-note-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:13px;padding:14px}
+.planner3 .p3-note-section{min-width:0;padding:14px;border:1px solid #ece5f0;border-radius:11px;background:#fff}
+.planner3 .p3-note-section-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 13px;padding:0 0 11px;border-bottom:1px solid #f0eaf3}
+.planner3 .p3-note-step{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:9px;background:#f0e9f6;color:#7957a7;font-size:10px;font-weight:750}
+.planner3 .p3-note-section-head>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.planner3 .p3-note-section-head strong{color:#58436c;font-size:12px;font-weight:750}
+.planner3 .p3-note-section-head small,.planner3 .p3-observe-copy small,.planner3 .p3-minutes-field small{color:#94899c;font-size:10px;line-height:1.45;font-weight:450}
+.planner3 .p3-note-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.planner3 .p3-note-fields .p3-note-field:last-child:nth-child(odd){grid-column:1/-1}
+.planner3 .p3-workspace .p3-note-field{gap:6px;color:#66566f;font-size:11px;font-weight:700}
+.planner3 .p3-workspace .p3-note-field textarea,.planner3 .p3-workspace .p3-observe-focus-field textarea{min-height:70px;padding:9px 10px;border:1px solid #e8e0ec;border-radius:8px;background:#fdfcfe;color:#352d3d;font-size:12px;line-height:1.5}
+.planner3 .p3-workspace .p3-note-field textarea::placeholder,.planner3 .p3-workspace .p3-observe-focus-field textarea::placeholder{color:#b0a6b5}
+.planner3 .p3-workspace .p3-note-field textarea:focus,.planner3 .p3-workspace .p3-observe-focus-field textarea:focus,.planner3 .p3-workspace .p3-minutes-field input:focus{border-color:#b58fc8;box-shadow:0 0 0 3px rgba(181,143,200,.14)}
+.planner3 .p3-observe-control{grid-column:1/-1;display:grid;grid-template-columns:minmax(170px,1fr) auto;align-items:center;gap:9px 16px;padding:13px 14px;border:1px solid #eadfea;border-radius:10px;background:linear-gradient(105deg,#fcf8fc,#faf7fc)}
+.planner3 .p3-observe-copy{display:flex;flex-direction:column;gap:3px}
+.planner3 .p3-observe-copy strong{color:#674a7e;font-size:12px}
+.planner3 .p3-workspace .p3-observe-control>.p3-check{padding:7px 10px;border:1px solid #e6d9ec;border-radius:8px;background:#fff;color:#6d4d86;font-size:11px}
+.planner3 .p3-observe-control .p3-observe-focus-field{grid-column:1/-1}
+.planner3 .p3-workspace .p3-minutes-field{max-width:100%;display:grid;grid-template-columns:1fr minmax(100px,150px);align-items:center;gap:3px 12px;padding:10px 12px;border:1px solid #ece5ef;border-radius:9px;background:#fff}
+.planner3 .p3-minutes-field>span{color:#66566f;font-size:11px;font-weight:700}
+.planner3 .p3-minutes-field small{grid-column:1;grid-row:2}
+.planner3 .p3-workspace .p3-minutes-field input{grid-column:2;grid-row:1/3;max-width:150px;min-height:36px;border-color:#e8e0ec;background:#fdfcfe}
+.planner3 .p3-stage-notes-grid{align-items:end}
+.planner3 .p3-stage-notes-grid .p3-note-field textarea{min-height:90px}
+.planner3 .p3-activity-buttons{border-top-color:#f0eaf3}
+.planner3 .p3-activity-buttons button{border-radius:9px;background:#fbf9fd;border-color:#e5dceb;color:#684b85}
+.planner3 .p3-activity-buttons button:hover{background:#f4edf8;border-color:#d5c4e2}
+.planner3 .p3-live-preview{border-radius:14px}
+.planner3 .p3-live-canvas{background:#fff;border-color:#e9e3ed}
+@media(max-width:760px){.planner3 .p3-note-grid{grid-template-columns:minmax(0,1fr);padding:11px}.planner3 .p3-note-fields{grid-template-columns:minmax(0,1fr)}.planner3 .p3-note-fields .p3-note-field:last-child:nth-child(odd){grid-column:auto}.planner3 .p3-observe-control{grid-template-columns:1fr}.planner3 .p3-workspace .p3-minutes-field{grid-template-columns:1fr minmax(100px,140px)}.planner3 .p3-question-toolbar{align-items:stretch}.planner3 .p3-question-toolbar>span{width:100%}}
+.planner3 .p3-stage-notes-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);gap:14px;align-items:end;padding:14px}
+.planner3 .p3-stage-notes-grid .p3-note-field{grid-column:auto}
+.planner3 .p3-stage-notes-grid .p3-note-field textarea{width:100%;min-height:78px;padding:9px 10px;border:1px solid #e8e0ec;border-radius:8px;background:#fdfcfe;color:#352d3d;font-family:inherit;font-size:12px;line-height:1.5;font-weight:400;resize:vertical}
+.planner3 .p3-stage-notes-grid .p3-note-field textarea:focus{outline:none;border-color:#b58fc8;box-shadow:0 0 0 3px rgba(181,143,200,.14)}
+@media(max-width:760px){.planner3 .p3-stage-notes-grid{grid-template-columns:1fr}.planner3 .p3-stage-notes-grid .p3-minutes-field{grid-template-columns:1fr minmax(100px,140px)}}
+
+
+/* Question choices live inside each question card, not in a global toolbar. */
+.p3-actions{position:relative;align-items:flex-start}
+.p3-question-choice-menu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:235px;max-width:min(300px,90vw);padding:6px;border:1px solid #e3d7e9;border-radius:12px;background:#fff;box-shadow:0 12px 28px rgba(57,39,73,.14);display:flex;flex-direction:column;gap:3px}
+.p3-question-choice-menu[hidden]{display:none!important}
+.p3-question-choice-menu button{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:2px!important;width:100%;min-height:0!important;padding:9px 11px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#59416f!important;text-align:left!important}
+.p3-question-choice-menu button:hover,.p3-question-choice-menu button:focus-visible{background:#f7f1f8!important;outline:0}
+.p3-question-choice-menu button strong{font-size:12px;font-weight:750}
+.p3-question-choice-menu button small{font-size:10px;color:#95889c;font-weight:450}
+.p3-question-choice-menu button+button{border-top:1px solid #f1eaf2!important}
+
+/* A little extra softness: keep Emmy purple, add restrained rose details. */
+.planner3 .p3-grouphead{border-left:3px solid #d9b6c8}
+.planner3 .p3-note-step{background:#f5eaf0;color:#98647e}
+.planner3 .p3-observe-control{border-color:#eadde8;background:linear-gradient(105deg,#fdf8fb,#faf7fc)}
+.planner3 .p3-workspace input:focus-visible,.planner3 .p3-workspace textarea:focus-visible,.planner3 .p3-workspace select:focus-visible{outline:2px solid #c99bb4;outline-offset:1px}
+@media(max-width:760px){.p3-question-choice-menu{max-width:calc(100vw - 44px)}}
+
+/* Let the contextual question menu sit above neighbouring cards without clipping. */
+.p3-question:has(.p3-question-choice-menu:not([hidden])){position:relative;z-index:6;overflow:visible}
+
+
+/* Lesson information: calm, aligned free-text fields.
+   Keep labels above inputs so long labels never collide with textareas. */
+.p3-note-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:24px;
+  row-gap:20px;
+  align-items:start;
+  padding:4px 2px 8px;
+}
+.p3-note-grid>label{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:7px;
+  min-width:0;
+  color:#594b65;
+  font-size:13px;
+  line-height:1.35;
+  font-weight:650;
+}
+.p3-note-grid>label textarea{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:76px;
+  height:76px;
+  padding:11px 13px;
+  border:1px solid #ded5e4;
+  border-radius:10px;
+  background:#fdfbfd;
+  color:#393141;
+  font:400 13px/1.55 inherit;
+  resize:vertical;
+  transition:border-color .16s ease,background .16s ease,box-shadow .16s ease;
+}
+.p3-note-grid>label textarea:hover{
+  border-color:#cbb9d5;
+  background:#fff;
+}
+.p3-note-grid>label textarea:focus{
+  outline:none;
+  border-color:#a985bf;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(169,133,191,.13);
+}
+.p3-note-grid>label textarea::placeholder{color:#a69baa}
+.p3-lessonnotes{
+  overflow:hidden;
+}
+.p3-lessonnotes[open] .p3-note-grid{
+  padding-top:6px;
+}
+.p3-lessonnotes>summary{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:48px;
+  color:#614a72;
+  font-size:14px;
+  font-weight:750;
+}
+.p3-lessonnotes>summary::marker{color:#9878ad}
+@media(max-width:760px){
+  .p3-note-grid{grid-template-columns:minmax(0,1fr);row-gap:15px}
+  .p3-note-grid>label textarea{min-height:72px;height:72px}
+}
+
+/* Subtle, grown-up feminine finish: rose-plum accents, not decorative clutter. */
+:root{
+  --emmy-rose:#b9829d;
+  --emmy-rose-soft:#fbf5f8;
+  --emmy-plum:#76547f;
+}
+.p3-workspace .p3-head h1{letter-spacing:-.025em}
+.p3-workspace button:focus-visible,
+.p3-workspace input:focus-visible,
+.p3-workspace textarea:focus-visible,
+.p3-workspace select:focus-visible{
+  outline:2px solid rgba(185,130,157,.72);
+  outline-offset:2px;
+}
+.p3-workspace .p3-tools button,
+.p3-workspace .p3-next button,
+.p3-workspace .p3-section button{
+  border-radius:10px;
+}
+.p3-workspace .p3-next{
+  border-top:1px solid #eee5ee;
+  margin-top:5px;
+}
+.p3-workspace .p3-next button:not(.primary){
+  border-color:#e4d5e1;
+  color:#76547f;
+  background:#fffafd;
+}
+
+.brand-home-link .brand-flower{display:inline-block;width:16px;height:16px;margin-left:4px;vertical-align:-2px;flex:0 0 auto;opacity:.92}
+.brand-home-link:hover .brand-flower{transform:rotate(12deg);transition:transform .2s ease}
+
+
+/* Question options: consistent, calm free-text fields just like lesson information. */
+.p3-qoptions[open]{
+  display:block;
+  padding:12px 0 2px;
+}
+.p3-qoptions>summary{
+  display:flex;
+  align-items:center;
+  min-height:30px;
+  margin-bottom:12px;
+  color:#756181;
+  font-size:13px;
+  font-weight:650;
+}
+.p3-option-layout{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px 18px;
+  align-items:start;
+  padding:2px 0 8px;
+}
+.p3-option-layout>label{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+  min-width:0;
+  color:#594b65;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:650;
+}
+.p3-option-layout>label input:not([type="checkbox"]),
+.p3-option-layout>label textarea,
+.p3-option-layout>label select{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  padding:10px 12px;
+  border:1px solid #ded5e4;
+  border-radius:9px;
+  background:#fdfbfd;
+  color:#393141;
+  font:400 13px/1.5 inherit;
+}
+.p3-option-layout>label textarea{
+  min-height:76px;
+  height:76px;
+  resize:vertical;
+}
+.p3-option-layout>label textarea[rows="3"]{min-height:88px;height:88px}
+.p3-option-layout>label input::placeholder,
+.p3-option-layout>label textarea::placeholder{color:#a69baa}
+.p3-option-layout>label input:focus,
+.p3-option-layout>label textarea:focus,
+.p3-option-layout>label select:focus{
+  outline:none;
+  border-color:#a985bf;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(169,133,191,.13);
+}
+.p3-option-layout>label.p3-check{
+  flex-direction:row;
+  align-items:center;
+  gap:9px;
+  min-height:38px;
+  padding:8px 11px;
+  border:1px solid #e9e0eb;
+  border-radius:9px;
+  background:#fcf9fd;
+}
+.p3-option-layout>label.p3-check input{width:16px;height:16px;flex:0 0 auto}
+.p3-option-wide{grid-column:1/-1;min-width:0}
+.p3-option-layout>.p3-symbols{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:2px 0;
+}
+.p3-option-layout>.p3-symbols button{
+  min-width:36px;
+  min-height:36px;
+  padding:5px 9px;
+  border:1px solid #e2d9e8;
+  border-radius:9px;
+  background:#fff;
+  color:#614b70;
+}
+.p3-option-layout>.p3-symbols button:hover{
+  background:#f6f0f8;
+  border-color:#cdb9d9;
+}
+.p3-option-layout .p3-option-wide>button{
+  min-height:36px;
+}
+@media(max-width:760px){
+  .p3-option-layout{grid-template-columns:minmax(0,1fr);gap:13px}
+  .p3-option-wide{grid-column:1}
+  .p3-option-layout>label textarea{height:72px;min-height:72px}
+}

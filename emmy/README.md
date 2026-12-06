@@ -446,7 +446,7 @@ The shared text renderer now typesets whole mathematical runs (e.g. polynomials,
 - **Visualise:** Tabs keep their own destinations. Adding to a generated activity puts the visual on a separate slide after the activity or teaching chunk, so the original questions stay editable in Planner. A freeform slide still receives the visual in its selected panel.
 
 
-## v3.2.0 — Integrated Plan / Slides workspace
+## v1.0 — Integrated Plan / Slides workspace
 
 - Reorganised the primary workspace into **Plan**, **Slides**, **File**, and **Present**.
 - Plan is the sequence-first lesson workspace; Slides opens the full slide editor.
