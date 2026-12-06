@@ -264,7 +264,7 @@ function crossSection(q){
  const centre=pts.reduce((a,p)=>[a[0]+p.xy[0]/pts.length,a[1]+p.xy[1]/pts.length],[0,0]);pts.sort((a,b)=>Math.atan2(a.xy[1]-centre[1],a.xy[0]-centre[0])-Math.atan2(b.xy[1]-centre[1],b.xy[0]-centre[0]));
  const poly=pts.map(p=>p.xy.map(v=>v.toFixed(2)).join(',')).join(' ');
  const xs=pts.map(p=>p.xyz[0]),ys=pts.map(p=>p.xyz[1]),zs=pts.map(p=>p.xyz[2]);
- return {axis,level,points:pts,poly,label:`${pts.length}-sided cross-section`,bounds:{x:[Math.min(...xs),Math.max(...xs)],y:[Math.min(...ys),Math.max(...ys)],z:[Math.min(...zs),Math.max(...zs)]}};
+ return {axis,level,points:pts.map(p=>({...p,screen:[pr.X(p.xy[0]),pr.Y(p.xy[1])]})),poly,label:`${pts.length}-sided cross-section`,bounds:{x:[Math.min(...xs),Math.max(...xs)],y:[Math.min(...ys),Math.max(...ys)],z:[Math.min(...zs),Math.max(...zs)]}};
 }
 async function png(q){let url;try{url=URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 800 500"><rect width="800" height="500" fill="white"/>${markup(q)}</svg>`],{type:'image/svg+xml'}));const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');c.width=1600;c.height=1000;c.getContext('2d').drawImage(im,0,0);return c.toDataURL('image/png');}finally{if(url)URL.revokeObjectURL(url)}}
 window.EmmyNets={kinds,defaults,clean,markup,png,projectNet,makeSolid,prismSection,crossSection,frontFaces,curved,canUnfold,noNetText};})();

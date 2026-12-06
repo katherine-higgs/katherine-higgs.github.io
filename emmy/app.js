@@ -79,7 +79,7 @@ function blockSolidState(b){return b.kind==='image'?EmmyNets.clean(b.net):diagra
 function solidSlideSVG(b,q){
  const angle=b.kind==='diagram'?rotationOf(b):0, view=angle?'-74 -224 948 948':'0 0 800 500';
  let raw=EmmyNets.markup(q);
- if(q.sliceMode){const cut=EmmyNets.crossSection({...q,fold:100});if(cut&&cut.points?.length>=3){const pts=cut.points.map(p=>p.xy.map(v=>Number(v).toFixed(2)).join(',')).join(' ');raw+=`<polygon points="${pts}" fill="#b99add" fill-opacity=".72" stroke="#68449b" stroke-width="4" stroke-linejoin="round"/>`;}}
+ if(q.sliceMode){const cut=EmmyNets.crossSection({...q,fold:100});if(cut&&cut.points?.length>=3){const pts=cut.points.map(p=>(p.screen||p.xy).map(v=>Number(v).toFixed(2)).join(',')).join(' ');raw+=`<polygon points="${pts}" fill="#b99add" fill-opacity=".72" stroke="#68449b" stroke-width="4" stroke-linejoin="round"/>`;}}
  if(b.kind==='diagram'&&b.labelOffsets&&q.fold===diagramSolidState(b)?.fold){
   const offsets=Object.fromEntries(Object.keys(b.labelOffsets).map(k=>[k,labelOffset(b,k).map(n=>n*2.5)]));
   raw=positionedLabels(raw,{labelOffsets:offsets});

@@ -84,8 +84,8 @@ function renderPreview(){
 }
 function updateThumb(i){const r=pending[i],card=document.querySelector(`[data-region="${i}"]`);if(!card)return;card.querySelector('.pdf-region-thumb img').src=cropData(r);}
 function openReview(regions,fileName){
-  pending=regions;const selected=regions.filter(r=>r.checked).length;
-  const html=`<p class="muted">Emmy has found ${regions.length} possible section${regions.length===1?'':'s'} in <strong>${esc(fileName)}</strong>. Review the crops, untick anything you don't want, and adjust the top or bottom of a crop if needed.</p><p class="muted">This first version looks for strong horizontal table borders. It may treat a page without clear borders as one section.</p><div id="pdfSectionPreview" class="pdf-section-preview"></div><div class="dialog-actions"><button id="pdfCancel">Cancel</button><button id="pdfCreate" class="primary">Create ${selected} slide${selected===1?'':'s'}</button></div>`;
+  pending=regions;const selectedCount=regions.filter(r=>r.checked).length;
+  const html=`<p class="muted">Emmy has found ${regions.length} possible section${regions.length===1?'':'s'} in <strong>${esc(fileName)}</strong>. Review the crops, untick anything you don't want, and adjust the top or bottom of a crop if needed.</p><p class="muted">This first version looks for strong horizontal table borders. It may treat a page without clear borders as one section.</p><div id="pdfSectionPreview" class="pdf-section-preview"></div><div class="dialog-actions"><button id="pdfCancel">Cancel</button><button id="pdfCreate" class="primary">Create ${selectedCount} slide${selectedCount===1?'':'s'}</button></div>`;
   window.emmyPdfDialog?.(html);
   $('pdfCancel').onclick=()=>{window.emmyPdfClose?.();pending=[];};
   const updateCount=()=>{const n=pending.filter(r=>r.checked).length;$('pdfCreate').textContent=`Create ${n} slide${n===1?'':'s'}`;$('pdfCreate').disabled=n===0;};

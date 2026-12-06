@@ -463,3 +463,9 @@ This is a browser-only static application. Open `index.html` or deploy the folde
 - Crops are embedded into the lesson as images to preserve the source typography and diagrams. Adjust each crop's top and bottom before creating slides.
 - The PDF bytes are processed in the browser and are not uploaded. PDF.js 4.10.38 is loaded from jsDelivr when the feature is first used; the browser must be able to reach `cdn.jsdelivr.net`. If school policy blocks third-party code, do not use this feature until the library can be self-hosted in the project.
 - Version one is designed for clearly bordered horizontal sections. Unbordered or complex multi-column layouts may be detected as one region or incorrectly split; always review the crop preview before importing.
+
+
+### Cross-section rendering correction (v1.0 maintenance)
+- Corrected cross-section overlays to use the same scaled, rotated screen coordinates as the rendered solid. Previously, raw projected 3D coordinates were inserted directly into SVG screen space, so the highlighted cut could appear detached, misplaced or blob-like.
+- Applied the same coordinate correction in Visualise and in Teach/presentation slides.
+- Verified intersection polygons for cuboids, cubes, triangular prisms and square-based pyramids using the local geometry engine.
