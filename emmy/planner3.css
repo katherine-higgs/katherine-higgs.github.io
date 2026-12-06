@@ -19,3 +19,6 @@
 .p3-activity-buttons{display:flex;flex-wrap:wrap;gap:7px;padding:8px 0 2px;border-top:1px solid #eee9f3}
 .p3-activity-buttons button{font-size:12px;padding:7px 10px;min-height:32px;background:#fbf9fd;border:1px solid #ded5e9;border-radius:7px;color:#594078}
 .p3-activity-buttons button:hover{background:#f1ebf8;border-color:#bca9d2}
+
+/* Keep the Slides tab visible beside Plan in both views (older rules hid it). */
+header .mode-nav #buildTab{display:inline-block!important}
