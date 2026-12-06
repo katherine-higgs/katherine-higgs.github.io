@@ -133,7 +133,11 @@ function renderPrint3(layout='minimal',annotation='medium'){
    if(i===0&&st.activity2?.notes?.trim()&&!comments.includes(st.activity2.notes.trim()))comments.push(st.activity2.notes.trim());
    if(i===0&&chunk&&(chunk.observeEnabled3===undefined?!!chunk.observe3:!!chunk.observeEnabled3)&&chunk.observe3?.trim())comments.push('Active observation: '+chunk.observe3.trim());
    const diagnostic=slide.diagnostic?.options?.map((o,j)=>`${'ABCD'[j]}: ${esc(o.reason)}`).join(' · ');
-   rows.push(`<tr><td class="p3-pr-number">${number}</td><td class="p3-pr-thumb"><div class="p3-pr-slide">${svg(slide,{showAnswers:false})}</div></td><td class="p3-pr-activity"><b>${esc(roleOf(st))}</b><span>${esc(groupTitle(g))}</span>${diagnostic?`<small>${diagnostic}</small>`:''}</td><td class="p3-pr-time">${i===0&&Number(st.minutes)>0?`${Number(st.minutes)} min`:''}</td><td class="p3-pr-notes">${comments.length?`<div class="p3-pr-comments">${comments.map(x=>`<p>${para(x)}</p>`).join('')}</div>`:''}<div class="p3-pr-lines"></div></td></tr>`);
+   const slideAnswers=slide.blocks.filter(b=>b.answerOnly).map(b=>b.kind==='text'?(b.text||'').trim():b.kind==='math'?(b.latex||'').trim():'').filter(Boolean);
+   if(slide.diagnostic?.options){const correct=slide.diagnostic.options.findIndex(o=>o.correct);if(correct>=0)slideAnswers.unshift(`Correct answer: ${'ABCD'[correct]} — ${slide.diagnostic.options[correct].text}`)}
+   const answerHTML=slideAnswers.length?`<div class="p3-pr-answer"><b>Slide answer${slideAnswers.length>1?'s':''}:</b> ${slideAnswers.map(x=>`<span>${para(x)}</span>`).join('')}</div>`:'';
+   const lineCount=annotation==='small'?2:annotation==='large'?5:3;
+   rows.push(`<tr><td class="p3-pr-number">${number}</td><td class="p3-pr-thumb"><div class="p3-pr-slide">${svg(slide,{showAnswers:false})}</div>${answerHTML}</td><td class="p3-pr-activity"><b>${esc(roleOf(st))}</b><span>${esc(groupTitle(g))}</span>${diagnostic?`<small>${diagnostic}</small>`:''}</td><td class="p3-pr-time">${i===0&&Number(st.minutes)>0?`${Number(st.minutes)} min`:''}</td><td class="p3-pr-notes">${comments.length?`<div class="p3-pr-comments">${comments.map(x=>`<p>${para(x)}</p>`).join('')}</div>`:''}<div class="p3-pr-lines">${'<span></span>'.repeat(lineCount)}</div></td></tr>`);
   });
  }
  const meta=Object.entries(lesson.plan||{}).filter(([k,v])=>k!=='reflection'&&k!=='context3'&&typeof v==='string'&&v.trim()).map(([k,v])=>`<span><b>${esc(planKeys.find(x=>x[0]===k)?.[1]||({class3:'Class',resources3:'Resources'}[k]||k))}:</b> ${para(v)}</span>`).join('');
