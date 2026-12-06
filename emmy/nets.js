@@ -247,5 +247,24 @@ function markup(input){
  if(q.labels&&q.fold===100&&q.foldedLabels!=='off')out+=edgeMeasurements(q,{...projected,faces});
  return out+(q.summary&&!Object.values(q.letters).some(Boolean)?measurementSummary(q).replaceAll('cm',()=>xml(q.unit)):'');
 }
+function crossSection(q){
+ const cleanQ=clean(q);if(!cleanQ||curved(cleanQ))return null;
+ const model={...cleanQ,fold:100};const pr=projectNet(model),faces=pr.faces;
+ const axis=['x','y','z'].includes(q.sliceAxis)?q.sliceAxis:'z',idx={x:0,y:1,z:2}[axis];
+ const all=faces.flatMap(f=>f.xyz),lo=Math.min(...all.map(p=>p[idx])),hi=Math.max(...all.map(p=>p[idx]));
+ const t=clamp(Number.isFinite(+q.slicePosition)?+q.slicePosition:50,1,99)/100,level=lo+(hi-lo)*t;
+ const pts=[];
+ const add=(xyz,xy)=>{if(!pts.some(p=>Math.hypot(p.xy[0]-xy[0],p.xy[1]-xy[1])<.01))pts.push({xyz,xy});};
+ for(const f of faces)for(let i=0;i<f.xyz.length;i++){
+  const a=f.xyz[i],b=f.xyz[(i+1)%f.xyz.length],pa=f.xy[i],pb=f.xy[(i+1)%f.xy.length],da=a[idx]-level,db=b[idx]-level;
+  if(Math.abs(da)<1e-8)add(a,pa);
+  if(da*db< -1e-12){const u=da/(da-db);add(a.map((v,k)=>v+(b[k]-v)*u),pa.map((v,k)=>v+(pb[k]-v)*u));}
+ }
+ if(pts.length<3)return {axis,level,points:[],path:'',flat:[],label:'No intersection at this position'};
+ const centre=pts.reduce((a,p)=>[a[0]+p.xy[0]/pts.length,a[1]+p.xy[1]/pts.length],[0,0]);pts.sort((a,b)=>Math.atan2(a.xy[1]-centre[1],a.xy[0]-centre[0])-Math.atan2(b.xy[1]-centre[1],b.xy[0]-centre[0]));
+ const poly=pts.map(p=>p.xy.map(v=>v.toFixed(2)).join(',')).join(' ');
+ const xs=pts.map(p=>p.xyz[0]),ys=pts.map(p=>p.xyz[1]),zs=pts.map(p=>p.xyz[2]);
+ return {axis,level,points:pts,poly,label:`${pts.length}-sided cross-section`,bounds:{x:[Math.min(...xs),Math.max(...xs)],y:[Math.min(...ys),Math.max(...ys)],z:[Math.min(...zs),Math.max(...zs)]}};
+}
 async function png(q){let url;try{url=URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 800 500"><rect width="800" height="500" fill="white"/>${markup(q)}</svg>`],{type:'image/svg+xml'}));const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');c.width=1600;c.height=1000;c.getContext('2d').drawImage(im,0,0);return c.toDataURL('image/png');}finally{if(url)URL.revokeObjectURL(url)}}
-window.EmmyNets={kinds,defaults,clean,markup,png,projectNet,makeSolid,prismSection,frontFaces,curved,canUnfold,noNetText};})();
+window.EmmyNets={kinds,defaults,clean,markup,png,projectNet,makeSolid,prismSection,crossSection,frontFaces,curved,canUnfold,noNetText};})();
