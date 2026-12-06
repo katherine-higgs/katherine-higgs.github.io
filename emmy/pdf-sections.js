@@ -71,8 +71,11 @@ async function analyseRange(doc,from,to,fileName){
   return found;
 }
 function cropData(region){
-  const c=document.createElement('canvas'),w=region.canvas.width,h=Math.max(1,region.bottom-region.top);
-  c.width=w;c.height=h;c.getContext('2d').drawImage(region.canvas,0,region.top,w,h,0,0,w,h);
+  // Keep the detected section intact here; full-slide 16:9 centre-cropping is applied by the slide renderer.
+  const source=region.canvas,sx=0,sy=0;
+  const sw=source.width,sh=Math.max(1,region.bottom-region.top);
+  const c=document.createElement('canvas');c.width=sw;c.height=sh;
+  c.getContext('2d').drawImage(source,sx,region.top+sy,sw,sh,0,0,sw,sh);
   return c.toDataURL('image/jpeg',.94);
 }
 function renderPreview(){
@@ -85,16 +88,11 @@ function renderPreview(){
 function updateThumb(i){const r=pending[i],card=document.querySelector(`[data-region="${i}"]`);if(!card)return;card.querySelector('.pdf-region-thumb img').src=cropData(r);}
 function openReview(regions,fileName){
   pending=regions;const selectedCount=regions.filter(r=>r.checked).length;
-  const html=`<p class="muted">Emmy has found ${regions.length} possible section${regions.length===1?'':'s'} in <strong>${esc(fileName)}</strong>. Review the crops, untick anything you don't want, and adjust the top or bottom of a crop if needed.</p><p class="muted">This first version looks for strong horizontal table borders. It may treat a page without clear borders as one section.</p><div id="pdfSectionPreview" class="pdf-section-preview"></div><div class="dialog-actions"><button id="pdfCancel">Cancel</button><button id="pdfCreate" class="primary">Create ${selectedCount} slide${selectedCount===1?'':'s'}</button></div>`;
+  const html=`<p class="muted">Emmy has found ${regions.length} possible section${regions.length===1?'':'s'} in <strong>${esc(fileName)}</strong>. Review the crops, untick anything you don't want, and adjust the top or bottom if needed. Imported sections are fitted proportionally within the full 16:9 slide; blank space is fine. The selected section is stretched to fill the slide; the original left and right page edges are simply included as part of the image.</p><p class="muted">This first version looks for strong horizontal table borders. It may treat a page without clear borders as one section.</p><div id="pdfSectionPreview" class="pdf-section-preview"></div><div class="dialog-actions"><button id="pdfCancel">Cancel</button><button id="pdfCreate" class="primary">Create ${selectedCount} slide${selectedCount===1?'':'s'}</button></div>`;
   window.emmyPdfDialog?.(html);
   $('pdfCancel').onclick=()=>{window.emmyPdfClose?.();pending=[];};
   const updateCount=()=>{const n=pending.filter(r=>r.checked).length;$('pdfCreate').textContent=`Create ${n} slide${n===1?'':'s'}`;$('pdfCreate').disabled=n===0;};
-  $('pdfCreate').onclick=()=>{try{const chosen=pending.filter(r=>r.checked);if(!chosen.length)return;chosen.forEach((r)=>{
-      const src=cropData(r),s=slide('blank'),ratio=r.canvas.width/(r.bottom-r.top),maxW=880,maxH=490;
-      let w=maxW,h=w/ratio;if(h>maxH){h=maxH;w=h*ratio;}
-      s.autoArrange=false;s.blocks.push(block('image',{src,panel:0,x:(960-w)/2,y:(540-h)/2,w,h}));lesson.slides.push(s);
-    });current=lesson.slides.length-chosen.length;selected=null;panel=0;renderAll();changed();window.emmyPdfClose?.();toast(`${chosen.length} slide${chosen.length===1?'':'s'} created from PDF sections`);pending=[];
-    }catch(err){toast(err.message||'Could not create slides');}};
+  $('pdfCreate').onclick=()=>{try{const chosen=pending.filter(r=>r.checked);if(!chosen.length)return;const items=chosen.map(r=>({src:cropData(r),ratio:16/9}));const count=window.emmyCreateSlidesFromPdf(items);window.emmyPdfClose?.();toast(`${count} slide${count===1?'':'s'} created from PDF sections`);pending=[];}catch(err){console.error('PDF slide creation failed',err);toast(err.message||'Could not create slides');}};
   $('pdfSectionPreview').addEventListener('change',e=>{if(e.target.matches('[data-pdf-check]'))updateCount();});
   renderPreview();updateCount();
 }
@@ -120,7 +118,7 @@ function install(){
   const btn=document.createElement('button');btn.id='importPdfSections';btn.type='button';btn.textContent='▤ Import PDF sections';btn.title='Split bordered worksheet sections into individual slides';
   const input=document.createElement('input');input.type='file';input.accept='application/pdf,.pdf';input.hidden=true;input.id='pdfSectionsInput';
   btn.onclick=()=>input.click();input.onchange=()=>{startImport(input.files?.[0]);input.value='';};toolbar.append(btn);toolbar.append(input);
-  const style=document.createElement('style');style.textContent=`.pdf-range-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.pdf-range-grid label{display:grid;gap:5px;font-size:13px}.pdf-range-grid input{width:100%;padding:9px;border:1px solid var(--line,#ddd);border-radius:8px;background:var(--surface,#fff);color:inherit}.pdf-progress-track{height:9px;background:var(--surface-2,#eee);border-radius:99px;overflow:hidden}.pdf-progress-track span{display:block;width:0;height:100%;background:var(--accent,#8060b5);transition:width .12s}.pdf-section-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;max-height:55vh;overflow:auto;padding:3px}.pdf-region-card{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px;min-width:0}.pdf-region-head{display:flex;align-items:center;gap:7px;font-size:13px}.pdf-region-head span{margin-left:auto;color:var(--muted,#666);font-size:11px}.pdf-region-thumb{height:180px;background:#f5f3f8;border-radius:8px;margin:9px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}.pdf-region-thumb img{max-width:100%;max-height:100%;object-fit:contain}.pdf-region-adjust{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pdf-region-adjust label{font-size:12px;display:grid;gap:4px}.pdf-region-adjust input{width:100%;min-width:0}@media(max-width:600px){.pdf-section-preview{grid-template-columns:1fr}}`;
+  const style=document.createElement('style');style.textContent=`.pdf-range-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.pdf-range-grid label{display:grid;gap:5px;font-size:13px}.pdf-range-grid input{width:100%;padding:9px;border:1px solid var(--line,#ddd);border-radius:8px;background:var(--surface,#fff);color:inherit}.pdf-progress-track{height:9px;background:var(--surface-2,#eee);border-radius:99px;overflow:hidden}.pdf-progress-track span{display:block;width:0;height:100%;background:var(--accent,#8060b5);transition:width .12s}.pdf-section-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;max-height:55vh;overflow:auto;padding:3px}.pdf-region-card{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px;min-width:0}.pdf-region-head{display:flex;align-items:center;gap:7px;font-size:13px}.pdf-region-head span{margin-left:auto;color:var(--muted,#666);font-size:11px}.pdf-region-thumb{height:180px;background:#f5f3f8;border-radius:8px;margin:9px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}.pdf-region-thumb img{width:100%;height:100%;object-fit:contain}.pdf-region-adjust{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pdf-region-adjust label{font-size:12px;display:grid;gap:4px}.pdf-region-adjust input{width:100%;min-width:0}@media(max-width:600px){.pdf-section-preview{grid-template-columns:1fr}}`;
   document.head.append(style);
 }
 window.addEventListener('DOMContentLoaded',install);
