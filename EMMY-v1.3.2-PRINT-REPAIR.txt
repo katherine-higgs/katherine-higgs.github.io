@@ -1,0 +1,3 @@
+EMMY v1.3.2 PRINT REPAIR
+
+Root cause: planner3.css contains `.top-actions>button:not(#teach){display:none}`, which hides every top-action button except Present. This includes #printSlide. The previous fixes modified style.css but did not override this later-loaded planner3.css rule. This patch changes the selector to also exempt #printSlide. It also removes #printSlide from the author2 hide selector in style.css and bumps both stylesheet cache tokens. The existing app.js print handler is unchanged.

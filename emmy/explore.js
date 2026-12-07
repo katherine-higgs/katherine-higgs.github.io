@@ -3,8 +3,14 @@
 const $=id=>document.getElementById(id), svg=$('svg'), controls=$('controls');
 let accent='#7856ad';try{const pref=JSON.parse(localStorage.getItem('maths-studio-preferences')||'{}');if(/^#[0-9a-f]{6}$/i.test(pref.accent))accent=pref.accent}catch{}document.documentElement.style.setProperty('--purple',accent);const P=accent, L='#eee7f8', I='#30283d', T='#16776c', G='#e5e0eb', B='#396aab';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const fmt=n=>Number(n.toFixed(3)).toString().replace('-', '−');
-const defaults={area:{shape:'Trapezium',a:4,b:8,h:5,r:5,angle:90,rotation:0,height:true},angles:{mode:'On a straight line',a:65,b:55,rotation:0},line:{start:-3,change:7,range:10},fractions:{den:4,num:3,rows:8},graphs:{type:'Linear',a:1,b:2,c:0,compare:false,range:10}};
+const defaults={area:{shape:'Trapezium',a:4,b:8,h:5,r:5,angle:90,rotation:0,height:true},angles:{mode:'On a straight line',a:65,b:55,rotation:0},line:{start:-3,change:7,range:10},fractions:{den:4,num:3,rows:8},graphs:{type:'Linear',a:1,b:2,c:0,compare:false,range:10},functionMachine:{input:3,operation:'+',amount:4},xyTable:{start:-2,step:1,m:2,c:1,rows:5},coordinate:{m:2,c:1,range:10,points:true}};
 const meta={area:['Areas','Change dimensions, choose right-angled shapes or rotate the diagram.','Use the height toggle to discuss perpendicular distance.','<path d="M3 19h18L16 5H8Z"/><path d="M8 5v14" stroke-dasharray="2 3"/>'],angles:['Angles','Explore angle facts with one unknown.','Reveal the missing angle after pupils have committed to an answer.','<path d="M4 4v16h16M4 20l13-13M4 13a7 7 0 0 1 7 7"/>'],line:['Number line','Model addition and subtraction with directed jumps.','Change the start and signed jump; the numerical answer is hidden until revealed.','<path d="M2 12h20M5 9v6M12 8v8M19 9v6M5 6q7-6 14 0"/>'],fractions:['Fraction wall','Compare fractions using equal-sized wholes.','Choose a fraction or select a cell on the wall to highlight the equivalent amount.','<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M12 9v5M9 14v6M15 14v6"/>'],graphs:['Graphs','Explore linear and quadratic graphs using coefficients.','The coordinate scale is fixed until you change the range.','<path d="M3 3v18h18M3 17l15-13M7 6q5 22 13 4"/>']};
+Object.assign(meta,{
+ functionMachine:['Function machines','Explore how an input changes as it passes through an operation.','Change the input or operation. Reveal the output when pupils have predicted it.','<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 12h4m12 0h4M9 9l3 3-3 3m6-6-3 3 3 3"/>'],
+ xyTable:['x/y tables','Connect input values to outputs for a linear relationship.','Change the rule and starting x-value. Reveal the y-values after pupils complete the table.','<path d="M3 3h18v18H3zM3 9h18M10 3v18"/>'],
+ coordinate:['Coordinate geometry','Plot straight lines on labelled coordinate axes.','Change the gradient and y-intercept, then use the plotted integer points to connect the table and graph.','<path d="M3 3v18h18M3 17l15-12M9 9l-3 3m9-9 3 3"/>']
+});
+
 Object.assign(defaults,{solids:{solid:'Cuboid',cross:'Equilateral',trap:'Isosceles',w:5,d:3,h:4,top:3,fold:100,yaw:35,pitch:55,solidMode:'explore',labels:true,foldedLabels:"visible",status:false,summary:false,hiddenEdges:false,section:false,sliceMode:false,sliceAxis:'z',slicePosition:50,colourMode:'pairs',unit:'cm',fill:'#dce8f5',letters:{}},proofs:{proof:'Pythagoras',step:0,n:5}});
 Object.assign(meta,{solids:['3D shapes & nets','Rotate and inspect 3D solids, unfold nets and slice polyhedra to explore their cross-sections.','Switch between Explore, Net and Cross-section without changing the solid. Move the cutting plane and rotate the sliced shape.','<path d="M12 2 22 7v10l-10 5-10-5V7Z M2 7l10 5 10-5M12 12v10"/>'],proofs:['Visual proofs','Explore the structure behind familiar mathematical results.','Advance the steps before revealing the general result.','<path d="M3 3h18v18H3z M3 14l7-11 11 7-7 11z"/>']});
 const prismKinds=['Triangular prism','Trapezium prism','Parallelogram prism','Pentagonal prism','Hexagonal prism'];
@@ -115,6 +121,9 @@ function buildControls(){controls.replaceChildren();const q=s();if(manipulativeS
 else if(current==='angles'){field('Angle fact','mode',['On a straight line','Around a point','In a triangle']);field('Known angle (°)','a',{min:10,max:q.mode==='Around a point'?340:160});if(q.mode==='In a triangle')field('Second angle (°)','b',{min:10,max:160});field('Rotation (°)','rotation',{type:'range',min:-180,max:180,step:15})}
 else if(current==='line'){field('Start','start',{min:-20,max:20});field('Signed jump','change',{min:-20,max:20});field('Minimum span ±','range',['5','10','20','40'])}
 else if(current==='fractions'){field('Rows','rows',{min:2,max:12});field('Denominator','den',{min:1,max:q.rows});field('Numerator','num',{min:0,max:q.den})}
+else if(current==='functionMachine'){field('Input','input',{min:-50,max:50,step:1});field('Operation','operation',['+','−','×','÷']);field('Amount','amount',{min:1,max:20,step:1})}
+else if(current==='xyTable'){field('First x-value','start',{min:-20,max:20});field('Step between x-values','step',{min:1,max:10});field('Gradient m','m',{min:-10,max:10,step:.5});field('Intercept c','c',{min:-20,max:20,step:.5});field('Number of rows','rows',{min:2,max:8})}
+else if(current==='coordinate'){field('Gradient m','m',{min:-5,max:5,step:.5});field('Y-intercept c','c',{min:-10,max:10,step:.5});field('Axis range ±','range',['5','10','20']);toggle('Plot integer points','points')}
 else if(current==='solids'){solidControls()}
 else if(current==='proofs'){proofControls()}
 else if(current==='transforms'){transformControls()}
@@ -238,7 +247,51 @@ function tankGraph(){
  const compare=topArea===baseArea?'They stay the same width, so depth rises at the same rate.':topArea>baseArea?'Water rises more slowly in the wider top.':'Water rises more quickly in the narrower top.';
  answer(`At ${fmt(time)} s the depth is ${fmt(depth)} cm. Lower rate: ${fmt(q.rate/baseArea)} cm/s; upper rate: ${fmt(q.rate/topArea)} cm/s. ${compare}`);
 }
-const render={area,angles,line:numberLine,fractions:fractionWall,graphs,solids,proofs,transforms,cuboidLayers,sectorMeasures,tankGraph};
+
+function functionMachine(){
+ const q=s(),out=q.operation==='+'?q.input+q.amount:q.operation==='−'?q.input-q.amount:q.operation==='×'?q.input*q.amount:q.input/q.amount;
+ const shown=Number.isFinite(out)?fmt(out):'undefined';
+ text(400,92,'FUNCTION MACHINE',23,P);
+ add('circle',{cx:135,cy:260,r:65,fill:'#fff',stroke:P,'stroke-width':4});
+ text(135,235,'INPUT',17,T);text(135,278,fmt(q.input),34,I);
+ line(202,260,285,260,T,4);path('M273 247l14 13-14 13',{stroke:T,'stroke-width':4});
+ add('rect',{x:288,y:165,width:224,height:190,rx:24,fill:'#ffe28a',stroke:'#d5a72c','stroke-width':5});
+ text(400,215,'FUNCTION',18,'#765315');text(400,270,`${q.operation} ${fmt(q.amount)}`,43,'#493815');
+ line(515,260,598,260,T,4);path('M586 247l14 13-14 13',{stroke:T,'stroke-width':4});
+ add('circle',{cx:665,cy:260,r:65,fill:'#fff',stroke:P,'stroke-width':4});
+ text(665,235,'OUTPUT',17,T);text(665,278,reveal?shown:'?',36,I);
+ answer(reveal?`${fmt(q.input)} ${q.operation} ${fmt(q.amount)} = ${shown}`:'Predict the output, then reveal the answer.');
+}
+function functionMachineControls(){field('Input','input',{min:-50,max:50,step:1});field('Operation','operation',['+','−','×','÷']);field(qLabel('Amount'),'amount',{min:1,max:20,step:1});}
+function qLabel(v){return v}
+function xyTable(){
+ const q=s(),X=[220,580],top=125,row=64;
+ text(400,55,'INPUT / OUTPUT TABLE',25,P);
+ add('rect',{x:220,y:top,width:360,height:row*(q.rows+1),rx:8,fill:'#fff',stroke:P,'stroke-width':3});
+ add('rect',{x:220,y:top,width:360,height:row,rx:8,fill:'#eee7f8',stroke:P,'stroke-width':2});
+ line(400,top,400,top+row*(q.rows+1),P,2);
+ text(310,top+row/2,'x',29,P);text(490,top+row/2,'y',29,P);
+ for(let i=0;i<q.rows;i++){
+  const y=top+row*(i+1);if(i)line(220,y,580,y,G,2);
+  const x=q.start+i*q.step,val=q.m*x+q.c;
+  text(310,y+row/2,fmt(x),25,I);text(490,y+row/2,reveal?fmt(val):'?',26,reveal?T:I);
+ }
+ answer(reveal?`Rule: y = ${fmt(q.m)}x ${q.c<0?'−':'+'} ${fmt(Math.abs(q.c))}`:'Complete the y-column using the rule, then reveal.');
+}
+function xyTableControls(){field('First x-value','start',{min:-20,max:20});field('Step between x-values','step',{min:1,max:10});field('Gradient m','m',{min:-10,max:10,step:.5});field('Intercept c','c',{min:-20,max:20,step:.5});field('Number of rows','rows',{min:2,max:8});}
+function coordinateGeometry(){
+ const q=s(),R=Number(q.range),X=160,Y=35,S=480,mapX=x=>X+(x+R)*S/(2*R),mapY=y=>Y+(R-y)*S/(2*R),step=R===20?5:R===10?2:1;
+ const defs=add('defs',{}),clip=add('clipPath',{id:'coordinateClip'},undefined,defs);add('rect',{x:X,y:Y,width:S,height:S},undefined,clip);
+ text(400,22,'STRAIGHT-LINE GRAPH',21,P);
+ for(let v=-R;v<=R;v+=step){line(mapX(v),Y,mapX(v),Y+S,G,1);line(X,mapY(v),X+S,mapY(v),G,1);if(v!==0){text(mapX(v),mapY(0)+17,fmt(v),13);text(mapX(0)-20,mapY(v),fmt(v),13)}}
+ line(X,mapY(0),X+S,mapY(0),I,2);line(mapX(0),Y,mapX(0),Y+S,I,2);text(mapX(0)-12,mapY(0)+16,'0',13);text(X+S+18,mapY(0),'x',20);text(mapX(0),Y-13,'y',20);
+ const y1=q.m*(-R)+q.c,y2=q.m*R+q.c;
+ path(`M${mapX(-R)} ${mapY(y1)} L${mapX(R)} ${mapY(y2)}`,{stroke:P,'stroke-width':4,'clip-path':'url(#coordinateClip)'});
+ if(q.points){for(let x=-R;x<=R;x++){const y=q.m*x+q.c;if(y>=-R&&y<=R){dot(mapX(x),mapY(y),5,T);}}}
+ answer(reveal?`y = ${fmt(q.m)}x ${q.c<0?'−':'+'} ${fmt(Math.abs(q.c))}`:'Explore the line. Reveal its equation when ready.');
+}
+function coordinateControls(){field('Gradient m','m',{min:-5,max:5,step:.5});field('Y-intercept c','c',{min:-10,max:10,step:.5});field('Axis range ±','range',['5','10','20']);toggle('Plot integer points','points');}
+const render={area,angles,line:numberLine,fractions:fractionWall,graphs,solids,proofs,transforms,cuboidLayers,sectorMeasures,tankGraph,functionMachine,xyTable,coordinate};
 function registerManipulative(spec){
  if(!spec||!spec.key||Object.hasOwn(meta,spec.key))return;
  manipulativeSpecs[spec.key]=spec;

@@ -1,0 +1,12 @@
+Emmy v1.3 update
+
+Changes:
+1. Function machines now support a sequence of 1–6 operations. Each step has an editable operation (+, −, ×, ÷) and amount, can be added or removed, and is applied in order. The input, operation sequence and final output are shown in the diagram. Existing one-operation function-machine projects are migrated in the editor and continue to render.
+2. Printing now offers both the selected slide and the entire lesson. Whole-lesson printing renders each slide onto its own A4 landscape page; selected-slide printing retains the existing one-copy landscape / two-copy portrait options. The browser print dialog can print to a physical printer or save as PDF.
+3. X/Y table pupil cells are blank until answers are revealed; question-mark placeholders have been removed.
+4. The straight-line graph title has been removed and the coordinate grid enlarged to use more of the diagram area. Graph clip-path IDs are unique per diagram instance.
+
+Validation:
+- Node syntax checks passed for all 37 project JavaScript files.
+- Targeted smoke tests passed for multi-step and legacy function machines, table blank-cell output, and title-free graph rendering.
+- Full browser/printer interaction has not been run in this environment. Please test the browser print dialog and a physical/PDF print preview before relying on it for a class set.

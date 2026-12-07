@@ -2,7 +2,70 @@
 'use strict';
 const collapsed201=new Set(),advanced201=new Set();let previewHidden201=false,showAnswers201=false,insertAfter201=null;
 const formats201=t=>t==='examples'?[['pair','I do → We do / You do'],['single','One at a time'],['compare','Compare two']]:t==='practice'?[['grid','Four per slide'],['single','One at a time']]:['talk','exposition'].includes(t)?[['single','One at a time'],['compare','Compare two']]:[['single','One at a time']];
-function random201(e){if(!e||e.kind==='custom2'||e.answerOverride||e.prompt?.trim()||e.scaffold?.trim()||e.kind==='diagram')return null;let old;try{old=a2Question(e)}catch{return null}const fs=devFields(e).filter(f=>Number.isFinite(f.value)&&f.key!=='offset');for(let tries=0;tries<90;tries++){const d=clone(e);if(e.kind==='recipe'){d.n=(e.n+1+Math.floor(Math.random()*7))%8}else{if(!fs.length)return null;const f=fs[Math.floor(Math.random()*fs.length)],v=f.value,step=Number.isInteger(v)?Math.max(1,Math.round(Math.abs(v)*.15)):.1;const next=Number((v+step*[-2,-1,1,2][Math.floor(Math.random()*4)]).toPrecision(12));if(v>0&&next<=0||v<0&&next>=0||Number.isInteger(v)&&!Number.isInteger(next))continue;devSet(d,f.key,next)}try{const q=a2Question(d);if(q.answer!==old.answer&&q.answer!=='Check answer manually')return d}catch{}}return null;}
+function random201(e){
+ if(!e||e.kind==='custom2')return null;
+ const clearOverrides=d=>{delete d.prompt;delete d.scaffold;delete d.answerOverride;return d;};
+ const valid=d=>{
+  try{
+   const q=a2Question(d);
+   if(!q||!String(q.question||'').trim()||!String(q.answer||'').trim()||q.answer==='Check answer manually'||/NaN|Infinity|undefined/.test(q.question+' '+q.answer))return null;
+   const oldQuestion=String(e.prompt?.trim()||a2Question(e).question),oldAnswer=String(e.answerOverride?.trim()||a2Question(e).answer);
+   return q.question!==oldQuestion||q.answer!==oldAnswer?d:null;
+  }catch{return null;}
+ };
+ if(e.kind==='recipe'){
+  const candidates=Array.from({length:8},(_,n)=>n).filter(n=>n!==Number(e.n));
+  for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
+  for(const n of candidates){const d=clearOverrides(clone(e));d.n=n;const found=valid(d);if(found)return found;}
+  return null;
+ }
+ // Generated question models: vary more than one parameter when necessary.
+ // This avoids the old behaviour where a single tiny change was repeatedly
+ // rejected by topic-specific constraints.
+ if(e.kind==='rule'){
+  const fields=devFields(e).filter(f=>Number.isFinite(Number(f.value)));
+  if(!fields.length)return null;
+  const offsets=[1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,10,-10];
+  for(let attempt=0;attempt<180;attempt++){
+   const d=clearOverrides(clone(e));
+   const changedCount=attempt<50?1+(attempt%Math.min(3,fields.length)):Math.min(fields.length,1+Math.floor(Math.random()*fields.length));
+   const order=fields.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,changedCount);
+   for(const j of order){
+    const f=fields[j],v=Number(f.value);
+    let delta=offsets[Math.floor(Math.random()*offsets.length)];
+    if(!Number.isInteger(v))delta*=.5;
+    let next=Number((v+delta).toPrecision(10));
+    if(next===v)next=v+(Number.isInteger(v)?1:.5);
+    devSet(d,f.key,next);
+   }
+   const found=valid(d);if(found)return found;
+  }
+  // Last fallback: perturb each parameter using a wider range, allowing the
+  // topic validator to reject impossible combinations.
+  for(let attempt=0;attempt<120;attempt++){
+   const d=clearOverrides(clone(e));
+   fields.forEach(f=>{
+    const v=Number(f.value),spread=Math.max(4,Math.abs(v)*.5);
+    const delta=(Math.floor(Math.random()*9)+1)*(Math.random()<.5?-1:1)*(Number.isInteger(v)?1:.5);
+    devSet(d,f.key,Number((v+delta).toPrecision(10)));
+   });
+   const found=valid(d);if(found)return found;
+  }
+  return null;
+ }
+ if(e.kind==='area'){
+  const fields=devFields(e).filter(f=>Number.isFinite(Number(f.value)));
+  for(let attempt=0;attempt<100;attempt++){
+   const d=clearOverrides(clone(e));
+   const f=fields[Math.floor(Math.random()*fields.length)];
+   if(!f)break;
+   const v=Number(f.value),delta=(1+Math.floor(Math.random()*6))*(Math.random()<.5?-1:1);
+   devSet(d,f.key,Number((v+delta).toPrecision(10)));
+   const found=valid(d);if(found)return found;
+  }
+ }
+ return null;
+}
 function inlineCommit201(st,a,structural=true){try{if(!a2IsEditable(st))throw Error('This activity has manual slide edits. Use the Classic editor.');const ss=stageSlides(st),idx=lesson.slides.indexOf(ss[0]),oldCurrent=active().id,offset=current-idx;const slides=a2CompileReady(a);if(lesson.slides.length-ss.length+slides.length>200)throw Error('Lesson limit is 200 slides.');slides.forEach((s,i)=>{s.stageId=st.id;if(ss[i]){s.id=ss[i].id;keepBookletPage(s,ss[i])}});st.activity2=a;st.name=a2Title(a);st.notes=a.notes||'';st.minutes=a.minutes||0;lesson.slides.splice(idx,ss.length,...slides);current=offset>=0&&offset<ss.length?idx+Math.min(offset,slides.length-1):Math.max(0,lesson.slides.findIndex(s=>s.id===oldCurrent));selected=null;panel=0;a2Seal(st);changed();if(structural)renderAll();else{const pv=document.querySelector('.a2-slide-preview');if(pv)pv.innerHTML=svg(active());const heading=document.querySelector(`[data-inline-stage="${CSS.escape(st.id)}"] .a2-activity-main strong`);if(heading)heading.textContent=st.name;}return true}catch(err){toast(err.message);return false}}
 function update201(st,i,mutate,structural=true){const a=clone(st.activity2);try{mutate(a.examples[i],a);return inlineCommit201(st,a,structural)}catch(err){toast(err.message);return false}}
 function card201(st,e,i){let q,body;try{q=a2Question(e);body=a2PreviewQ(e)}catch(err){body=esc(err.message)}const custom=e.kind==='custom2',key=st.id+':'+i,adv=advanced201.has(key);let inputs='';if(custom){inputs=`<label>Question type ${selectHtml('topic-'+key,a2Topics,a2Topic(e)).replace('<select','<select data-inline-topic')}</label><label>Prompt<textarea data-inline-prop="prompt" rows="2" placeholder="What should pupils see?">${esc(e.prompt||'')}</textarea></label>`;if(st.activity2.type!=='exposition')inputs+=`<label>Hidden answer<textarea data-inline-prop="answer" rows="1">${esc(e.answer||'')}</textarea></label>`;}else{inputs=`${i===0||adv?`<label>Question type ${selectHtml('topic-'+key,a2Topics,a2Topic(e)).replace('<select','<select data-inline-topic')}</label>`:''}<div class="inline-fields">${devFields(e).filter(f=>adv||f.key!=='offset').map(f=>`<label>${esc(f.label)}<input aria-label="${esc(f.label)}" data-inline-field="${esc(f.key)}" type="number" step="any" value="${esc(f.value)}"></label>`).join('')}</div>`;if(e.kind==='area'&&e.shape==='circle')inputs+=`<label>Given ${selectHtml('measure-'+key,[['radius','Radius'],['diameter','Diameter'],['reverse','Area (find radius)']],e.measure||'radius').replace('<select','<select data-inline-measure')}</label>`;if(adv){inputs+=`${e.kind==='area'&&e.shape!=='circle'?`<label>Shape ${selectHtml('shape-'+key,areaFamily.filter(k=>k!=='circle').map(k=>[k,shapeLabels[k]]),e.shape).replace('<select','<select data-inline-shape')}</label>`:''}${rotatableShapes.has(q?.shape)?`<div class="row"><label>Rotation °<input data-inline-rotation type="number" step="15" value="${Number(e.rotation)||0}"></label><button data-q-action="rotate">↻ 90°</button></div>`:''}<label>Custom wording<textarea data-inline-prop="prompt" rows="2" placeholder="Automatic wording">${esc(e.prompt||'')}</textarea></label><label>Scaffold<textarea data-inline-prop="scaffold" rows="2">${esc(e.scaffold||'')}</textarea></label>`;}}

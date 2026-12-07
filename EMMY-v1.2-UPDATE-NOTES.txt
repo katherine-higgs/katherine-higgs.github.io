@@ -1,0 +1,17 @@
+Emmy v1.2 update
+
+Changes in this build:
+1. “Another” now varies multiple generated numeric parameters where needed, rather than repeatedly trying a small change to one parameter. It clears stale prompt/scaffold/answer overrides on the generated copy so the new numbers and worked answer stay in sync. It tries many candidates through the topic validators and only inserts a valid question whose question/answer differs.
+2. Added three editable mathematical diagram types to Slides > Diagram:
+   - Function machine (yellow operation box, input/output, output hidden until Answers are revealed)
+   - x/y value table (x-values, y = mx + c, y-values hidden until Answers are revealed)
+   - Coordinate geometry straight-line graph (labelled axes/grid, line, optional integer points, equation revealed with Answers)
+3. Teacher notes are now shared between the Slides notes field and the matching Plan activity notes. Editing notes on either side updates the activity and its slides. Notes no longer alter the activity's structural signature.
+
+Validation performed:
+- Node syntax checks passed for all 37 JavaScript files.
+- A 100-run smoke test of the “Another” generator produced 100 different valid outputs against a generated numerical question stub.
+- Function machine, x/y table and coordinate graph diagram validators, answer generators and SVG renderers passed basic smoke tests.
+
+Not completed:
+- No full browser interaction or physical printer test was available. Keep the previous working ZIP as a backup and test the new diagram gallery, question generation and notes sync in the browser before replacing the live site.
