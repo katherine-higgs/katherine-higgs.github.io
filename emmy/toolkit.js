@@ -82,6 +82,15 @@ function compoundInterestMoney(amount,rate,years){
 const Q=(question,answer,steps='',shape=null,params=null)=>({question,answer:String(answer),steps,shape,params});
 const D=(shape,params,question,steps='')=>Q(question,shapeAnswer(shape,params),steps,shape,params);
 function shapeAnswer(shape,params){return answer({shape,params,unit:'cm'})}
+
+// Perpendicular-line question families. Values are deliberately varied but exact.
+function perpGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function perpFrac(n,d=1){if(d<0){n=-n;d=-d}const g=perpGcd(n,d);n/=g;d/=g;return d===1?String(n):`${n}/${d}`}
+function perpTerm(m){if(!m||m.n===0)return '';const sign=m.n<0?'−':'';const a={n:Math.abs(m.n),d:m.d};return sign+(a.n===a.d?'':perpFrac(a.n,a.d))+'x'}
+function perpEquation(m,c){const term=perpTerm(m);if(!term)return `y = ${perpFrac(c.n,c.d)}`;const cs=c.n===0?'':(c.n<0?' − ':' + ')+perpFrac(Math.abs(c.n),c.d);return `y = ${term}${cs}`}
+function perpSlope(dx,dy){const g=perpGcd(dx,dy);return {n:dy/g,d:dx/g}}
+function perpNegativeReciprocal(m){return {n:-m.d,d:m.n}}
+function perpPointLine(m,x,y){const c={n:y*m.d-m.n*x,d:m.d};const g=perpGcd(c.n,c.d);return {n:c.n/g,d:c.d/g}}
 const topics={
  'number':{label:'Number',items:{
   'fractions':['Add fractions (same denominator)',n=>{let a=n+1,b=2,d=12,g=gcd(a+b,d);return Q(`Calculate ${a}/${d} + ${b}/${d}.`,`${(a+b)/g}/${d/g}`,'Keep the denominator. Add the numerators. Simplify.')}],
@@ -99,6 +108,9 @@ const topics={
   'quadratics':['Factorise quadratics',n=>Q(`Factorise x² + ${n+5}x + ${3*(n+2)}.`,`(x + 3)(x + ${n+2})`,'Find two numbers with the required sum and product.')],
   'nth':['Find the nth term',n=>Q(`Find the nth term of ${[1,2,3,4].map(i=>(n+2)*i+3).join(', ')} …`,`${n+2}n + 3`,'Find the common difference. Compare with its times table.')],
   'gradient':['Gradient of a straight line',n=>D('linear',{a:n+1,b:1},'Find the gradient of this line.','Change in y ÷ change in x.')],
+  'perpgradient':['Gradient of a perpendicular line',n=>{const slopes=[1,2,3,4,-1,-2,-3,-4];const m=slopes[n%slopes.length],p=perpNegativeReciprocal({n:m,d:1});return Q(`A line has gradient ${m}. Find the gradient of a line perpendicular to it.`,perpFrac(p.n,p.d),'Perpendicular gradients are negative reciprocals: change the sign and turn the fraction upside down.') }],
+  'perplinepoint':['Equation of a perpendicular line (given a line and a point)',n=>{const slopes=[1,2,3,4,-1,-2,-3,-4],m=slopes[n%8],c=[2,-3,1,4,-2,3,-1,5][n%8],x=[2,3,4,2,3,4,2,3][n%8],pm=perpNegativeReciprocal({n:m,d:1}),y=c+pm.n*x/pm.d,pc={n:c,d:1};return Q(`Find the equation of the line perpendicular to y = ${m===1?'x':m===-1?'−x':m+'x'} ${c<0?'− '+Math.abs(c):'+ '+c} that passes through (${x}, ${perpFrac(y)}). Give your answer in the form y = mx + c.`,perpEquation(pm,pc),'Find the original gradient, take its negative reciprocal, then substitute the given point into y = mx + c to find the intercept.') }],
+  'perpthreepoints':['Equation of a perpendicular line (given three points)',n=>{const pairs=[[2,1],[3,1],[2,3],[4,1],[1,2],[3,2],[1,3],[4,3]], [dx,dy]=pairs[n%8], x=[1,2,-1,3,2,-2,1,4][n%8], y=[4,-1,2,5,3,4,-3,1][n%8], pm={n:-dx,d:dy}, pc=perpPointLine(pm,x,y);return Q(`A and B lie on the same straight line. A(${0}, ${0}) and B(${dx}, ${dy}). Find the equation of the line perpendicular to AB that passes through C(${x}, ${y}). Give your answer in the form y = mx + c.`,perpEquation(pm,pc),'Calculate the gradient of AB using the two points. Take the negative reciprocal, then use point C to calculate the intercept.') }],
   'simultaneous':['Simultaneous equations',n=>Q(`Solve simultaneously:\nx + y = ${n+5}\nx − y = ${n-1}`,`x = ${n+2}, y = 3`,'Add the equations. Solve for x. Substitute.')]
  }},
  'geometry':{label:'Geometry and measures',items:{

@@ -1,0 +1,10 @@
+Emmy update: perpendicular-line question generators
+
+Added three editable question families to the existing algebra question library:
+1. Gradient of a perpendicular line.
+2. Equation of a perpendicular line, given an original line and a point.
+3. Equation of a perpendicular line, given three points (two define the original line; the third lies on the perpendicular).
+
+The generators use exact integer/fraction answers and controlled variants 0–7, so they work with the existing example-first editor and variation workflow. They are available from the existing question picker under Algebra. Existing lesson files and slide formats are unchanged.
+
+Implementation: added recipes in emmy/toolkit.js and bumped its cache version in emmy/planner.html.
