@@ -1,15 +1,13 @@
 # About Emmy
 
-Hello! This page is yours to personalise.
+Hi, I'm Katherine. I'm training to be a secondary maths teacher.
 
-Use this file to introduce yourself, explain why you created Emmy, and share a little about your approach to teaching mathematics.
+I originally made Emmy because I wanted a replacement for Google Slides that worked a bit better for maths lessons. I wanted to be able to write the maths properly, show diagrams easily, reveal answers when I was ready, and keep my own notes somewhere pupils wouldn't see them.
 
-You can edit this Markdown file whenever you want to update the About page. Headings, paragraphs, **bold text**, *italics*, lists and links are supported.
+Then I got a bit carried away.
 
-## Why I made Emmy
+It gradually turned into a lesson planner as well, with printable plans, questions and various other bits I thought might be useful. I'm still figuring teaching out, so it's mostly just the tool I wanted for my own lessons.
 
-Add your story here.
+Your lessons stay in your browser, and you can save them as files if you want to keep them or move them to another computer.
 
-## Get in touch
-
-Add any contact details or links you would like to share.
+It's very much a work in progress, I hope you find it useful : ) x

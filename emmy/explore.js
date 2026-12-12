@@ -3,12 +3,12 @@
 const $=id=>document.getElementById(id), svg=$('svg'), controls=$('controls');
 let accent='#7856ad';try{const pref=JSON.parse(localStorage.getItem('maths-studio-preferences')||'{}');if(/^#[0-9a-f]{6}$/i.test(pref.accent))accent=pref.accent}catch{}document.documentElement.style.setProperty('--purple',accent);const P=accent, L='#eee7f8', I='#30283d', T='#16776c', G='#e5e0eb', B='#396aab';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const fmt=n=>Number(n.toFixed(3)).toString().replace('-', '−');
-const defaults={area:{shape:'Trapezium',a:4,b:8,h:5,r:5,angle:90,rotation:0,height:true},angles:{mode:'On a straight line',a:65,b:55,rotation:0},line:{start:-3,change:7,range:10},fractions:{den:4,num:3,rows:8},graphs:{type:'Linear',a:1,b:2,c:0,compare:false,range:10},functionMachine:{input:3,operation:'+',amount:4},xyTable:{start:-2,step:1,m:2,c:1,rows:5},coordinate:{m:2,c:1,range:10,points:true}};
+const defaults={area:{shape:'Trapezium',a:4,b:8,h:5,r:5,angle:90,rotation:0,height:true},angles:{mode:'On a straight line',a:65,b:55,rotation:0},line:{start:-3,change:7,range:10},fractions:{den:4,num:3,rows:8},graphs:{type:'Linear',a:1,b:2,c:0,compare:false,range:10},functionMachine:{input:3,operation:'+',amount:4},xyTable:{start:-2,step:1,m:2,c:1,rows:5},coordinate:{m:2,c:1,range:10,points:true},rideHeight:{height:1.35,minimum:1.2},inequalityBalance:{left:[{label:'x',kind:'letter'},{label:'1',kind:'number'},{label:'1',kind:'number'}],right:[{label:'1',kind:'number'},{label:'1',kind:'number'},{label:'1',kind:'number'},{label:'1',kind:'number'}],tilt:'right'}};
 const meta={area:['Areas','Change dimensions, choose right-angled shapes or rotate the diagram.','Use the height toggle to discuss perpendicular distance.','<path d="M3 19h18L16 5H8Z"/><path d="M8 5v14" stroke-dasharray="2 3"/>'],angles:['Angles','Explore angle facts with one unknown.','Reveal the missing angle after pupils have committed to an answer.','<path d="M4 4v16h16M4 20l13-13M4 13a7 7 0 0 1 7 7"/>'],line:['Number line','Model addition and subtraction with directed jumps.','Change the start and signed jump; the numerical answer is hidden until revealed.','<path d="M2 12h20M5 9v6M12 8v8M19 9v6M5 6q7-6 14 0"/>'],fractions:['Fraction wall','Compare fractions using equal-sized wholes.','Choose a fraction or select a cell on the wall to highlight the equivalent amount.','<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M12 9v5M9 14v6M15 14v6"/>'],graphs:['Graphs','Explore linear and quadratic graphs using coefficients.','The coordinate scale is fixed until you change the range.','<path d="M3 3v18h18M3 17l15-13M7 6q5 22 13 4"/>']};
 Object.assign(meta,{
  functionMachine:['Function machines','Explore how an input changes as it passes through an operation.','Change the input or operation. Reveal the output when pupils have predicted it.','<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 12h4m12 0h4M9 9l3 3-3 3m6-6-3 3 3 3"/>'],
  xyTable:['x/y tables','Connect input values to outputs for a linear relationship.','Change the rule and starting x-value. Reveal the y-values after pupils complete the table.','<path d="M3 3h18v18H3zM3 9h18M10 3v18"/>'],
- coordinate:['Coordinate geometry','Plot straight lines on labelled coordinate axes.','Change the gradient and y-intercept, then use the plotted integer points to connect the table and graph.','<path d="M3 3v18h18M3 17l15-12M9 9l-3 3m9-9 3 3"/>']
+ coordinate:['Coordinate geometry','Plot straight lines on labelled coordinate axes.','Change the gradient and y-intercept, then use the plotted integer points to connect the table and graph.','<path d="M3 3v18h18M3 17l15-12M9 9l-3 3m9-9 3 3"/>'],rideHeight:['Can you ride?','Explore a rollercoaster minimum-height restriction.','Move the rider and change the minimum height. The pass decision and inequality update live.','<path d="M3 19h18M5 19V8h4l3 6 3-9 4 5"/>'],inequalityBalance:['Inequality balance','Add or remove matching blocks to explore how an inequality is preserved.','Start with a tilted scale. Add or remove the same blocks from both pans; the direction of the inequality stays the same.','<path d="M12 3v17M5 8h14M5 8l-3 8h6L5 8Zm14 0-3 8h6l-3-8ZM8 21h8"/>']
 });
 
 Object.assign(defaults,{solids:{solid:'Cuboid',cross:'Equilateral',trap:'Isosceles',w:5,d:3,h:4,top:3,fold:100,yaw:35,pitch:55,solidMode:'explore',labels:true,foldedLabels:"visible",status:false,summary:false,hiddenEdges:false,section:false,sliceMode:false,sliceAxis:'z',slicePosition:50,colourMode:'pairs',unit:'cm',fill:'#dce8f5',letters:{}},proofs:{proof:'Pythagoras',step:0,n:5}});
@@ -117,7 +117,7 @@ const el=(tag,attrs={},txt)=>{const e=document.createElementNS('http://www.w3.or
 function add(tag,attrs,txt,parent=svg){const e=el(tag,attrs,txt);parent.append(e);return e}function line(x1,y1,x2,y2,color=I,width=3,extra={},p=svg){return add('line',{x1,y1,x2,y2,stroke:color,'stroke-width':width,'stroke-linecap':'round',...extra},undefined,p)}function text(x,y,t,size=25,color=I,extra={},p=svg){return add('text',{x,y,'font-size':size,fill:color,'text-anchor':'middle','dominant-baseline':'middle',class:'mathtext',style:`fill:${color}`,...extra},t,p)}function path(d,attrs={},p=svg){return add('path',{d,fill:'none',stroke:I,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',...attrs},undefined,p)}function dot(x,y,r=5,color=P,p=svg){return add('circle',{cx:x,cy:y,r,fill:color},undefined,p)}
 function field(label,key,opts){const wrap=document.createElement('label');wrap.className='field';wrap.append(label);let input;if(Array.isArray(opts)){input=document.createElement('select');opts.forEach(o=>{let option=document.createElement('option');option.value=o;option.textContent=o;input.append(option)})}else{input=document.createElement('input');input.type=opts.type||'number';input.min=opts.min;input.max=opts.max;input.step=opts.step||1;}input.value=s()[key];input.id='field-'+key;wrap.append(input);controls.append(wrap);const update=()=>{let v=input.tagName==='SELECT'?input.value:input.valueAsNumber;if(typeof v==='number'){if(!Number.isFinite(v))return;v=clamp(v,+input.min,+input.max);if(input.step==='1')v=Math.round(v);if(+input.value!==v)input.value=v;}s()[key]=v;if(key==='operation')s().amount=v.includes('stretch')?2:v.includes('translation')?2:1;if(key==='proof')s().step=0;if(key==='solid'){const q=s();q.section=false;q.sliceMode=false;q.solidMode='explore';q.fold=100;}reveal=false;if(['shape','mode','type','range','den','rows','solid','cross','trap','proof','operation','base'].includes(key)){if(current==='fractions'){s().num=Math.min(s().num,s().den);s().den=Math.min(s().den,s().rows);s().num=Math.min(s().num,s().den)}buildControls()}draw()};input.addEventListener(input.tagName==='SELECT'||input.type==='number'?'change':'input',update);return input}
 function toggle(label,key){const b=document.createElement('button');const refresh=()=>{b.textContent=label+': '+(s()[key]?'on':'off');b.setAttribute('aria-pressed',s()[key])};refresh();b.onclick=()=>{s()[key]=!s()[key];refresh();draw()};controls.append(b)}
-function buildControls(){controls.replaceChildren();const q=s();if(manipulativeSpecs[current]){manipulativeSpecs[current].controls();return;}if(current==='cuboidLayers'){cuboidLayerControls();return;}if(current==='sectorMeasures'){sectorMeasureControls();return;}if(current==='tankGraph'){tankGraphControls();return;}if(current==='area'){field('Shape','shape',['Rectangle','Triangle','Right-angled triangle','Parallelogram','Trapezium','Right-angled trapezium','Circle','Sector']);if(['Circle','Sector'].includes(q.shape)){field('Radius (cm)','r',{min:1,max:20});if(q.shape==='Sector')field('Angle (°)','angle',{min:10,max:350})}else{if(['Trapezium','Right-angled trapezium'].includes(q.shape))field('Top base (cm)','a',{min:1,max:20});field(['Trapezium','Right-angled trapezium'].includes(q.shape)?'Bottom base (cm)':'Base (cm)','b',{min:1,max:20});field('Height (cm)','h',{min:1,max:20});if(q.shape!=='Rectangle'&&!q.shape.startsWith('Right-angled'))toggle('Perpendicular height','height')}const rot=field('Rotation (°)','rotation',{type:'range',min:-180,max:180,step:15});const updateRot=()=>{rot.title=q.rotation+'°';rot.parentElement.firstChild.textContent='Rotation ('+q.rotation+'°)'};updateRot();rot.addEventListener('input',updateRot)}
+function buildControls(){controls.replaceChildren();const q=s();if(current==='rideHeight'){rideHeightControls();return;}if(current==='inequalityBalance'){balanceControls();return;}if(manipulativeSpecs[current]){manipulativeSpecs[current].controls();return;}if(current==='cuboidLayers'){cuboidLayerControls();return;}if(current==='sectorMeasures'){sectorMeasureControls();return;}if(current==='tankGraph'){tankGraphControls();return;}if(current==='area'){field('Shape','shape',['Rectangle','Triangle','Right-angled triangle','Parallelogram','Trapezium','Right-angled trapezium','Circle','Sector']);if(['Circle','Sector'].includes(q.shape)){field('Radius (cm)','r',{min:1,max:20});if(q.shape==='Sector')field('Angle (°)','angle',{min:10,max:350})}else{if(['Trapezium','Right-angled trapezium'].includes(q.shape))field('Top base (cm)','a',{min:1,max:20});field(['Trapezium','Right-angled trapezium'].includes(q.shape)?'Bottom base (cm)':'Base (cm)','b',{min:1,max:20});field('Height (cm)','h',{min:1,max:20});if(q.shape!=='Rectangle'&&!q.shape.startsWith('Right-angled'))toggle('Perpendicular height','height')}const rot=field('Rotation (°)','rotation',{type:'range',min:-180,max:180,step:15});const updateRot=()=>{rot.title=q.rotation+'°';rot.parentElement.firstChild.textContent='Rotation ('+q.rotation+'°)'};updateRot();rot.addEventListener('input',updateRot)}
 else if(current==='angles'){field('Angle fact','mode',['On a straight line','Around a point','In a triangle']);field('Known angle (°)','a',{min:10,max:q.mode==='Around a point'?340:160});if(q.mode==='In a triangle')field('Second angle (°)','b',{min:10,max:160});field('Rotation (°)','rotation',{type:'range',min:-180,max:180,step:15})}
 else if(current==='line'){field('Start','start',{min:-20,max:20});field('Signed jump','change',{min:-20,max:20});field('Minimum span ±','range',['5','10','20','40'])}
 else if(current==='fractions'){field('Rows','rows',{min:2,max:12});field('Denominator','den',{min:1,max:q.rows});field('Numerator','num',{min:0,max:q.den})}
@@ -291,7 +291,54 @@ function coordinateGeometry(){
  answer(reveal?`y = ${fmt(q.m)}x ${q.c<0?'−':'+'} ${fmt(Math.abs(q.c))}`:'Explore the line. Reveal its equation when ready.');
 }
 function coordinateControls(){field('Gradient m','m',{min:-5,max:5,step:.5});field('Y-intercept c','c',{min:-10,max:10,step:.5});field('Axis range ±','range',['5','10','20']);toggle('Plot integer points','points');}
-const render={area,angles,line:numberLine,fractions:fractionWall,graphs,solids,proofs,transforms,cuboidLayers,sectorMeasures,tankGraph,functionMachine,xyTable,coordinate};
+
+function rideHeight(){
+ const q=s(),top=75,bottom=405,scale=210,threshold=bottom-(q.minimum-.6)*scale,y=bottom-(q.height-.6)*scale,ok=q.height>=q.minimum;
+ // height ruler
+ add('rect',{x:115,y:top,width:34,height:bottom-top,rx:8,fill:'#f3eff8',stroke:P,'stroke-width':2});
+ for(let i=0;i<=6;i++){const yy=bottom-i*50;line(149,yy, i%2?163:175,yy,G,2);text(91,yy,`${(.8+i*.2).toFixed(1)}m`,13,I)}
+ line(105,threshold,690,threshold,'#d97706',3,{'stroke-dasharray':'9 6'});text(555,threshold-17,`Minimum ${q.minimum.toFixed(2)} m`,19,'#a45d08');
+ // ride entrance and coaster silhouette
+ add('rect',{x:510,y:130,width:220,height:275,rx:18,fill:'#f8f5fc',stroke:'#d8cbe8','stroke-width':3});text(620,160,'ROLLERCOASTER',17,P);
+ path(`M530 330 Q570 250 610 300 T710 235`,{stroke:P,'stroke-width':8});
+ add('rect',{x:Math.max(520,Math.min(680,610)),y:y-35,width:64,height:34,rx:12,fill:'#8c6bb7',stroke:'#5f4385','stroke-width':2});add('circle',{cx:625,cy:y+1,r:8,fill:I});add('circle',{cx:660,cy:y+1,r:8,fill:I});
+ // person marker and height arrow
+ line(270,bottom,270,y,'#5d9b8d',3);path(`M262 ${y+9}l8-12 8 12 M262 ${bottom-9}l8 12 8-12`,{stroke:'#5d9b8d','stroke-width':2});
+ add('circle',{cx:270,cy:y-22,r:17,fill:'#e9c3a4',stroke:'#8b624d','stroke-width':2});add('rect',{x:253,y:y-5,width:34,height:Math.max(8,bottom-y-5),rx:12,fill:'#9b83c4',stroke:'#6b5290','stroke-width':2});
+ text(350,95,`Rider height: ${q.height.toFixed(2)} m`,23,I);
+ add('rect',{x:500,y:425,width:240,height:48,rx:12,fill:ok?'#e4f4eb':'#fbe9e8',stroke:ok?'#3a9664':'#c75a54','stroke-width':2});text(620,449,ok?'YOU CAN RIDE':'NOT TALL ENOUGH',18,ok?'#247447':'#a53f3a');
+ answer(`h ${ok?'≥':'<'} ${q.minimum.toFixed(2)} m`);
+}
+function rideHeightControls(){field('Rider height (m)','height',{min:.8,max:2.1,step:.01});field('Minimum ride height (m)','minimum',{min:.8,max:2.1,step:.01});}
+function inequalityBalance(){
+ const q=s(),left=q.left,right=q.right,tilt=q.tilt==='right'?1:-1,beamY=215,angle=tilt*8,rad=angle*Math.PI/180;
+ // stand and beam, deliberately tilted to represent an inequality
+ add('path',{d:'M400 235 L350 430 H450 Z',fill:'#e9e2f1',stroke:P,'stroke-width':3});
+ const x1=205,y1=beamY+Math.tan(rad)*(x1-400),x2=595,y2=beamY+Math.tan(rad)*(x2-400);
+ line(x1,y1,x2,y2,P,10);add('circle',{cx:400,cy:beamY,r:14,fill:'#fff',stroke:P,'stroke-width':4});
+ for(const [side,x,y,items] of [['left',x1,y1,left],['right',x2,y2,right]]){
+  line(x,y,x,y+65,I,3);path(`M${x-92} ${y+65} Q${x} ${y+90} ${x+92} ${y+65}`,{stroke:I,'stroke-width':3});
+  add('path',{d:`M${x-92} ${y+65} Q${x} ${y+90} ${x+92} ${y+65} L${x+78} ${y+91} Q${x} ${y+110} ${x-78} ${y+91} Z`,fill:'#f6f2fb',stroke:'#8e78ad','stroke-width':2});
+  const groups={};items.forEach(b=>groups[b.label]=(groups[b.label]||0)+1);const labels=Object.entries(groups).map(([label,n])=>n>1?`${n} × ${label}`:label);
+  labels.forEach((label,i)=>{const bx=x-70+(i%3)*70,by=y+83+Math.floor(i/3)*28;add('rect',{x:bx-27,y:by-13,width:54,height:25,rx:6,fill:label.includes('x')?'#e5dcf2':'#dcefeb',stroke:label.includes('x')?P:'#438b7e','stroke-width':1.5});text(bx,by,label,16,I)});
+  text(x,y+145,side==='left'?'LEFT SIDE':'RIGHT SIDE',15,P);
+ }
+ text(400,40,'THE INEQUALITY STAYS THE SAME',22,P);text(400,475,q.tilt==='right'?'Right side is greater':'Left side is greater',17,I);
+ answer('Add or remove the same blocks on both sides. The scale keeps its direction of tilt.');
+}
+function balanceControls(){
+ const q=s();
+ const addButton=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{fn();draw()};controls.append(b)};
+ const tray=document.createElement('div');tray.className='field';tray.textContent='Add blocks';controls.append(tray);
+ for(const [label,kind] of [['x','letter'],['y','letter'],['1','number'],['2','number'],['5','number']])for(const side of ['left','right'])addButton(`+ ${label} to ${side}`,()=>q[side].push({label,kind}));
+ for(const side of ['left','right'])addButton(`− last block from ${side}`,()=>q[side].pop());
+ addButton('Add same x to both',()=>{q.left.push({label:'x',kind:'letter'});q.right.push({label:'x',kind:'letter'})});
+ addButton('Add same 1 to both',()=>{q.left.push({label:'1',kind:'number'});q.right.push({label:'1',kind:'number'})});
+ addButton('Remove same 1 from both',()=>{for(const k of ['left','right']){const i=q[k].findLastIndex(b=>b.label==='1');if(i>=0)q[k].splice(i,1)}});
+ addButton('Tilt the other way',()=>{q.tilt=q.tilt==='right'?'left':'right'});
+}
+
+const render={area,angles,line:numberLine,fractions:fractionWall,graphs,solids,proofs,transforms,cuboidLayers,sectorMeasures,tankGraph,functionMachine,xyTable,coordinate:coordinateGeometry,rideHeight,inequalityBalance};
 function registerManipulative(spec){
  if(!spec||!spec.key||Object.hasOwn(meta,spec.key))return;
  manipulativeSpecs[spec.key]=spec;
@@ -368,7 +415,7 @@ function probeVisual(refresh=false){
  if(probe)return;
  const id=visualID(),timer=setTimeout(()=>{
   probe=null;
-  if(!pending)unavailableVisual('The lesson tab did not respond. Return to the lesson and reopen Visualise, or download the diagram.');
+  if(!pending)unavailableVisual('The lesson tab did not respond. Return to the lesson and reopen the visualisers, or download the diagram.');
  },5000);
  probe={id,timer};channel.postMessage({type:'probe',id});
 }
@@ -395,7 +442,7 @@ if(token&&/^[a-zA-Z0-9-]{10,100}$/.test(token)&&'BroadcastChannel' in window){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)probeVisual(true);});
  setInterval(()=>{if(!document.hidden)probeVisual();},8000);
  window.addEventListener('pagehide',e=>{if(e.persisted)return;channel.postMessage({type:'bye',id:visualID()});channel.close();});
-}else unavailableVisual('Open Visualise from your lesson to add a diagram, or use Download diagram.');
+}else unavailableVisual('Open the visualisers from your lesson to add a diagram, or use Download diagram.');
 showVisualTarget();
 async function sendVisual(live=false){
  if(!channel||!usableVisual||pending)return;

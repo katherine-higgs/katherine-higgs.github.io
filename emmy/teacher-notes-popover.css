@@ -1,0 +1,11 @@
+.emmy-notes-control{position:relative;display:flex;justify-content:flex-end;align-items:center;min-width:0;margin:2px 0 0}
+.teacher-notes-button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 11px;border:1px solid #e2dbe9;border-radius:9px;background:#fff;color:#67517e;font-size:12px;font-weight:650;box-shadow:0 1px 3px rgba(42,30,55,.04)}
+.teacher-notes-button:hover,.teacher-notes-button[aria-expanded=true]{background:#f5effa;border-color:#cdb9df;color:#65438d}
+.teacher-notes-popover{position:absolute;right:0;bottom:calc(100% + 9px);z-index:40;width:min(390px,calc(100vw - 36px));padding:13px;background:#fff;border:1px solid #e3dbe9;border-radius:13px;box-shadow:0 12px 36px rgba(43,31,56,.18)}
+.teacher-notes-popover[hidden]{display:none!important}
+.teacher-notes-popover-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.teacher-notes-popover-head label{font-size:12px;font-weight:650;color:#675779}
+.teacher-notes-popover-head button{width:28px;height:28px;padding:0;font-size:19px;line-height:1}
+.teacher-notes-popover textarea{display:block;width:100%;min-height:112px;max-height:40vh;resize:vertical;box-sizing:border-box;border:1px solid #e4ddea;border-radius:8px;padding:10px;background:#fdfcfe;font:13px/1.5 inherit;color:#30283d}
+.teacher-notes-popover textarea:focus{outline:2px solid #d9c7eb;outline-offset:1px;border-color:#a98ac9}
+@media(max-width:760px){.teacher-notes-popover{position:fixed;right:12px;bottom:70px;width:min(390px,calc(100vw - 24px))}}

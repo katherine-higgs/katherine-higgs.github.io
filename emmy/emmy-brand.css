@@ -1,0 +1,11 @@
+/* Shared Emmy polar-curve identity used across every application page. */
+.brand-mark{display:block;width:46px;height:46px;max-width:none;flex:0 0 46px;overflow:visible;color:#7650d5}
+.brand-mark .polar-grid{fill:none;stroke:currentColor;stroke-width:1.05;opacity:0;transition:opacity .18s ease}
+.brand-mark .polar-grid circle{stroke-opacity:.48}
+.brand-mark .polar-grid line{stroke-opacity:.32}
+.brand-mark-path{fill:currentColor;stroke:currentColor;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round;transition:fill-opacity .16s ease}
+.brand:hover .polar-grid,.brand:focus-visible .polar-grid,.brand-home-link:hover .polar-grid,.brand-home-link:focus-visible .polar-grid{opacity:1}
+.brand:hover .brand-mark-path,.brand:focus-visible .brand-mark-path,.brand-home-link:hover .brand-mark-path,.brand-home-link:focus-visible .brand-mark-path{fill-opacity:0;stroke-dasharray:1;stroke-dashoffset:1;animation:emmy-polar-trace 1.15s ease-in-out forwards}
+@keyframes emmy-polar-trace{0%{stroke-dashoffset:1;fill-opacity:0}84%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+@media(max-width:535px){.brand-mark{width:40px;height:40px;flex-basis:40px}}
+@media(prefers-reduced-motion:reduce){.brand-mark .polar-grid{transition:none}.brand:hover .brand-mark-path,.brand:focus-visible .brand-mark-path,.brand-home-link:hover .brand-mark-path,.brand-home-link:focus-visible .brand-mark-path{animation:none;stroke-dashoffset:0;fill-opacity:1}.brand:hover .polar-grid,.brand:focus-visible .polar-grid,.brand-home-link:hover .polar-grid,.brand-home-link:focus-visible .polar-grid{opacity:.7}}

@@ -1,0 +1,133 @@
+/* Deliberate pruning: keep useful controls visible; remove duplicate entry points. */
+body.emmy-integrated-workspace main{grid-template-rows:140px minmax(0,1fr)!important}
+body.emmy-integrated-workspace .slide-sidebar-top{align-items:center;justify-content:space-between;gap:10px}
+body.emmy-integrated-workspace .slide-add-actions{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+body.emmy-integrated-workspace .slide-add-actions button{width:auto!important;white-space:nowrap}
+body.emmy-integrated-workspace main>.slides #slideList{min-height:0;padding:5px 2px 2px}
+body.emmy-integrated-workspace main>.slides .slide-item{flex-basis:94px;width:94px}
+body.emmy-integrated-workspace .workspace-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+body.emmy-integrated-workspace .workspace-quick-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+body.emmy-integrated-workspace .workspace-quick-actions button{padding:7px 10px;font-size:12px;white-space:nowrap}
+body.emmy-integrated-workspace .workspace-quick-actions #up,
+body.emmy-integrated-workspace .workspace-quick-actions #down{min-width:34px;padding:7px}
+body.emmy-integrated-workspace .workspace-quick-actions #deleteSlide{color:#a33}
+body.emmy-integrated-workspace .emmy-tools-drawer{margin-top:10px}
+body.emmy-integrated-workspace .emmy-tools-drawer .toolbar{display:flex!important;gap:8px;flex-wrap:wrap;margin-top:0}
+body.emmy-integrated-workspace .emmy-tools-drawer .toolbar-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 9px;border:1px solid var(--border);border-radius:10px;background:#fff}
+body.emmy-integrated-workspace .emmy-tools-drawer .toolbar-group>span{font-size:10px;letter-spacing:.06em;color:var(--muted);font-weight:700}
+body.emmy-integrated-workspace .emmy-notes-drawer{margin-top:8px}
+body.emmy-integrated-workspace .emmy-notes-drawer .notes{margin-top:0;max-width:100%}
+body.emmy-integrated-workspace .emmy-notes-drawer textarea{min-height:48px}
+@media(min-width:761px) and (max-width:1050px){body.emmy-integrated-workspace main{grid-template-rows:132px minmax(0,1fr)!important}}
+@media(max-width:760px){body.emmy-integrated-workspace main>.slides{min-height:116px}body.emmy-integrated-workspace .slide-add-actions{gap:5px}body.emmy-integrated-workspace .slide-add-actions button{font-size:11px;padding:6px 8px}body.emmy-integrated-workspace .workspace-quick-actions{justify-content:flex-start}body.emmy-integrated-workspace .emmy-tools-drawer .toolbar-group{width:100%}}
+
+/* Dense slide rails: keep stage labels legible without letting them crush cards. */
+body.emmy-integrated-workspace main>.slides #slideList .stage-heading{
+  flex:0 0 var(--stage-label-width,88px);
+  width:var(--stage-label-width,88px);
+  min-width:0;
+  margin:0;
+  padding:4px 3px;
+  align-self:center;
+  overflow:hidden;
+}
+body.emmy-integrated-workspace main>.slides #slideList .stage-heading button{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  white-space:normal;
+  font-size:var(--rail-label-size,12px);
+  line-height:1.15;
+  padding:2px;
+}
+body.emmy-integrated-workspace main>.slides #slideList .stage-heading small{
+  display:block;
+  font-size:clamp(8px,var(--rail-label-size,11px),11px);
+  line-height:1.1;
+  overflow:hidden;
+}
+body.emmy-integrated-workspace main>.slides #slideList .slide-item small{
+  font-size:var(--rail-label-size,12px);
+  line-height:1.15;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Contextual authoring palette: keep the canvas clean until the user approaches it. */
+body.emmy-integrated-workspace .workspace{position:relative}
+body.emmy-slide-authoring .emmy-tools-drawer{position:absolute;z-index:12;left:14px;right:14px;bottom:12px;margin:0;padding:8px;border:1px solid #e5dceb;border-radius:13px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(45,32,60,.14);opacity:0;visibility:hidden;transform:translateY(9px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+body.emmy-slide-authoring .workspace:hover .emmy-tools-drawer,
+body.emmy-slide-authoring .workspace:focus-within .emmy-tools-drawer,
+body.emmy-slide-authoring .emmy-tools-drawer:hover,
+body.emmy-slide-authoring .emmy-tools-drawer:focus-within{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+body.emmy-slide-authoring .emmy-tools-drawer .toolbar{display:flex!important;gap:7px;max-width:none;margin:0}
+body.emmy-slide-authoring .emmy-tools-drawer .toolbar-group{width:auto;flex:1 1 100%;padding:6px 8px}
+body.emmy-slide-authoring .emmy-tools-drawer .toolbar-group>span{width:auto;min-width:88px}
+@media(max-width:760px){body.emmy-slide-authoring .emmy-tools-drawer{left:6px;right:6px;bottom:6px;max-height:45%;overflow:auto}body.emmy-slide-authoring .emmy-tools-drawer .toolbar-group{width:100%}body.emmy-slide-authoring .emmy-tools-drawer .toolbar-group>span{width:100%}}
+@media(prefers-reduced-motion:reduce){body.emmy-slide-authoring .emmy-tools-drawer{transition:none}}
+
+/* Gentle CSS-only entrance: visible immediately, no inline script or hidden-page flash. */
+body .workspace{animation:emmy-workspace-arrive .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes emmy-workspace-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){body .workspace{animation:none}}
+
+/* Emmy loading splash: reuses the exact polar-curve SVG from the header. */
+.emmy-loading-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fbfaff;opacity:1;animation:emmy-splash-dismiss .48s ease 2.05s forwards;pointer-events:none}
+.emmy-loading-mark{width:clamp(104px,16vw,156px);height:clamp(104px,16vw,156px);color:#7650d5}
+.emmy-loading-mark .brand-mark{display:block;width:100%;height:100%;max-width:none;overflow:visible;color:inherit}
+.emmy-loading-mark .polar-grid{opacity:1;animation:emmy-splash-grid .35s ease both}
+.emmy-loading-mark .brand-mark-path{fill-opacity:0;stroke-dasharray:1;stroke-dashoffset:1;animation:emmy-polar-trace 1.45s ease-in-out .18s forwards}
+@keyframes emmy-splash-grid{from{opacity:0}to{opacity:.72}}
+@keyframes emmy-splash-dismiss{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.emmy-loading-splash{animation:emmy-splash-dismiss .01s linear .01s forwards}.emmy-loading-mark .polar-grid{opacity:.7;animation:none}.emmy-loading-mark .brand-mark-path{animation:none;stroke-dashoffset:0;fill-opacity:1}}
+
+/* Final editor layout: persistent object tools and the original properties inspector. */
+@media (min-width:761px){
+  body.emmy-integrated-workspace main>.workspace{overflow:hidden!important;}
+  body.emmy-integrated-workspace .workspace .build-actions{display:none!important;}
+  body.emmy-integrated-workspace .workspace .emmy-tools-drawer,
+  body.emmy-integrated-workspace.emmy-slide-authoring .workspace .emmy-tools-drawer{
+    position:static!important;inset:auto!important;display:block!important;flex:0 0 auto!important;
+    width:100%!important;max-height:150px!important;overflow:auto!important;margin:0!important;
+    padding:7px 9px!important;border:1px solid var(--border)!important;border-radius:10px!important;
+    background:#fff!important;opacity:1!important;visibility:visible!important;transform:none!important;
+    pointer-events:auto!important;box-shadow:0 2px 9px rgba(45,32,60,.07)!important;
+  }
+  body.emmy-integrated-workspace .workspace #advancedTools,
+  body.emmy-integrated-workspace .workspace #advancedTools[hidden]{
+    display:flex!important;visibility:visible!important;width:100%!important;max-width:none!important;
+    flex-wrap:wrap!important;align-items:flex-start!important;gap:8px!important;margin:0!important;
+  }
+  body.emmy-integrated-workspace .workspace #advancedTools .toolbar-group{
+    display:flex!important;flex:1 1 100%!important;width:100%!important;flex-wrap:wrap!important;
+    align-items:center!important;gap:7px!important;padding:3px 4px!important;border:0!important;background:transparent!important;
+  }
+  body.emmy-integrated-workspace .workspace #advancedTools .toolbar-group>span{flex:0 0 112px!important;width:112px!important;margin:0!important}
+  body.emmy-integrated-workspace main>.inspector,
+  body.emmy-integrated-workspace main>.inspector.properties-open{
+    display:block!important;position:fixed!important;z-index:80!important;top:76px!important;right:0!important;
+    bottom:34px!important;width:min(360px,34vw)!important;max-width:90vw!important;overflow:auto!important;
+    padding:14px!important;background:#fff!important;border-left:1px solid var(--border)!important;
+    box-shadow:-12px 0 40px rgba(48,40,61,.20)!important;transform:translateX(105%);transition:transform .2s ease!important;
+  }
+  body.emmy-integrated-workspace main>.inspector.properties-open{transform:translateX(0)!important}
+}
+@media(max-width:760px){
+  body.emmy-integrated-workspace .workspace .build-actions{display:none!important;}
+  body.emmy-integrated-workspace .workspace .emmy-tools-drawer{display:block!important;position:static!important;max-height:none!important;opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}
+  body.emmy-integrated-workspace .workspace #advancedTools,body.emmy-integrated-workspace .workspace #advancedTools[hidden]{display:flex!important;flex-wrap:wrap!important}
+  body.emmy-integrated-workspace main>.inspector.properties-open{display:block!important;position:fixed!important;z-index:80!important;inset:10px!important;width:auto!important;overflow:auto!important;background:#fff!important;box-shadow:0 10px 40px #30283d44!important}
+}
+
+/* Compact, icon-first authoring palette: full labels remain available as tooltips and accessible names. */
+@media (min-width:761px){
+ body.emmy-integrated-workspace .workspace .emmy-tools-drawer{max-height:112px!important;padding:5px 7px!important;overflow:visible!important}
+ body.emmy-integrated-workspace .workspace #advancedTools .toolbar-group{flex:0 0 auto!important;width:auto!important;gap:6px!important;padding:2px 4px!important}
+ body.emmy-integrated-workspace .workspace #advancedTools .toolbar-group>span{flex:0 0 auto!important;width:auto!important;margin-right:5px!important;font-size:9px!important;letter-spacing:.055em!important}
+ body.emmy-integrated-workspace .workspace #advancedTools .toolbar-group button{width:38px!important;min-width:38px!important;height:36px!important;min-height:36px!important;padding:4px!important;font-size:19px!important;line-height:1!important;white-space:nowrap!important;border-radius:9px!important}
+ body.emmy-integrated-workspace .workspace #advancedTools .toolbar-group button.primary,body.emmy-integrated-workspace .workspace #advancedTools .toolbar-group button.magic{font-weight:750!important}
+}
+@media(max-width:760px){body.emmy-integrated-workspace .workspace #advancedTools .toolbar-group button{width:38px;min-width:38px;height:36px;padding:4px;font-size:18px;white-space:nowrap}}

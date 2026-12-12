@@ -15,6 +15,8 @@
   functionMachine:[alg,'Function machines','input output operation function machine inverse'],
   xyTable:[alg,'x/y tables','input output values table linear rule gradient intercept'],
   coordinate:[alg,'Coordinate geometry','plot straight lines axes coordinates gradient y intercept'],
+  rideHeight:[alg,'Can you ride?','rollercoaster minimum height restriction metre height pass threshold'],
+  inequalityBalance:[alg,'Inequality balance','tilted balance scale add remove blocks preserve inequality relationship'],
   transforms:[alg,'Graph transformations','reflection translation stretch movement'],
   solids:[geom,'3D shapes & nets','cross section surface area cube prism pyramid'],
   cuboidLayers:[geom,'Cuboid volume: unit cubes','length width height layers count cm3'],

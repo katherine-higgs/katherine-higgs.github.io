@@ -5,9 +5,9 @@ const visualContexts=new Map();
 const exploreLink=$('exploreLink');
 exploreLink.target='_blank';
 function visualDestination(c){
- if(lesson!==c.lesson)return {reason:'The original lesson is no longer open. Reopen Visualise from the correct lesson.'};
+ if(lesson!==c.lesson)return {reason:'The original lesson is no longer open. Reopen the visualisers from the correct lesson.'};
  const s=lesson.slides.find(s=>s.id===c.slideId&&s.stageId===c.stageId);
- if(!s)return {reason:'The original slide is no longer in this lesson. Reopen Visualise from the slide you want.'};
+ if(!s)return {reason:'The original slide is no longer in this lesson. Reopen the visualisers from the slide you want.'};
  if(mode)return {reason:'Exit Teach mode in the lesson before adding a visual.',retryable:true};
  const st=stageOf(s);
  if(c.generated||s.activity2Generated||s.diagnostic||st?.activity2||st?.sequence){
@@ -22,7 +22,7 @@ function visualDestination(c){
   const label=String(st?.activity2?.type==='starter'?'Starter':chunk?(st.chunk21.title||'the teaching chunk'):(st?.name||'this activity')).slice(0,80);
   return {s,at,anchor,label,after:true,description:'A separate slide will be added after '+label+'. The activity stays editable.'};
  }
- if(s.type!==c.type||!areas(s.type)[c.panel])return {reason:'The original slide layout has changed. Reopen Visualise to choose its new panel.'};
+ if(s.type!==c.type||!areas(s.type)[c.panel])return {reason:'The original slide layout has changed. Reopen the visualisers to choose its new panel.'};
  const number=lesson.slides.indexOf(s)+1;
  return {s,number,after:false,description:'Destination: slide '+number+(areas(s.type).length>1?' · '+panelName(c.panel,s.type):'')+'.'};
 }

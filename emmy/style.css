@@ -162,3 +162,11 @@ body{font-family:"Emmy Lexend",Lexend,"Lexend Deca",Arial,sans-serif}.a2-present
  #printSheet.lesson .print-copy:last-child{break-after:auto;page-break-after:auto}
  #printSheet.lesson img{display:block;width:100%;height:100%;max-height:199mm;object-fit:contain}
 }
+
+/* Approved Emmy identity: purple flower symbol and dark wordmark. */
+.brand-home-link{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--text)}
+.brand-home-link .logo{display:grid;place-items:center;background:transparent;width:46px;height:46px;border-radius:0;flex:0 0 46px}
+.brand-home-link .logo img{display:block;width:100%;height:100%;max-width:none}
+.brand-home-link .wordmark{font-size:27px;letter-spacing:-1.1px;line-height:1.02;font-weight:760;color:#252238!important}
+.brand-home-link .brand-flower{display:none!important}
+@media(max-width:720px){.brand-home-link .logo{width:38px;height:38px;flex-basis:38px}.brand-home-link .wordmark{font-size:22px}}

@@ -1,0 +1,158 @@
+/* Emmy integrated workspace. Plan stays on the left; slide rail and editor on the right. */
+body.emmy-integrated-workspace{min-height:100dvh;overflow-x:hidden}
+body.emmy-integrated-workspace main{display:grid!important;grid-template-columns:minmax(360px,0.92fr) minmax(0,1.55fr);grid-template-rows:176px minmax(0,1fr);gap:0;width:100%;height:calc(100dvh - 112px);min-height:560px;min-width:0;overflow:hidden;background:var(--bg,#f3f2f6)}
+body.emmy-integrated-workspace main>#authorView:not([hidden]),body.emmy-integrated-workspace main>#planView:not([hidden]){display:block!important;grid-column:1;grid-row:1 / span 2;width:100%!important;max-width:none!important;min-width:0!important;min-height:0;height:100%;overflow:auto;border-right:1px solid var(--border);background:#f7f5f9}
+body.emmy-integrated-workspace .a2-shell{display:block!important;width:100%!important;max-width:none!important;min-width:0;padding:18px 16px 36px}
+body.emmy-integrated-workspace .a2-flow{width:100%;min-width:0}
+body.emmy-integrated-workspace .a2-flow>.a2-preview,body.emmy-integrated-workspace .p3-live-preview{display:none!important}
+body.emmy-integrated-workspace main>.slides{display:flex!important;grid-column:2;grid-row:1;flex-direction:column;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;padding:8px 12px 6px;border:0;border-bottom:1px solid var(--border)}
+body.emmy-integrated-workspace .slide-sidebar-top{position:static;z-index:2;display:flex;flex:0 0 auto;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0;width:100%}
+body.emmy-integrated-workspace .slide-sidebar-top .section-heading{margin:0 auto 0 0;flex:0 0 auto}
+body.emmy-integrated-workspace .slide-sidebar-top button{width:auto!important;flex:0 0 auto;min-width:0;white-space:nowrap;padding:7px 11px;font-size:12px}
+body.emmy-integrated-workspace main>.slides #slideList{flex:1 1 0;min-height:76px;max-height:none}
+body.emmy-integrated-workspace main>.slides #slideList{display:flex;flex:1 1 auto;flex-direction:row;align-items:stretch;gap:9px;width:100%;min-width:0;min-height:0;overflow-x:auto;overflow-y:hidden;padding:7px 2px 3px}
+body.emmy-integrated-workspace main>.slides .slide-item{flex:0 0 116px;width:116px;min-width:0;margin:0;align-self:stretch}
+body.emmy-integrated-workspace main>.workspace{display:flex!important;grid-column:2;grid-row:2;flex-direction:column;min-width:0;min-height:0;width:100%;height:100%;overflow:auto;padding:12px 14px}
+body.emmy-integrated-workspace main>.inspector{display:none!important}
+body.emmy-integrated-workspace .workspace-top{flex-wrap:wrap;min-width:0}
+body.emmy-integrated-workspace .workspace-top>div,body.emmy-integrated-workspace .toolbar,body.emmy-integrated-workspace .toolbar-group{min-width:0;max-width:100%}
+body.emmy-integrated-workspace .toolbar-group{flex-wrap:wrap}
+body.emmy-integrated-workspace .editor-canvas305,body.emmy-integrated-workspace .stage{width:100%;max-width:100%;min-width:0}
+body.emmy-integrated-workspace .editor-canvas305{min-height:0}
+body.emmy-integrated-workspace .mode-nav #classicEditor2,body.emmy-integrated-workspace .mode-nav #buildTab{display:none!important}
+@media(min-width:761px) and (max-width:1050px){body.emmy-integrated-workspace main{grid-template-columns:minmax(300px,.9fr) minmax(0,1.45fr);grid-template-rows:176px minmax(0,1fr)}body.emmy-integrated-workspace .a2-shell{padding:12px 10px 24px}body.emmy-integrated-workspace main>.slides{padding:7px 8px 5px}
+body.emmy-integrated-workspace main>.slides #slideList{min-height:72px}body.emmy-integrated-workspace main>.slides .slide-item{flex-basis:96px;width:96px}body.emmy-integrated-workspace main>.workspace{padding:9px}}
+@media(max-width:760px){body.emmy-integrated-workspace{height:auto;min-height:100dvh;overflow-x:hidden}body.emmy-integrated-workspace header{position:relative;display:flex;flex-wrap:wrap;gap:7px 10px;padding:9px 10px}body.emmy-integrated-workspace header .mode-nav{order:3;width:100%;min-width:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}body.emmy-integrated-workspace header #title{order:2;flex:1 1 150px;min-width:0;max-width:none}body.emmy-integrated-workspace header .top-actions{order:4;flex:1 1 100%;width:100%;min-width:0;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}body.emmy-integrated-workspace main{display:flex!important;flex-direction:column;gap:0;width:100%;height:auto;min-height:0;overflow:visible}body.emmy-integrated-workspace main>#authorView:not([hidden]),body.emmy-integrated-workspace main>#planView:not([hidden]){order:1;display:block!important;width:100%!important;height:auto;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid var(--border)}body.emmy-integrated-workspace .a2-shell{padding:12px 10px 20px}body.emmy-integrated-workspace main>.slides{order:2;width:100%;height:auto;min-height:112px;max-height:none;overflow:hidden;padding:9px 10px;border:0;border-bottom:1px solid var(--border)}body.emmy-integrated-workspace main>.slides #slideList{display:flex;flex:0 0 auto;width:100%;min-height:0;max-height:none;gap:8px;overflow-x:auto;overflow-y:hidden;padding:7px 1px 3px}body.emmy-integrated-workspace main>.slides .slide-item{flex:0 0 104px;width:104px;margin:0;align-self:flex-start}body.emmy-integrated-workspace main>.workspace{order:3;width:100%;height:auto;min-height:0;max-height:none;overflow:visible;padding:10px;gap:10px}body.emmy-integrated-workspace .workspace-top{position:static}body.emmy-integrated-workspace .editor-canvas305{min-height:0;width:100%}body.emmy-integrated-workspace .stage{width:100%;height:auto;aspect-ratio:16/9}body.emmy-integrated-workspace .toolbar{justify-content:flex-start}body.emmy-integrated-workspace .toolbar-group{width:100%}body.emmy-integrated-workspace .notes{max-width:none}}
+
+/* The planner's sequence/preview split is superseded by the integrated workspace.
+   Keep the sequence full-width inside the left planning pane; the slide editor
+   already provides the live presentation preview on the right. */
+body.emmy-integrated-workspace #authorView .p3-layout{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+body.emmy-integrated-workspace #authorView .p3-sequence-column{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:28px 28px 80px!important;
+}
+body.emmy-integrated-workspace #authorView .p3-workspace{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+body.emmy-integrated-workspace #authorView .p3-live-preview{display:none!important}
+@media(max-width:760px){
+  body.emmy-integrated-workspace #authorView .p3-layout{padding:0!important}
+  body.emmy-integrated-workspace #authorView .p3-sequence-column{padding:16px 12px 36px!important}
+}
+
+/* Authoring layout correction: reserve a compact slide rail and keep the
+   original object-authoring tools in a permanent bottom dock. */
+@media (min-width:761px){
+  body.emmy-integrated-workspace main{
+    grid-template-rows:104px minmax(0,1fr)!important;
+  }
+  body.emmy-integrated-workspace main>.slides{min-height:0}
+  body.emmy-integrated-workspace main>.slides #slideList{min-height:48px}
+  body.emmy-integrated-workspace main>.workspace{
+    display:flex!important;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    overflow:hidden;
+    padding:8px 12px 10px;
+  }
+  body.emmy-integrated-workspace .workspace-top{flex:0 0 auto}
+  body.emmy-integrated-workspace .editor-canvas305{
+    flex:1 1 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:0;
+    overflow:hidden;
+  }
+  body.emmy-integrated-workspace .editor-canvas305 .stage{
+    width:100%;
+    height:auto;
+    max-height:100%;
+    aspect-ratio:16/9;
+    flex:0 1 auto;
+  }
+  body.emmy-integrated-workspace .emmy-tools-drawer{
+    position:static!important;
+    inset:auto!important;
+    z-index:1;
+    flex:0 0 auto;
+    display:block!important;
+    width:100%;
+    max-width:none;
+    margin:0!important;
+    padding:6px 8px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:#fff;
+    box-shadow:0 2px 9px rgba(45,32,60,.07);
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none!important;
+    pointer-events:auto!important;
+    max-height:132px;
+    overflow:auto;
+  }
+  body.emmy-integrated-workspace .emmy-tools-drawer .toolbar{
+    display:flex!important;
+    width:100%;
+    max-width:none;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:6px;
+    margin:0;
+  }
+  body.emmy-integrated-workspace .emmy-tools-drawer .toolbar-group{
+    flex:1 1 100%;
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 6px;
+    border:0;
+    background:transparent;
+  }
+  body.emmy-integrated-workspace .emmy-tools-drawer .toolbar-group>span{
+    flex:0 0 100%;
+    width:100%;
+    margin:0 0 1px;
+  }
+  body.emmy-integrated-workspace .emmy-tools-drawer .toolbar-group button{
+    min-height:32px;
+    padding:5px 9px;
+  }
+  body.emmy-slide-authoring .emmy-tools-drawer{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}
+}
+@media (min-width:761px) and (max-height:760px){
+  body.emmy-integrated-workspace main{grid-template-rows:88px minmax(0,1fr)!important}
+  body.emmy-integrated-workspace .emmy-tools-drawer{max-height:112px;padding:4px 6px}
+  body.emmy-integrated-workspace .emmy-tools-drawer .toolbar-group{gap:4px;padding:2px 4px}
+  body.emmy-integrated-workspace .emmy-tools-drawer .toolbar-group button{min-height:29px;padding:4px 7px;font-size:12px}
+}
+
+/* Compact PDF import control: keep the long label in its tooltip, not over
+   neighbouring authoring buttons. */
+body.emmy-integrated-workspace #advancedTools #importPdfSections{
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+  height:36px!important;min-height:36px!important;padding:4px!important;
+  overflow:hidden!important;white-space:nowrap!important;font-size:19px!important;
+  line-height:1!important;text-overflow:clip!important;
+}

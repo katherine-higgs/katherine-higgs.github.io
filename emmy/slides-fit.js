@@ -1,20 +1,17 @@
-/* The freeform editor keeps one full set of tools, with no disclosure to open. */
+/* Slide authoring tools: present in Slides mode, revealed on slide hover/focus. */
 'use strict';
 (()=>{
- const tools=$('advancedTools'), advanced=$('advancedToggle'), oldBar=document.querySelector('.slides-tools212');
+ const tools=$('advancedTools');
+ const oldBar=document.querySelector('.slides-tools212');
  const maths=oldBar?.querySelector('.primary');
- if(maths)tools.querySelector('[aria-label="Question tools"]').querySelector('span').after(maths);
+ if(maths)tools?.querySelector('[aria-label=\"Question tools\"]')?.querySelector('span')?.after(maths);
  oldBar?.remove();
- let wasSlides=false,previousHidden=tools.hidden;
- const currentView=a2View;
- a2View=function(...args){
-   const value=currentView.apply(this,args);
+ const sync=()=>{
    const slides=document.body.classList.contains('slides212');
-   if(slides&&!wasSlides){previousHidden=tools.hidden;tools.hidden=false}
-   else if(!slides&&wasSlides){tools.hidden=previousHidden}
-   advanced.setAttribute('aria-expanded',String(!tools.hidden));
-   wasSlides=slides;
-   return value;
+   if(tools)tools.hidden=false;
+   document.body.classList.toggle('emmy-slide-authoring',slides);
  };
- a2View();
+ const prior=a2View;
+ a2View=function(...args){const result=prior.apply(this,args);sync();return result};
+ sync();
 })();
