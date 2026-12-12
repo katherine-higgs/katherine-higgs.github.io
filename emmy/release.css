@@ -334,9 +334,9 @@ body[data-theme="dark"]{--theme-ink:#f2ecff;--theme-muted:#c9bddb;--theme-accent
 body[data-theme="chalkboard"]{--theme-ink:#f4f7ef;--theme-muted:#c4d2c2;--theme-accent:#9fc7a8;--theme-accent-dark:#e6f2df;--theme-soft:#2c4638;--theme-softer:#22382c;--theme-line:#4a6a57;--theme-surface:#2a4234;--theme-on-accent:#22382c;--timer-progress:#f4f7ef;--timer-track:#4a6a57;--timer-bg:#22382c;--timer-ink:#f4f7ef}
 body[data-theme="blueprint"]{--theme-ink:#eef5ff;--theme-muted:#b9cdea;--theme-accent:#8fb8ef;--theme-accent-dark:#e3efff;--theme-soft:#24476e;--theme-softer:#17365a;--theme-line:#416b99;--theme-surface:#1d4066;--theme-on-accent:#17365a;--timer-progress:#eef5ff;--timer-track:#416b99;--timer-bg:#17365a;--timer-ink:#eef5ff}
 body[data-theme="burgundy"]{--theme-ink:#2d1d20;--theme-muted:#715b5d;--theme-accent:#711f35;--theme-accent-dark:#551627;--theme-soft:#f7e9e4;--theme-softer:#fdf4ec;--theme-line:#e7d3c7;--theme-surface:#fffdf9;--theme-on-accent:#fff8f1;--timer-progress:#711f35;--timer-track:#e7d3c7;--timer-bg:#fdf4ec;--timer-ink:#551627}
-body[data-theme="snake"]{--theme-ink:#33291f;--theme-muted:#7a6a5c;--theme-accent:#6d5c4d;--theme-accent-dark:#4c3e33;--theme-soft:#f1e9df;--theme-softer:#faf6f0;--theme-line:#ddd0c0;--theme-surface:#fffdf9;--theme-on-accent:#fffaf2;--timer-progress:#6d5c4d;--timer-track:#ddd0c0;--timer-bg:#faf6f0;--timer-ink:#4c3e33}
+body[data-theme="snake"]{--theme-ink:#33291f;--theme-muted:#6b5a4b;--theme-accent:#6d5c4d;--theme-accent-dark:#4c3e33;--theme-soft:#f1e9df;--theme-softer:#faf6f0;--theme-line:#ddd0c0;--theme-surface:#fffdf9;--theme-on-accent:#fffaf2;--timer-progress:#6d5c4d;--timer-track:#ddd0c0;--timer-bg:#faf6f0;--timer-ink:#4c3e33}
 body[data-theme="pastel"]{--theme-ink:#3a2b3d;--theme-muted:#6f5775;--theme-accent:#9c4476;--theme-accent-dark:#7c4f9e;--theme-soft:#f7ecf4;--theme-softer:#fdf6fa;--theme-line:#ecd9e6;--theme-surface:#fffdfd;--theme-on-accent:#fff;--timer-progress:#9c4476;--timer-track:#ecd9e6;--timer-bg:#fdf6fa;--timer-ink:#6d3f8c}
-body[data-theme="forest"]{--theme-ink:#22332a;--theme-muted:#63756a;--theme-accent:#2f5d46;--theme-accent-dark:#1f4231;--theme-soft:#e9f1e8;--theme-softer:#f6f8f3;--theme-line:#d5e0d2;--theme-surface:#fdfffc;--theme-on-accent:#f4fbf5;--timer-progress:#2f5d46;--timer-track:#d5e0d2;--timer-bg:#f6f8f3;--timer-ink:#1f4231}
+body[data-theme="forest"]{--theme-ink:#22332a;--theme-muted:#54665b;--theme-accent:#2f5d46;--theme-accent-dark:#1f4231;--theme-soft:#e9f1e8;--theme-softer:#f6f8f3;--theme-line:#d5e0d2;--theme-surface:#fdfffc;--theme-on-accent:#f4fbf5;--timer-progress:#2f5d46;--timer-track:#d5e0d2;--timer-bg:#f6f8f3;--timer-ink:#1f4231}
 body[data-theme]:not([data-theme="emmy"]){
   --accent:var(--theme-accent);--accent-light:var(--theme-soft);--purple:var(--theme-accent);
   --lilac:var(--theme-soft);--mist:var(--theme-softer);--lav:var(--theme-soft);--mark:var(--theme-accent);
@@ -425,3 +425,147 @@ body[data-theme="snake"] #borderClock{background:radial-gradient(ellipse 14px 8p
 body[data-theme="pastel"] #borderClock{background:linear-gradient(90deg,#f7dbe9,#e9def7,#dff2e6)!important;color:#7c4f9e!important;border-color:#b45f8f!important}
 body[data-theme="forest"] #borderClock{background:linear-gradient(145deg,#2f5d46,#1f4231)!important;color:#f4fbf5!important;border-color:#8fbc9d!important}
 body[data-theme="burgundy"] #borderClock{border-color:#c49a4a!important;box-shadow:inset 0 0 0 2px #711f35}
+
+/* Dark themes in the planner: every chrome panel goes dark, slide canvas stays light */
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]){background:var(--theme-softer)!important;color:var(--theme-ink)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) main,
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) .a2-shell,
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) .editor-canvas305{background:var(--theme-softer)!important;color:var(--theme-ink)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is([class*="panel"],[class*="popover"],[class*="menu"],[class*="dialog"],[class*="card"],[class*="sidebar"],[class*="inspector"],[class*="toolbar"],[class*="drawer"],[class*="preview"],[class*="editor"],[class*="controls"],[class*="row"],[class*="item"],[class*="list"],[class*="section"],[class*="group"],[class*="field"],[class*="note"],[class*="hint"],[class*="badge"],[class*="chip"],[class*="tab"]):not(.stage):not(.teach-stage){
+  background-color:var(--theme-surface)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(.stage,.teach-stage){background:#fff!important;color:#272232!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(span,div,li,td,th,legend,figcaption):not(.stage *):not(.teach-stage *){color:inherit}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) ::placeholder{color:var(--theme-muted)!important;opacity:1}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) button:disabled{opacity:.55;color:var(--theme-muted)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) button.primary:hover,
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) header #teach:hover{background:var(--theme-ink)!important;color:var(--theme-softer)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) .magic{background:var(--theme-soft)!important;color:var(--theme-accent-dark)!important;border-color:var(--theme-accent)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) code{background:var(--theme-soft)!important;color:var(--theme-ink)!important}
+
+/* ===== Bug-fix pass (12 Dec): dark themes, banner hover, teaching-plan icon =====
+   Root cause of dark themes failing in the planner: planner3.css and
+   planner-pruned.css hardcode light surfaces (#fff / #faf9fc / #f5f3f8) with
+   selectors at least as specific as the earlier generic theme sweep, and
+   several plan-view classes (.p3-question, .p3-qtop, .p3-preview, .p3-notes)
+   matched no sweep selector at all. The rules below use body[data-theme]
+   plus the planner body classes so they win on specificity, and name the
+   plan/slides chrome explicitly. Slide canvas and print output stay light. */
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]){
+  color-scheme:dark;background:var(--theme-softer)!important;color:var(--theme-ink)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(main,footer,#authorView,#planView,.p3-workspace,.a2-shell,.a2-flow,.editor-canvas305){
+  background:var(--theme-softer)!important;color:var(--theme-ink)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) header{
+  background:var(--theme-surface)!important;border-color:var(--theme-line)!important;color:var(--theme-ink)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(
+  .p3-section,.p3-notes,.p3-question,.p3-legacy,.p3-preview,.p3-grouphead,.p3-qtop,
+  .p3-pairhead,.p3-diag-options>div,.p3-live-preview,.p3-time-total,.p3-question-choice-menu,
+  .inline-question,.a2-activity,.a2-preview,.library212,.library-item212,.library-tile212,
+  .mis-guide,.net-text-dialog,dialog,.teacher-notes-popover,.emmy-help,
+  aside.slides,aside.inspector,.workspace,.workspace-top,.toolbar,.toolbar-group,
+  .emmy-tools-drawer,.slide-item,.block-row,.card,.example-row,.variation-card,
+  .file-menu-grid button,.add-menu button,.layout-grid button,.figure-grid button){
+  background:var(--theme-surface)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(
+  .p3-groupbody,.p3-qmain,.p3-qedit,.p3-note-grid,.p3-stage-notes-grid,.p3-option-layout,
+  .p3-head,.p3-addrow,.p3-actions,.p3-tools,.p3-sequence,.slide-sidebar-top){
+  background:transparent!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(
+  h1,h2,h3,h4,strong,label,summary,.p3-qtop>strong,.p3-notes-summary-title,.wordmark,.section-heading){
+  color:var(--theme-ink)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(
+  p,small,.muted,.hint,.p3-empty,.p3-scaffold,.p3-notes-summary-meta,.p3-notes-summary-state,
+  .p3-preview-foot,.p3-preview-kicker,.p3-expand-label,#status,.toolbar-group>span){
+  color:var(--theme-muted)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(input,select,textarea){
+  background:var(--theme-softer)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) ::placeholder{
+  color:var(--theme-muted)!important;opacity:1}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) button{
+  background:var(--theme-surface)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) button:hover:not(:disabled){
+  background:var(--theme-soft)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(button.primary,.button.primary,header #teach){
+  background:var(--theme-ink)!important;color:var(--theme-softer)!important;border-color:var(--theme-ink)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(button.primary,header #teach):hover:not(:disabled){
+  background:var(--theme-accent-dark)!important;color:var(--theme-softer)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(.magic,.p3-accent,.slide-item.selected,.block-row .chosen,button[aria-pressed="true"],.emmy-theme-grid button.chosen){
+  background:var(--theme-soft)!important;color:var(--theme-accent-dark)!important;border-color:var(--theme-accent)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(.p3-answer,.inline-answer){
+  background:transparent!important;color:#8fd6ae!important;border-color:var(--theme-line)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(.p3-danger,.danger,.p3-error){
+  color:#ff9db0!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) .p3-varied input{
+  background:var(--theme-soft)!important;color:var(--theme-accent-dark)!important;border-color:var(--theme-accent)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) :is(.stage,.teach-stage,.thumb,.p3-live-canvas,.p3-legacy-preview){
+  background:#fff!important;color:#272232!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) header #title{
+  background:var(--theme-soft)!important;color:var(--theme-ink)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) header .top-actions #printSlide{
+  background:var(--theme-surface)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+/* Beat planner-pruned.css fixed-white drawer/inspector (higher specificity there) */
+body.emmy-integrated-workspace:is([data-theme="dark"],[data-theme="chalkboard"],[data-theme="blueprint"]) main>.workspace .emmy-tools-drawer,
+body.emmy-integrated-workspace:is([data-theme="dark"],[data-theme="chalkboard"],[data-theme="blueprint"]) main>.inspector{
+  background:var(--theme-surface)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+body.emmy-integrated-workspace:is([data-theme="dark"],[data-theme="chalkboard"],[data-theme="blueprint"]) .emmy-tools-drawer .toolbar-group{
+  background:transparent!important;border-color:var(--theme-line)!important}
+/* Print stays on white paper whatever the screen theme */
+@media print{
+  body[data-theme] :is(main,#authorView,#planView,.p3-workspace){background:#fff!important;color:#000!important}
+}
+
+/* Banner hover: every header item highlights the same way, in every theme.
+   (Dark-theme nav rules set background:transparent !important with higher
+   specificity than the old hover rule, so Home/File/Help never lit up.) */
+header .mode-nav a,header .mode-nav button,header #fileMenu,header #themeMenuBtn,header #emmyHelpBtn{
+  border-radius:999px;transition:background .15s ease}
+header .mode-nav a:hover,header .mode-nav button:hover,header #fileMenu:hover,
+header #themeMenuBtn:hover,header #emmyHelpBtn:hover,
+body[data-theme] header .mode-nav a:hover,body[data-theme] header .mode-nav button:hover,
+body[data-theme] header #fileMenu:hover,body[data-theme] header #themeMenuBtn:hover,
+body[data-theme] header #emmyHelpBtn:hover{
+  background:var(--emmy-lav,#eee7f8)!important;color:var(--emmy-ink,#30283d)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) header .mode-nav a:hover,
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) header .mode-nav button:hover,
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) header #fileMenu:hover,
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) header #themeMenuBtn:hover,
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]) header #emmyHelpBtn:hover{
+  background:var(--theme-soft)!important;color:var(--theme-ink)!important}
+
+/* Teaching plan section: pencil only, no plus/cross marker */
+.p3-stage-notes>summary::before{content:none!important;display:none!important}
+.p3-stage-notes>summary{list-style:none}
+
+/* Answers sit inline with the question/activity, not in a separate box */
+.p3-answer{border:0!important;background:transparent!important;padding:2px 0!important}
+.inline-answer{background:transparent!important;border:0!important;padding:2px 0!important}
+.p3-pr-answer-inline{display:block;margin-top:2mm;color:#493368}
+@media print{body.printing-plan #printSheet .p3-pr-answer-inline{background:none!important;border:0!important}}
+
+/* Dark themes, remaining chrome: plan pane itself, gradients, footer, vars */
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"]){
+  --bg:var(--theme-softer);--surface:var(--theme-surface);--white:var(--theme-surface);--paper:var(--theme-softer)}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"])
+  :is(main>#authorView:not([hidden]),main>#planView:not([hidden]),.p3-layout,.p3-sequence-column,
+      .p3-head,.p3-tools,.p3-next,footer){
+  background:var(--theme-softer)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+:is(body[data-theme="dark"],body[data-theme="chalkboard"],body[data-theme="blueprint"])
+  :is(.p3-grouphead,.p3-notes>summary,.p3-observe-control,.p3-qtop,.p3-blank .p3-qtop,.p3-pairhead,
+      .p3-accent,.p3-observe-control>.p3-check,.p3-option-layout>label.p3-check,
+      .p3-print-options>label,.p3-time-total,.library212,.qs-footer,.emmy-loading-splash,.teaching-chunk21){
+  background:var(--theme-surface)!important;background-image:none!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
+/* Banner hover must be clearly visible, not just themed-soft on themed-surface */
+body[data-theme] header .mode-nav :is(a,button,#fileMenu,#themeMenuBtn,#emmyHelpBtn):hover,
+body[data-theme] header .top-actions #printSlide:hover{
+  background:color-mix(in srgb,var(--theme-accent,#7856ad) 26%,var(--theme-surface,#fff))!important;
+  color:var(--theme-ink,inherit)!important}
+
+/* Audit fixes: inspector focusability, theme dialog height, zebra timer, toolbar labels, status visibility */
+@media(min-width:761px){body.emmy-integrated-workspace main>.inspector:not(.properties-open){visibility:hidden!important}}
+.emmy-theme-dialog{max-height:calc(100dvh - 32px);overflow:auto}
+body[data-theme="zebra"] #borderClock{background:#fffdf8!important;color:#211d1d!important;border:3px solid #211d1d!important;box-shadow:inset 0 0 0 2px #fffdf8,inset 0 0 0 5px #211d1d}
+.toolbar-group button{width:auto!important;min-width:38px}
+@media(max-width:1250px){header #status{display:inline-flex!important}}
+
+/* Missing-block placeholder (□) */
+.missing-block{font-size:1.4em;line-height:1;font-weight:700;vertical-align:-.1em}
+.missing-block-btn{margin:.35rem 0;font-weight:700}

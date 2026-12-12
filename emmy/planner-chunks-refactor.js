@@ -12,6 +12,7 @@
       ['I do · Worked example','Model a method or worked solution',()=>roleButtons.find(b=>b.dataset.p3AddRole==='I do')?.click()],
       ['We do · Guided practice','Work through examples together',()=>roleButtons.find(b=>b.dataset.p3AddRole==='We do')?.click()],
       ['You do · Independent practice','Give pupils questions to try',()=>roleButtons.find(b=>b.dataset.p3AddRole==='You do')?.click()],
+      ['Exposition · Explain a concept','A plain section for explaining, with text, maths or diagrams',()=>{other?.click();[...document.querySelectorAll('#dialogBody [data-p3-pick]')].find(b=>b.textContent.trim().startsWith('Exposition'))?.click()}],
       ['Other activity','Diagnostics, hinge questions, visualisations and more',()=>other?.click()]
     ];
     dialog('Add to chunk',`<div class="add-menu">${options.map((o,i)=>`<button data-chunk-add="${i}"><strong>${o[0]}</strong><small>${o[1]}</small><span>›</span></button>`).join('')}</div>`);

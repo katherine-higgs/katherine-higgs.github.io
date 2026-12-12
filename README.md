@@ -17,8 +17,10 @@ It's very much a work in progress, I hope you find it useful : ) x
 Emmy is a static website — there is nothing to install and no build step.
 
 - **Just try it:** unzip this folder and open `index.html` in a modern browser.
-  Most of Emmy works this way; a few features that load files (such as the
-  About page text) work best when hosted, and fall back gracefully locally.
+  Most of Emmy works this way; features that load files (such as the About
+  page text, and embedding slide backgrounds when saving/exporting) work
+  best when hosted. If saving a lesson file fails locally, host Emmy or
+  use the browser autosave and try again from the hosted copy.
 - **Host it (recommended for sharing):** upload the *contents* of this folder
   to any static host — for example GitHub Pages (Settings → Pages → deploy
   from your branch, root folder), Netlify, or school web space — keeping the
@@ -31,15 +33,22 @@ especially for presenting full-screen and exporting slides.
 ## Privacy and saving lessons
 
 - Emmy runs **entirely in the browser**. There is no account and no cloud
-  copy of your lessons; nothing is uploaded.
+  copy of your lessons; nothing is uploaded. (The optional PDF-import
+  feature loads its PDF library from a public CDN when you use it; your
+  lesson data still stays on your device.)
 - Work in progress may be kept in browser storage on that device, but
   browsers can clear it. To keep a lesson, use **File → Save lesson** in the
   planner: you get an Emmy lesson file (`.json`) you can reopen later, move
   between computers, or share with a colleague.
 - **Private teacher notes** are for the teacher only. They are not shown when
-  presenting and are not included in pupil-facing materials.
+  presenting or in pupil-facing materials. Note that PowerPoint exports
+  include them as speaker notes for your own copy — do not share that file
+  with pupils.
 - Slides can also be exported as PowerPoint or PDF, and plans/materials
   printed, from the planner.
+- **Missing blocks:** insert a □ into an equation (e.g. 4 □ 5) with the □
+  button in the symbol strip or beside the question/LaTeX box, or press
+  Ctrl/Cmd+Shift+B — handy for mini-whiteboard symbol questions.
 
 ## Folder layout
 

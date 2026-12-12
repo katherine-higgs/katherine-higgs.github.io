@@ -3,12 +3,12 @@
 // persisted by the message bridge, and open tabs cannot retarget one another.
 const visualContexts=new Map();
 const exploreLink=$('exploreLink');
-exploreLink.target='_blank';
+if(exploreLink)exploreLink.target='_blank';
 function visualDestination(c){
  if(lesson!==c.lesson)return {reason:'The original lesson is no longer open. Reopen the visualisers from the correct lesson.'};
  const s=lesson.slides.find(s=>s.id===c.slideId&&s.stageId===c.stageId);
  if(!s)return {reason:'The original slide is no longer in this lesson. Reopen the visualisers from the slide you want.'};
- if(mode)return {reason:'Exit Teach mode in the lesson before adding a visual.',retryable:true};
+ if(mode)return {reason:'Exit Present in the lesson before adding a visual.',retryable:true};
  const st=stageOf(s);
  if(c.generated||s.activity2Generated||s.diagnostic||st?.activity2||st?.sequence){
   if(lesson.slides.length>=200)return {reason:'The lesson already has 200 slides. Remove a slide first.',retryable:true};
@@ -84,6 +84,5 @@ function openVisualContext(e){
   toast(dest.after?'Visual added on a separate slide after '+dest.label+'.':'Visual added to slide '+n+'.');
  };
 }
-exploreLink.addEventListener('click',openVisualContext);
-exploreLink.addEventListener('auxclick',openVisualContext);
+if(exploreLink){exploreLink.addEventListener('click',openVisualContext);exploreLink.addEventListener('auxclick',openVisualContext);}
 window.addEventListener('pagehide',e=>{if(e.persisted)return;for(const token of visualContexts.keys())closeVisualContext(token);});
