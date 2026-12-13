@@ -4,10 +4,16 @@
 (()=>{
   const byId=id=>document.getElementById(id);
   const escText=s=>String(s??'');
-  function openChunkAddMenu(host,g){
-    const roleButtons=[...host.querySelectorAll('[data-p3-add-role]')];
-    const other=host.querySelector('[data-p3-other]');
+  function openChunkAddMenu(host,g,kept){
+    // Original buttons were detached (not discarded) when the row was
+    // replaced, so their handlers still work from here.
+    const roleButtons=kept?.roleButtons||[...host.querySelectorAll('[data-p3-add-role]')];
+    const other=kept?.other||host.querySelector('[data-p3-other]');
+    const pair=kept?.pair||host.querySelector('[data-p3-add-pair]');
+    const combine=kept?.combine||host.querySelector('[data-p3-convert-pair]');
     const options=[
+      ['＋ Pair · We do / You do','Another pair in this same chunk',()=>pair?.click()],
+      ...(combine?[['＋ Combine We do + You do','Combine We do and the first You do into one pair slide',()=>combine.click()]]:[]),
       ['Blank slide','A clean slide inside this teaching chunk',()=>insertBlankIntoChunk(g)],
       ['I do · Worked example','Model a method or worked solution',()=>roleButtons.find(b=>b.dataset.p3AddRole==='I do')?.click()],
       ['We do · Guided practice','Work through examples together',()=>roleButtons.find(b=>b.dataset.p3AddRole==='We do')?.click()],
@@ -44,7 +50,7 @@
         const input=document.createElement('input');input.type='text';input.value=first.chunk21.name||'Teaching chunk';input.setAttribute('aria-label','Teaching chunk name');input.dataset.p3ChunkName='';name.append(input);head.prepend(name);
         input.onchange=()=>{const value=input.value.trim()||'Teaching chunk';g.stages.forEach(s=>{if(s.chunk21)s.chunk21.name=value});changed()};
         const intention=host.querySelector('[data-p3-title]');if(intention){const label=document.createElement('label');label.className='p3-learning-intention-label';label.textContent='Learning intention';intention.parentNode.insertBefore(label,intention);label.append(intention)}
-        const addrow=host.querySelector('.p3-activity-buttons');if(addrow){const existing=[...addrow.querySelectorAll('[data-p3-add-role], [data-p3-other]')];const add=document.createElement('button');add.className='primary';add.type='button';add.textContent='＋ Add to chunk';add.setAttribute('aria-label','Add content to this teaching chunk');add.onclick=()=>openChunkAddMenu(host,g);addrow.replaceChildren(add);}
+        const addrow=host.querySelector('.p3-activity-buttons');if(addrow){const kept={pair:host.querySelector('[data-p3-add-pair]'),combine:host.querySelector('[data-p3-convert-pair]'),roleButtons:[...addrow.querySelectorAll('[data-p3-add-role]')],other:addrow.querySelector('[data-p3-other]')};const stash=document.createElement('div');stash.hidden=true;stash.setAttribute('aria-hidden','true');for(const b of [kept.pair,kept.combine,...kept.roleButtons,kept.other])if(b){b.hidden=true;b.tabIndex=-1;stash.append(b)}host.append(stash);const add=document.createElement('button');add.className='primary';add.type='button';add.textContent='＋ Add to chunk';add.setAttribute('aria-label','Add content to this teaching chunk');add.onclick=()=>openChunkAddMenu(host,g,kept);addrow.replaceChildren(add);}
       }
     }
   }

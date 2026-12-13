@@ -79,8 +79,15 @@
       }
     }
   } catch {
+    // Keep the raw autosave for recovery; do not delete on error. But make
+    // sure what is on screen really is a fresh lesson, not a half-restored
+    // corrupt one.
+    try {
+      restoring = true;
+      if (typeof switchLesson === 'function' && typeof newLesson === 'function') switchLesson(newLesson());
+    } catch { /* keep whatever fresh lesson was already showing */ }
     restoring = false;
-    // Keep the raw autosave for recovery; do not delete on error.
+    changedInTab = false;
     const status = document.getElementById('status');
     if (status) status.textContent = 'Saved lesson could not be restored — starting fresh';
   }

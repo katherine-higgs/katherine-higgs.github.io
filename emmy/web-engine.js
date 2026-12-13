@@ -2,7 +2,7 @@
 // All processing is in this tab. No application API or external CDN.
 window.MathJax={startup:{typeset:false},tex:{packages:['base','ams'],maxBuffer:3000},svg:{fontCache:'none'},options:{enableMenu:false}};
 async function webEquation(latex){
- let tex=String(latex||'').trim().replace(/^\\\[|\\\]$/g,'').replace(/^\$+|\$+$/g,'');
+ let tex=String(latex||'').trim().replace(/□/g,'\\mathrel{\\small\\square}').replace(/\\square\b/g,(m,off,s)=>/\\(?:small|scriptstyle|footnotesize)\s*$/.test(s.slice(0,off))?m:'\\mathrel{\\small\\square}').replace(/^\\\[|\\\]$/g,'').replace(/^\$+|\$+$/g,'');
  if(!tex||tex.length>1500)throw Error('Enter a shorter equation');
  await MathJax.startup.promise;
  let node=MathJax.tex2svg(tex,{display:true}),svg=node.querySelector('svg');

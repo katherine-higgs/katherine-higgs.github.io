@@ -1,6 +1,6 @@
 # About Emmy
 
-Hi, I'm Katherine. I'm training to be a secondary maths teacher.
+Hi, I'm Katherine.
 
 I originally made Emmy because I wanted a replacement for Google Slides that worked a bit better for maths lessons. I wanted to be able to write the maths properly, show diagrams easily, reveal answers when I was ready, and keep my own notes somewhere pupils wouldn't see them.
 

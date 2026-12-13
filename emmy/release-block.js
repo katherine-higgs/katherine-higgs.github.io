@@ -5,12 +5,14 @@
 (() => {
   'use strict';
   const BLOCK = '\u25a1'; // □
-  const isLatex = (el) => el.id === 'latex' || /latex/i.test(el.getAttribute('aria-label') || '');
+  const isLatex = (el) => el.id === 'latex' || el.hasAttribute('data-p3-latex') || /latex/i.test(el.getAttribute('aria-label') || '');
   function insert(el) {
     if (!el || !('selectionStart' in el)) return;
-    const value = isLatex(el) ? '\\square ' : ' ' + BLOCK + ' ';
     const start = el.selectionStart ?? el.value.length;
     const end = el.selectionEnd ?? start;
+    const before = el.value[start - 1] || '';
+    const after = el.value[end] || '';
+    const value = isLatex(el) ? '\\square ' : (before && !/\s/.test(before) ? ' ' : '') + BLOCK + (after && !/\s/.test(after) ? ' ' : '');
     el.setRangeText(value, start, end, 'end');
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
@@ -29,7 +31,7 @@
   // Discoverable button beside LaTeX and question/exposition prompt fields.
   function decorate(root) {
     const fields = root.querySelectorAll
-      ? root.querySelectorAll('textarea#latex, textarea[data-inline-prop="prompt"]')
+      ? root.querySelectorAll('textarea#latex, textarea[data-inline-prop="prompt"], input[data-p3-latex], textarea[data-p3-prop="prompt"]')
       : [];
     for (const el of fields) {
       if (el.dataset.blockBtn) continue;

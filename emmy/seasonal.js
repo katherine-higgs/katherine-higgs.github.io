@@ -1,5 +1,5 @@
 (()=>{'use strict';let lights=null,snow=null,sleigh=null,next=null,end=null,flyEnd=null;const motion=matchMedia('(prefers-reduced-motion: reduce)');
-function prefs(){try{return JSON.parse(localStorage.getItem('maths-studio-preferences')||'{}')}catch{return{}}}function theme(){const p=prefs();return p.theme||(p.season==='christmas'?'christmas':'emmy')}function enabled(){return theme()==='christmas'}function leopard(){return theme()==='leopard'}
+function prefs(){try{return JSON.parse(localStorage.getItem('maths-studio-preferences')||'{}')}catch{return{}}}function theme(){const p=prefs();const t=p.theme||(p.season==='christmas'?'christmas':'emmy');return['emmy','leopard','zebra','christmas','dark','chalkboard','blueprint','burgundy','snake','pastel','forest'].includes(t)?t:(p.season==='christmas'?'christmas':'emmy')}function enabled(){return theme()==='christmas'}function leopard(){return theme()==='leopard'}
 function decorationRoot(){return document.fullscreenElement||document.body}
 function clearSnow(){snow?.remove();snow=null;sleigh?.remove();sleigh=null;clearTimeout(end);clearTimeout(flyEnd)}
 function schedule(){clearTimeout(next);if(enabled()&&!motion.matches)next=setTimeout(flurry,(20+Math.random()*40)*60000)}
@@ -10,18 +10,18 @@ document.addEventListener('fullscreenchange',()=>{for(const e of [lights,snow,sl
 /* Theme menu on Home / Visualisers / About (Planner has its own in app.js). */
 (() => {
   const themes=[['emmy','Emmy','Lavender and purple'],['leopard','Leopard','Burgundy, cream and a little leopard'],['zebra','Zebra','Black, white and cream'],['christmas','Christmas','Festive lights and snow'],['dark','Dark mode','Easier on the eyes at night'],['chalkboard','Chalkboard','Deep green and chalk white'],['blueprint','Blueprint','Navy graph paper'],['burgundy','Burgundy','Burgundy, chocolate, cream and gold'],['snake','Snake','Soft taupe python'],['pastel','Pastel','Dusty pink, lilac and mint'],['forest','Forest','Sage and deep green']];
-  function current(){try{const p=JSON.parse(localStorage.getItem('maths-studio-preferences')||'{}');return p.theme||(p.season==='christmas'?'christmas':'emmy')}catch{return 'emmy'}}
+  function current(){try{const p=JSON.parse(localStorage.getItem('maths-studio-preferences')||'{}');const t=p.theme||(p.season==='christmas'?'christmas':'emmy');return themes.some(([id])=>id===t)?t:'emmy'}catch{return 'emmy'}}
   function setTheme(theme){try{const p=JSON.parse(localStorage.getItem('maths-studio-preferences')||'{}');p.theme=theme;p.season=theme==='christmas'?'christmas':'off';localStorage.setItem('maths-studio-preferences',JSON.stringify(p))}catch{}window.emmySeason?.refresh()}
   function mount(){
     if(document.getElementById('themeMenuBtn'))return;
     const nav=document.querySelector('.site-nav,.mode-links');if(!nav)return;
-    const btn=document.createElement('button');btn.id='themeMenuBtn';btn.type='button';btn.className='theme-menu-btn';btn.textContent='Theme ▾';btn.title='Choose a theme';btn.setAttribute('aria-haspopup','dialog');
+    const btn=document.createElement('button');btn.id='themeMenuBtn';btn.type='button';btn.className='theme-menu-btn';btn.textContent='Theme ▾';btn.title='Choose a theme';btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-expanded','false');
     nav.append(btn);
     const dialog=document.createElement('dialog');dialog.className='emmy-theme-dialog';dialog.setAttribute('aria-label','Choose a theme');
     dialog.innerHTML=`<h2>Theme</h2><p>Pick a look for Emmy. Your lessons and slides stay exactly as they are.</p><div class="emmy-theme-grid">${themes.map(([id,name,desc])=>`<button type="button" data-theme-choice="${id}"><strong>${name}</strong><small>${desc}</small></button>`).join('')}</div><form method="dialog"><button class="primary">Done</button></form>`;
     document.body.append(dialog);
     const mark=()=>{const c=current();for(const b of dialog.querySelectorAll('[data-theme-choice]')){b.classList.toggle('chosen',b.dataset.themeChoice===c);b.setAttribute('aria-pressed',b.dataset.themeChoice===c)}};
-    btn.onclick=()=>{mark();dialog.showModal()};
+    btn.onclick=()=>{mark();dialog.showModal();btn.setAttribute('aria-expanded','true')};dialog.addEventListener('close',()=>btn.setAttribute('aria-expanded','false'));
     for(const b of dialog.querySelectorAll('[data-theme-choice]'))b.onclick=()=>{setTheme(b.dataset.themeChoice);mark()};
     dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
   }
