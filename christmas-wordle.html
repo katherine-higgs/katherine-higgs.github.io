@@ -44,6 +44,10 @@
       button{ font:inherit; color:inherit; }
       button:focus-visible, [tabindex]:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
 
+      .links{ text-align:center; margin:0; padding:0 16px 10px; color:#e9dfca; font-size:14px; pointer-events:auto; }
+      .links a{ color:#fff8ec; font-weight:700; }
+      .links a:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+
       /* ---------- stage: simple Christmas scene ---------- */
       #stage{ position:fixed; inset:0; z-index:0; overflow:hidden;
         background:linear-gradient(to bottom, #0b1a33 0%, #13294d 42%, #1b365e 68%, #d9e6f2 68.2%, #eef4fa 100%); }
@@ -278,6 +282,7 @@
         <div id="board" aria-label="Guess grid"></div>
         <div id="keyboard" aria-label="On-screen keyboard"></div>
       </main>
+      <p class="links"><a href="./emmy/index.html">Emmy home</a> · <a href="./christmas-connections.html">Christmas Connections</a></p>
     </div>
 
     <div id="results" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
