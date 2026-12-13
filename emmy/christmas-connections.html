@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Christmas Connections — find four groups of four festive words.">
+<meta name="theme-color" content="#173d2c">
+<link rel="icon" href="data:,">
+<title>Christmas Connections</title>
+<style>
+  :root{
+    --bg:#10231b; --panel:#fff8ec; --ink:#26312b; --muted:#68736b;
+    --gold:#f2cf6b; --green:#9fd08a; --blue:#9fc7e8; --plum:#c9a7d8;
+    --line:#e3d7c3; --accent:#b03050; --focus:#ffd166;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:radial-gradient(circle at 15% 0%,#2c5f46 0,transparent 38%),
+    radial-gradient(circle at 90% 10%,#6b2440 0,transparent 34%),linear-gradient(160deg,#173d2c,#0d2118 70%);
+    padding:20px 14px 36px}
+  main{max-width:640px;margin:0 auto}
+  header{text-align:center;color:#fff8ec;margin:8px 0 16px}
+  h1{margin:0;font-size:clamp(30px,7vw,44px);letter-spacing:-.02em}
+  header p{margin:8px auto 0;color:#e9dfca;max-width:34rem;line-height:1.45}
+  .card{background:var(--panel);border-radius:22px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);
+    font-size:14px;font-weight:650;margin-bottom:12px}
+  #message{min-height:24px;text-align:center;font-weight:750;margin:4px 0 12px}
+  .solved{display:grid;gap:8px;margin-bottom:8px}
+  .solved:empty{margin:0}
+  .group{border-radius:14px;padding:12px 10px;text-align:center}
+  .group strong{display:block;text-transform:uppercase;letter-spacing:.04em;font-size:15px}
+  .group span{font-size:14px}
+  .c0{background:var(--gold)} .c1{background:var(--green)} .c2{background:var(--blue)} .c3{background:var(--plum)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .word{appearance:none;border:2px solid transparent;background:#efe7d7;color:var(--ink);border-radius:14px;
+    min-height:72px;padding:8px 4px;font:inherit;font-weight:800;font-size:clamp(12px,3.4vw,17px);
+    text-transform:uppercase;cursor:pointer;overflow-wrap:anywhere;line-height:1.15}
+  .word:hover{background:#e7dbc4}
+  .word[aria-pressed="true"]{background:#334155;color:#fff;border-color:#1e293b}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .mistakes{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 4px;font-weight:650}
+  .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);display:inline-block}
+  .dot.used{background:#d8cfbd}
+  .controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .btn{appearance:none;border:2px solid #334155;background:#fff;color:#26312b;border-radius:999px;
+    padding:10px 18px;font:inherit;font-weight:750;cursor:pointer}
+  .btn.primary{background:#334155;color:#fff}
+  .btn:disabled{opacity:.38;cursor:not-allowed}
+  .links{text-align:center;margin-top:18px;color:#e9dfca}
+  .links a{color:#fff8ec;font-weight:700}
+  @media (max-width:420px){.card{padding:12px}.word{min-height:62px;border-radius:11px}.grid{gap:6px}}
+  @media (prefers-reduced-motion:no-preference){
+    .word{transition:background .15s ease,transform .15s ease}
+    .word:active{transform:scale(.97)}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🎄 Christmas Connections</h1>
+    <p>Find four groups of four words that belong together. Pick four words, then press Submit. You have four mistakes.</p>
+  </header>
+  <section class="card" aria-label="Christmas Connections game">
+    <div class="meta"><span id="puzzleLabel"></span><span id="foundLabel"></span></div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <div class="solved" id="solved"></div>
+    <div class="grid" id="grid"></div>
+    <div class="mistakes" id="mistakes" aria-label="Mistakes remaining"></div>
+    <div class="controls">
+      <button class="btn" id="shuffleBtn" type="button">Shuffle</button>
+      <button class="btn" id="deselectBtn" type="button">Deselect all</button>
+      <button class="btn primary" id="submitBtn" type="button" disabled>Submit</button>
+    </div>
+    <div class="controls" id="endControls" hidden>
+      <button class="btn" id="againBtn" type="button">Play again</button>
+      <button class="btn" id="newBtn" type="button">New puzzle</button>
+      <button class="btn primary" id="shareBtn" type="button">Share result</button>
+    </div>
+  </section>
+  <p class="links"><a href="./index.html">Emmy home</a> · <a href="./christmas-wordle.html">Christmas Wordle</a></p>
+</main>
+<script>
+'use strict';
+var PUZZLES = [
+  { difficulty: 'Gentle', groups: [
+    { name: 'Santa\u2019s reindeer', words: ['DASHER','DANCER','PRANCER','VIXEN'] },
+    { name: 'On the Christmas tree', words: ['BAUBLE','TINSEL','STAR','LIGHTS'] },
+    { name: 'Christmas dinner', words: ['TURKEY','PUDDING','SPROUTS','GRAVY'] },
+    { name: 'Winter weather', words: ['SNOW','FROST','ICE','HAIL'] }
+  ]},
+  { difficulty: 'Gentle', groups: [
+    { name: 'All about Santa', words: ['CLAUS','SLEIGH','ELVES','SACK'] },
+    { name: 'Christmas decorations', words: ['WREATH','HOLLY','IVY','MISTLETOE'] },
+    { name: 'Sweet treats', words: ['CANDY CANE','CHOCOLATE','GINGERBREAD','MINCE PIE'] },
+    { name: 'Winter clothes', words: ['SCARF','GLOVES','MITTENS','JUMPER'] }
+  ]},
+  { difficulty: 'A bit trickier', groups: [
+    { name: 'Christmas films', words: ['ELF','HOME ALONE','THE GRINCH','POLAR EXPRESS'] },
+    { name: 'Festive colours', words: ['RED','GREEN','GOLD','SILVER'] },
+    { name: 'Maths shapes', words: ['CIRCLE','SQUARE','TRIANGLE','RECTANGLE'] },
+    { name: 'Things that ring', words: ['BELL','PHONE','ALARM','TIMER'] }
+  ]},
+  { difficulty: 'A bit trickier', groups: [
+    { name: 'On the dinner plate', words: ['TURKEY','SPROUTS','PARSNIPS','GRAVY'] },
+    { name: 'Sweet course', words: ['PUDDING','MINCE PIE','TRIFLE','CUSTARD'] },
+    { name: 'Tree decorations', words: ['BAUBLE','TINSEL','STAR','ANGEL'] },
+    { name: 'Winter weather', words: ['FROST','HAIL','SLEET','SNOW'] }
+  ]},
+  { difficulty: 'Tricky', groups: [
+    { name: 'In the nativity story', words: ['ANGEL','MANGER','SHEPHERD','STABLE'] },
+    { name: 'Santa words', words: ['CLAUS','SLEIGH','SACK','LIST'] },
+    { name: 'Christmas baking', words: ['FLOUR','SUGAR','BUTTER','ICING'] },
+    { name: 'Things that are cold', words: ['FRIDGE','FREEZER','ICE CREAM','SNOWMAN'] }
+  ]},
+  { difficulty: 'Tricky', groups: [
+    { name: 'Parts of a snowman', words: ['CARROT','BUTTONS','TWIGS','SCARF'] },
+    { name: 'Wrapping presents', words: ['RIBBON','TAPE','TAG','BOX'] },
+    { name: 'Winter clothes', words: ['GLOVES','MITTENS','JUMPER','COAT'] },
+    { name: 'Festive things to do', words: ['WRAP','DECORATE','SING','CELEBRATE'] }
+  ]},
+  { difficulty: 'Tricky', groups: [
+    { name: 'Maths words', words: ['ANGLE','FRACTION','DECIMAL','PERCENT'] },
+    { name: 'School subjects', words: ['MATHS','ENGLISH','SCIENCE','HISTORY'] },
+    { name: 'Hot drinks', words: ['TEA','COFFEE','LATTE','HOT CHOCOLATE'] },
+    { name: 'Christmas characters', words: ['SANTA','RUDOLPH','FROSTY','GRINCH'] }
+  ]},
+  { difficulty: 'Trickier still', groups: [
+    { name: 'Evergreen trees', words: ['PINE','SPRUCE','FIR','CEDAR'] },
+    { name: 'Names that are also plants', words: ['HOLLY','IVY','ROSE','DAISY'] },
+    { name: 'Tree decorations', words: ['STAR','BAUBLE','TINSEL','LIGHTS'] },
+    { name: 'Words that can follow \u201cChristmas\u201d', words: ['CAROL','CAKE','CARD','EVE'] }
+  ]},
+  { difficulty: 'Trickier still', groups: [
+    { name: 'Christmas ___', words: ['TREE','CARD','DINNER','EVE'] },
+    { name: 'Snow___', words: ['MAN','BALL','FLAKE','GLOBE'] },
+    { name: '___ bell', words: ['JINGLE','SLEIGH','DOOR','SCHOOL'] },
+    { name: '___ pie', words: ['MINCE','APPLE','PORK','SHEPHERD'] }
+  ]},
+  { difficulty: 'Trickier still', groups: [
+    { name: 'Can follow \u201cfire\u201d', words: ['PLACE','WORKS','FLY','SIDE'] },
+    { name: 'Can follow \u201csnow\u201d', words: ['MAN','BALL','FLAKE','GLOBE'] },
+    { name: 'Reindeer', words: ['COMET','CUPID','DONNER','BLITZEN'] },
+    { name: 'Winter animals', words: ['ROBIN','PENGUIN','POLAR BEAR','SEAL'] }
+  ]}
+];
+var EMOJI = ['\u{1F7E8}','\u{1F7E9}','\u{1F7E6}','\u{1F7EA}'];
+
+function shuffleList(list, random) {
+  var out = list.slice(), rnd = random || Math.random;
+  for (var i = out.length - 1; i > 0; i--) {
+    var j = Math.floor(rnd() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t;
+  }
+  return out;
+}
+function createGame(puzzleIndex, random) {
+  var puzzle = PUZZLES[puzzleIndex];
+  var tiles = [];
+  puzzle.groups.forEach(function (group, gi) {
+    group.words.forEach(function (word) { tiles.push({ word: word, group: gi }); });
+  });
+  return {
+    puzzleIndex: puzzleIndex, puzzle: puzzle,
+    tiles: shuffleList(tiles, random),
+    selected: [], solved: [], mistakes: 0, maxMistakes: 4,
+    guesses: [], over: false, won: false
+  };
+}
+function toggleWord(game, word) {
+  if (game.over) return game;
+  var i = game.selected.indexOf(word);
+  if (i >= 0) game.selected.splice(i, 1);
+  else if (game.selected.length < 4) game.selected.push(word);
+  return game;
+}
+function submitGuess(game) {
+  if (game.over || game.selected.length !== 4) return { type: 'incomplete' };
+  var chosen = game.selected.slice();
+  var key = chosen.slice().sort().join('|');
+  if (game.guesses.some(function (g) { return g.key === key; })) {
+    return { type: 'repeat', message: 'Already guessed!' };
+  }
+  var groupOf = {};
+  game.tiles.forEach(function (t) { groupOf[t.word] = t.group; });
+  var counts = [0, 0, 0, 0];
+  chosen.forEach(function (w) { counts[groupOf[w]]++; });
+  game.guesses.push({ key: key, words: chosen, counts: counts.slice() });
+  game.selected = [];
+  var solvedGroup = counts.indexOf(4);
+  if (solvedGroup >= 0) {
+    game.solved.push(solvedGroup);
+    game.tiles = game.tiles.filter(function (t) { return t.group !== solvedGroup; });
+    if (game.solved.length === 4) { game.over = true; game.won = true; }
+    return { type: 'correct', group: solvedGroup,
+      message: game.won ? 'You found them all. Merry Christmas! 🎄' : 'Correct!' };
+  }
+  game.mistakes++;
+  var oneAway = counts.indexOf(3) >= 0;
+  if (game.mistakes >= game.maxMistakes) {
+    game.over = true; game.won = false;
+    // Reveal remaining groups in order.
+    game.puzzle.groups.forEach(function (_, gi) {
+      if (game.solved.indexOf(gi) < 0) game.solved.push(gi);
+    });
+    game.tiles = [];
+    return { type: 'lost', message: 'Out of mistakes — here are the groups.' };
+  }
+  return { type: oneAway ? 'one-away' : 'wrong',
+    message: oneAway ? 'One away…' : 'Not quite — try again.' };
+}
+function shareText(game) {
+  var lines = ['Christmas Connections' + (game.won ? '' : ' (so close!)')];
+  game.guesses.forEach(function (g) {
+    var row = '';
+    g.counts.forEach(function (n, gi) { for (var i = 0; i < n; i++) row += EMOJI[gi]; });
+    lines.push(row);
+  });
+  return lines.join('\n');
+}
+
+if (typeof document !== 'undefined') {
+  var game = null;
+  var els = {};
+  ['puzzleLabel','foundLabel','message','solved','grid','mistakes','shuffleBtn',
+   'deselectBtn','submitBtn','endControls','againBtn','newBtn','shareBtn']
+   .forEach(function (id) { els[id] = document.getElementById(id); });
+
+  function render(message) {
+    els.puzzleLabel.textContent = 'Puzzle ' + (game.puzzleIndex + 1) + ' of ' + PUZZLES.length + (game.puzzle.difficulty ? ' \u00b7 ' + game.puzzle.difficulty : '');
+    var found = game.over && !game.won
+      ? game.guesses.filter(function (g) { return g.counts.indexOf(4) >= 0; }).length
+      : game.solved.length;
+    els.foundLabel.textContent = found + ' of 4 groups found';
+    if (typeof message === 'string') els.message.textContent = message;
+    els.solved.innerHTML = '';
+    game.solved.forEach(function (gi) {
+      var group = game.puzzle.groups[gi];
+      var div = document.createElement('div');
+      div.className = 'group c' + gi;
+      var strong = document.createElement('strong'); strong.textContent = group.name;
+      var span = document.createElement('span'); span.textContent = group.words.join(', ');
+      div.appendChild(strong); div.appendChild(span); els.solved.appendChild(div);
+    });
+    els.grid.innerHTML = '';
+    game.tiles.forEach(function (tile) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'word'; btn.textContent = tile.word;
+      btn.setAttribute('aria-pressed', game.selected.indexOf(tile.word) >= 0 ? 'true' : 'false');
+      btn.disabled = game.over;
+      btn.addEventListener('click', function () { toggleWord(game, tile.word); render(''); });
+      els.grid.appendChild(btn);
+    });
+    els.grid.hidden = game.tiles.length === 0;
+    els.mistakes.innerHTML = '';
+    var label = document.createElement('span'); label.textContent = 'Mistakes remaining:';
+    els.mistakes.appendChild(label);
+    for (var i = 0; i < game.maxMistakes; i++) {
+      var dot = document.createElement('span');
+      dot.className = 'dot' + (i < game.maxMistakes - game.mistakes ? '' : ' used');
+      els.mistakes.appendChild(dot);
+    }
+    els.submitBtn.disabled = game.over || game.selected.length !== 4;
+    els.deselectBtn.disabled = game.over || game.selected.length === 0;
+    els.shuffleBtn.disabled = game.over || game.tiles.length < 2;
+    els.endControls.hidden = !game.over;
+  }
+  function start(index) {
+    game = createGame(index);
+    render('Pick four words that belong together.');
+  }
+  els.shuffleBtn.addEventListener('click', function () {
+    game.tiles = shuffleList(game.tiles); render('');
+  });
+  els.deselectBtn.addEventListener('click', function () {
+    game.selected = []; render('');
+  });
+  els.submitBtn.addEventListener('click', function () {
+    var result = submitGuess(game);
+    render(result.message || '');
+  });
+  els.againBtn.addEventListener('click', function () { start(game.puzzleIndex); });
+  els.newBtn.addEventListener('click', function () {
+    var next = game.puzzleIndex;
+    while (PUZZLES.length > 1 && next === game.puzzleIndex) {
+      next = Math.floor(Math.random() * PUZZLES.length);
+    }
+    start(next);
+  });
+  els.shareBtn.addEventListener('click', function () {
+    var text = shareText(game);
+    function done() { els.message.textContent = 'Result copied — paste it anywhere to share.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy your result:', text); });
+    } else {
+      window.prompt('Copy your result:', text);
+    }
+  });
+  start(Math.floor(Math.random() * PUZZLES.length));
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { PUZZLES: PUZZLES, createGame: createGame, toggleWord: toggleWord,
+    submitGuess: submitGuess, shareText: shareText, shuffleList: shuffleList };
+}
+</script>
+</body>
+</html>

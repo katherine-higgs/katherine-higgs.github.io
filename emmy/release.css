@@ -575,7 +575,7 @@ body[data-theme="zebra"] #borderClock{background:#fffdf8!important;color:#211d1d
 .about-games{margin-top:1.25rem;font-weight:650}
 /* Christmas game links: Christmas theme only on homepage */
 .wordle-link{display:none!important}
-body[data-theme="christmas"] .wordle-link{display:inline-flex!important}
+body[data-theme="christmas"] .wordle-link,body[data-season="christmas"] .wordle-link,body.emmy-christmas .wordle-link{display:inline-flex!important}
 /* Festive timer finish (Christmas theme only) */
 body[data-theme="christmas"] #borderClock.timer-finished{
  background:radial-gradient(circle 5px at 12% 30%,#fb4b68 98%,transparent),radial-gradient(circle 5px at 88% 30%,#ffca4d 98%,transparent),radial-gradient(circle 4px at 25% 78%,#8acbff 98%,transparent),radial-gradient(circle 4px at 75% 78%,#ed8dff 98%,transparent),linear-gradient(145deg,#2e8b62,#1f6b4a)!important;
@@ -604,3 +604,24 @@ body[data-theme]:not([data-theme="christmas"]) #borderClock.timer-finished{backg
 .skip:focus{transform:none}
 #backToPlan{font-weight:700;white-space:nowrap}
 #backToPlan[hidden]{display:none!important}
+
+/* Import slides dialog (File -> Import slides) */
+.import-drop{display:grid;gap:2px;justify-items:center;text-align:center;padding:22px 16px;margin:14px 0 10px;border:2px dashed var(--theme-line,#cbbfe0);border-radius:14px;background:var(--theme-softer,#faf7ff);cursor:pointer;color:inherit}
+.import-drop strong{font-size:17px}
+.import-drop span{color:var(--muted,#666)}
+.import-drop small{color:var(--muted,#666);font-size:12px}
+.import-drop:hover,.import-drop:focus-visible,.import-drop-over{border-color:var(--theme-accent,#7856ad);background:var(--theme-soft,#f1eafa);outline:none}
+.import-file-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;max-height:150px;overflow:auto}
+.import-file-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 11px;border:1px solid var(--theme-line,#e2d9f0);border-radius:9px;font-size:13px}
+.import-file-list li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.import-file-list li small{color:var(--muted,#666);white-space:nowrap}
+.import-mode{border:1px solid var(--theme-line,#e2d9f0);border-radius:12px;padding:10px 14px 12px;margin:0 0 12px;display:grid;gap:10px}
+.import-mode legend{font-weight:700;padding:0 6px}
+.import-mode label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.import-mode label input{margin-top:3px}
+.import-mode label span{display:grid;gap:1px}
+.import-mode label small{color:var(--muted,#666)}
+.import-error{color:#a11d2e;font-weight:650}
+.import-progress-track{height:9px;background:var(--theme-soft,#eee7f8);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.import-progress-track span{display:block;width:0;height:100%;background:var(--theme-accent,#7856ad);transition:width .15s}
+@media (prefers-reduced-motion:reduce){.import-progress-track span{transition:none}}

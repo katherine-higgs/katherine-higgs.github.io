@@ -37,9 +37,9 @@ especially for presenting full-screen and exporting slides.
 ## Privacy and saving lessons
 
 - Emmy runs **entirely in the browser**. There is no account and no cloud
-  copy of your lessons; nothing is uploaded. (The optional PDF-import
-  feature loads its PDF library from a public CDN when you use it; your
-  lesson data still stays on your device.)
+  copy of your lessons; nothing is uploaded. (The optional PDF features
+  load their PDF library from a public CDN when you use them; your lesson
+  data and files still stay on your device.)
 - Work in progress may be kept in browser storage on that device, but
   browsers can clear it. To keep a lesson, use **File → Save lesson** in the
   planner: you get an Emmy lesson file (`.json`) you can reopen later, move
@@ -50,6 +50,19 @@ especially for presenting full-screen and exporting slides.
   with pupils.
 - Slides can also be exported as PowerPoint or PDF, and plans/materials
   printed, from the planner.
+- **Import slides:** File → Import slides… brings in a PDF, a PowerPoint
+  (.pptx) file, or images (PNG/JPG/WebP, one slide each) so you can present
+  slides made elsewhere with Emmy's timer, banners, ink and teacher notes.
+  Google Slides decks need downloading as PDF or PowerPoint first
+  (File → Download). Imported slides are pictures — their original text and
+  animations cannot be edited in Emmy, but you can add Emmy blocks, banners
+  and notes on top, print them, and export them again. PowerPoint speaker
+  notes arrive as private teacher notes. PowerPoint import redraws text,
+  shapes, pictures and tables as faithfully as it can in the browser;
+  charts, SmartArt and some effects may simplify, so exporting a deck as
+  PDF first gives an exact copy. Large decks make large lesson files and
+  may be too big for browser autosave — Emmy warns you, and File → Save
+  lesson keeps them safely.
 - **Missing blocks:** insert a □ into an equation (e.g. 4 □ 5) with the □
   button in the symbol strip or beside the question/LaTeX box, or press
   Ctrl/Cmd+Shift+B — handy for mini-whiteboard symbol questions.

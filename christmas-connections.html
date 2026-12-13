@@ -84,53 +84,65 @@
 <script>
 'use strict';
 var PUZZLES = [
-  { groups: [
+  { difficulty: 'Gentle', groups: [
     { name: 'Santa\u2019s reindeer', words: ['DASHER','DANCER','PRANCER','VIXEN'] },
     { name: 'On the Christmas tree', words: ['BAUBLE','TINSEL','STAR','LIGHTS'] },
     { name: 'Christmas dinner', words: ['TURKEY','PUDDING','SPROUTS','GRAVY'] },
     { name: 'Winter weather', words: ['SNOW','FROST','ICE','HAIL'] }
   ]},
-  { groups: [
-    { name: 'All about Santa', words: ['CLAUS','SLEIGH','ELVES','NORTH POLE'] },
+  { difficulty: 'Gentle', groups: [
+    { name: 'All about Santa', words: ['CLAUS','SLEIGH','ELVES','SACK'] },
     { name: 'Christmas decorations', words: ['WREATH','HOLLY','IVY','MISTLETOE'] },
     { name: 'Sweet treats', words: ['CANDY CANE','CHOCOLATE','GINGERBREAD','MINCE PIE'] },
     { name: 'Winter clothes', words: ['SCARF','GLOVES','MITTENS','JUMPER'] }
   ]},
-  { groups: [
+  { difficulty: 'A bit trickier', groups: [
     { name: 'Christmas films', words: ['ELF','HOME ALONE','THE GRINCH','POLAR EXPRESS'] },
     { name: 'Festive colours', words: ['RED','GREEN','GOLD','SILVER'] },
     { name: 'Maths shapes', words: ['CIRCLE','SQUARE','TRIANGLE','RECTANGLE'] },
-    { name: 'Things that ring', words: ['BELL','PHONE','ALARM','DOORBELL'] }
+    { name: 'Things that ring', words: ['BELL','PHONE','ALARM','TIMER'] }
   ]},
-  { groups: [
-    { name: 'Maths words', words: ['ANGLE','FRACTION','DECIMAL','PERCENT'] },
-    { name: 'Christmas characters', words: ['SANTA','RUDOLPH','FROSTY','GRINCH'] },
-    { name: 'Hot drinks', words: ['TEA','COFFEE','LATTE','HOT CHOCOLATE'] },
-    { name: 'Evergreen trees', words: ['PINE','SPRUCE','FIR','CEDAR'] }
+  { difficulty: 'A bit trickier', groups: [
+    { name: 'On the dinner plate', words: ['TURKEY','SPROUTS','PARSNIPS','GRAVY'] },
+    { name: 'Sweet course', words: ['PUDDING','MINCE PIE','TRIFLE','CUSTARD'] },
+    { name: 'Tree decorations', words: ['BAUBLE','TINSEL','STAR','ANGEL'] },
+    { name: 'Winter weather', words: ['FROST','HAIL','SLEET','SNOW'] }
   ]},
-  { groups: [
-    { name: 'Parts of a snowman', words: ['CARROT','BUTTONS','TWIGS','HAT'] },
+  { difficulty: 'Tricky', groups: [
+    { name: 'In the nativity story', words: ['ANGEL','MANGER','SHEPHERD','STABLE'] },
+    { name: 'Santa words', words: ['CLAUS','SLEIGH','SACK','LIST'] },
+    { name: 'Christmas baking', words: ['FLOUR','SUGAR','BUTTER','ICING'] },
+    { name: 'Things that are cold', words: ['FRIDGE','FREEZER','ICE CREAM','SNOWMAN'] }
+  ]},
+  { difficulty: 'Tricky', groups: [
+    { name: 'Parts of a snowman', words: ['CARROT','BUTTONS','TWIGS','SCARF'] },
     { name: 'Wrapping presents', words: ['RIBBON','TAPE','TAG','BOX'] },
-    { name: 'School subjects', words: ['MATHS','ENGLISH','SCIENCE','HISTORY'] },
+    { name: 'Winter clothes', words: ['GLOVES','MITTENS','JUMPER','COAT'] },
     { name: 'Festive things to do', words: ['WRAP','DECORATE','SING','CELEBRATE'] }
   ]},
-  { groups: [
-    { name: 'Christmas dinner vegetables', words: ['CARROTS','PARSNIPS','POTATOES','PEAS'] },
-    { name: 'More reindeer', words: ['COMET','CUPID','DONNER','BLITZEN'] },
-    { name: 'Winter animals', words: ['ROBIN','PENGUIN','POLAR BEAR','REINDEER'] },
-    { name: 'Board games', words: ['CHESS','MONOPOLY','CLUEDO','SCRABBLE'] }
+  { difficulty: 'Tricky', groups: [
+    { name: 'Maths words', words: ['ANGLE','FRACTION','DECIMAL','PERCENT'] },
+    { name: 'School subjects', words: ['MATHS','ENGLISH','SCIENCE','HISTORY'] },
+    { name: 'Hot drinks', words: ['TEA','COFFEE','LATTE','HOT CHOCOLATE'] },
+    { name: 'Christmas characters', words: ['SANTA','RUDOLPH','FROSTY','GRINCH'] }
   ]},
-  { groups: [
-    { name: 'In Santa\u2019s workshop', words: ['TOYS','WORKSHOP','LIST','SACK'] },
-    { name: 'In the nativity story', words: ['ANGEL','MANGER','SHEPHERD','STABLE'] },
-    { name: 'Christmas baking', words: ['ICING','FLOUR','SUGAR','BUTTER'] },
-    { name: 'Things that are cold', words: ['ICE CREAM','SNOWMAN','FRIDGE','FREEZER'] }
+  { difficulty: 'Trickier still', groups: [
+    { name: 'Evergreen trees', words: ['PINE','SPRUCE','FIR','CEDAR'] },
+    { name: 'Names that are also plants', words: ['HOLLY','IVY','ROSE','DAISY'] },
+    { name: 'Tree decorations', words: ['STAR','BAUBLE','TINSEL','LIGHTS'] },
+    { name: 'Words that can follow \u201cChristmas\u201d', words: ['CAROL','CAKE','CARD','EVE'] }
   ]},
-  { groups: [
+  { difficulty: 'Trickier still', groups: [
     { name: 'Christmas ___', words: ['TREE','CARD','DINNER','EVE'] },
     { name: 'Snow___', words: ['MAN','BALL','FLAKE','GLOBE'] },
     { name: '___ bell', words: ['JINGLE','SLEIGH','DOOR','SCHOOL'] },
     { name: '___ pie', words: ['MINCE','APPLE','PORK','SHEPHERD'] }
+  ]},
+  { difficulty: 'Trickier still', groups: [
+    { name: 'Can follow \u201cfire\u201d', words: ['PLACE','WORKS','FLY','SIDE'] },
+    { name: 'Can follow \u201csnow\u201d', words: ['MAN','BALL','FLAKE','GLOBE'] },
+    { name: 'Reindeer', words: ['COMET','CUPID','DONNER','BLITZEN'] },
+    { name: 'Winter animals', words: ['ROBIN','PENGUIN','POLAR BEAR','SEAL'] }
   ]}
 ];
 var EMOJI = ['\u{1F7E8}','\u{1F7E9}','\u{1F7E6}','\u{1F7EA}'];
@@ -215,7 +227,7 @@ if (typeof document !== 'undefined') {
    .forEach(function (id) { els[id] = document.getElementById(id); });
 
   function render(message) {
-    els.puzzleLabel.textContent = 'Puzzle ' + (game.puzzleIndex + 1) + ' of ' + PUZZLES.length;
+    els.puzzleLabel.textContent = 'Puzzle ' + (game.puzzleIndex + 1) + ' of ' + PUZZLES.length + (game.puzzle.difficulty ? ' \u00b7 ' + game.puzzle.difficulty : '');
     var found = game.over && !game.won
       ? game.guesses.filter(function (g) { return g.counts.indexOf(4) >= 0; }).length
       : game.solved.length;

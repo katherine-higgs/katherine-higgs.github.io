@@ -11,8 +11,8 @@
   <meta property="og:description" content="Lesson planning for maths teachers — created by Katherine Higgs, a trainee maths teacher.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="./emmy.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../site.css?v=414">
-  <link rel="stylesheet" href="./release.css?v=421">
+  <link rel="stylesheet" href="../site.css?v=415">
+  <link rel="stylesheet" href="./release.css?v=422">
 </head>
 <body class="emmy homepage">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
       <h1 id="emmy-title">Lesson planning for maths teachers.</h1>
       <p class="lede">Emmy brings your lesson plan and slides together in one place, with proper maths notation, interactive diagrams, timers and answers you can reveal when ready.</p>
       <p class="home-note">I created Emmy for my own lessons after finding general presentation tools awkward for maths.</p>
-      <div class="actions"><a class="button primary" href="./planner.html">Plan a lesson <span aria-hidden="true">→</span></a> <a class="button wordle-link" href="../christmas-wordle.html">🎄 Christmas Wordle</a> <a class="button wordle-link" href="../christmas-connections.html">🎄 Christmas Connections</a></div>
+      <div class="actions"><a class="button primary" href="./planner.html">Plan a lesson <span aria-hidden="true">→</span></a> <a class="button wordle-link" href="./christmas-wordle.html">🎄 Christmas Wordle</a> <a class="button wordle-link" href="./christmas-connections.html">🎄 Christmas Connections</a></div>
       <p class="home-small">Emmy was created by Katherine Higgs, a trainee maths teacher. Emmy is free to use forever, requires no account, and your lessons are stored in your browser.</p>
     </div>
     <div class="notebook" aria-hidden="true">
@@ -112,13 +112,13 @@
     set('--home-sage',mix(accent,'#8eaa91',.66));
     set('--home-gold',mix(accent,'#d9bd76',.70));
     // Theme selection is also used by seasonal.js (e.g. Christmas mode).
-    document.body.dataset.season=preferences.season||'off';
+    document.body.dataset.season=preferences.season||'off';document.body.dataset.theme=preferences.theme||(preferences.season==='christmas'?'christmas':'emmy');document.body.classList.toggle('emmy-christmas',document.body.dataset.theme==='christmas');
   }
   applyHomeTheme();
   window.addEventListener('storage',event=>{if(event.key===key)applyHomeTheme();});
   window.addEventListener('pageshow',applyHomeTheme);
 })();
 </script>
-<script src="./seasonal.js?v=414"></script>
+<script src="./seasonal.js?v=415"></script>
 
 </body></html>
