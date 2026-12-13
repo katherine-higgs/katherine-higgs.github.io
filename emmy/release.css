@@ -572,7 +572,8 @@ body[data-theme="zebra"] #borderClock{background:#fffdf8!important;color:#211d1d
 .banner-choice{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650}
 .banner-choice select{max-width:150px}
 
-/* Christmas Wordle link: Christmas theme only */
+.about-games{margin-top:1.25rem;font-weight:650}
+/* Christmas game links: Christmas theme only on homepage */
 .wordle-link{display:none!important}
 body[data-theme="christmas"] .wordle-link{display:inline-flex!important}
 /* Festive timer finish (Christmas theme only) */

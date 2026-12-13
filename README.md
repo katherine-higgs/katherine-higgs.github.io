@@ -11,8 +11,9 @@ It's very much a work in progress, I hope you find it useful : ) x
 - **Home** — `emmy/index.html`
 - **Lesson planner** — `emmy/planner.html` (plan → slides → present, print, export)
 - **About** — `emmy/about.html`
-- **Christmas Wordle** — `christmas-wordle.html` (also linked from the
-  homepage while the Christmas theme is on)
+- **Christmas Wordle** — `christmas-wordle.html` and **Christmas
+  Connections** — `christmas-connections.html` (both linked from the
+  homepage while the Christmas theme is on, and from the About page)
 
 ## Running Emmy
 
@@ -67,6 +68,7 @@ especially for presenting full-screen and exporting slides.
 ```
 index.html            Opens the Emmy homepage
 christmas-wordle.html Christmas Wordle game
+christmas-connections.html Christmas Connections game
 visualisers.html      Redirect to the planner (visualisers are not in the UI)
 site.css              Shared homepage/about styling
 slides/               Redirect for older planner links (slides/)
